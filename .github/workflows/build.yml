@@ -75,9 +75,19 @@ jobs:
           "
 
       - name: Build portable exe and NSIS installer
-        run: npm run build:win
+        run: npm run build:win:all
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: false
+
+      - name: Confirm both the portable exe and the installer were produced
+        shell: bash
+        run: |
+          ls -la dist/*.exe
+          portable=$(ls dist/*.exe | grep -iv setup | wc -l)
+          setup=$(ls dist/*.exe | grep -i setup | wc -l)
+          echo "portable: $portable   installer: $setup"
+          if [ "$portable" -lt 1 ]; then echo "no portable exe was produced"; exit 1; fi
+          if [ "$setup" -lt 1 ]; then echo "no NSIS installer was produced"; exit 1; fi
 
       - uses: actions/upload-artifact@v4
         with:
