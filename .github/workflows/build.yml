@@ -22,6 +22,17 @@ jobs:
           node-version: 20
           cache: npm
 
+      - name: Check package-lock.json tracks package.json
+        shell: bash
+        run: |
+          pk=$(node -p "require('./package.json').version")
+          lk=$(node -p "require('./package-lock.json').version")
+          echo "package.json $pk   package-lock.json $lk"
+          if [ "$pk" != "$lk" ]; then
+            echo "package-lock.json is stale. Run npm install --package-lock-only and commit it."
+            exit 1
+          fi
+
       - name: Install dependencies
         run: npm ci
 
@@ -33,7 +44,7 @@ jobs:
           const {check}=require('./app/engine.js');
           const mats=JSON.parse(fs.readFileSync('data/materials.json')).materials;
           const rules=JSON.parse(fs.readFileSync('data/rules.json'));
-          const drugs=JSON.parse(fs.readFileSync("data/drugs.json"));
+          const drugs=JSON.parse(fs.readFileSync('data/drugs.json'));
           let failures=0;
           for (const f of fs.readdirSync('classes').filter(x=>x.endsWith('.json'))) {
             const c=JSON.parse(fs.readFileSync('classes/'+f));
@@ -56,7 +67,7 @@ jobs:
           const {check}=require('./app/engine.js');
           const mats=JSON.parse(fs.readFileSync('data/materials.json')).materials;
           const rules=JSON.parse(fs.readFileSync('data/rules.json'));
-          const drugs=JSON.parse(fs.readFileSync("data/drugs.json"));
+          const drugs=JSON.parse(fs.readFileSync('data/drugs.json'));
           const span=JSON.parse(fs.readFileSync('classes/spanlastic.json'));
           const bad=check({components:[
             {role:'drug',name:'Isradipine',amount:10,unit:'mg'},
@@ -84,7 +95,7 @@ jobs:
           const {check}=require('./app/engine.js');
           const mats=JSON.parse(fs.readFileSync('data/materials.json')).materials;
           const rules=JSON.parse(fs.readFileSync('data/rules.json'));
-          const drugs=JSON.parse(fs.readFileSync("data/drugs.json"));
+          const drugs=JSON.parse(fs.readFileSync('data/drugs.json'));
           const span=JSON.parse(fs.readFileSync('classes/spanlastic.json'));
           let errs=0;
           for (const name of Object.keys(mats)) {
@@ -107,7 +118,7 @@ jobs:
           const {check,suggest}=require('./app/engine.js');
           const mats=JSON.parse(fs.readFileSync('data/materials.json')).materials;
           const rules=JSON.parse(fs.readFileSync('data/rules.json'));
-          const drugs=JSON.parse(fs.readFileSync("data/drugs.json"));
+          const drugs=JSON.parse(fs.readFileSync('data/drugs.json'));
           let bad=0;
           for (const f of fs.readdirSync('classes').filter(x=>x.endsWith('.json'))) {
             const c=JSON.parse(fs.readFileSync('classes/'+f));
