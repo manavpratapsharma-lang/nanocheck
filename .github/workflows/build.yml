@@ -74,6 +74,53 @@ jobs:
           if (good.verdict !== 'PASS') { console.error('regression: the corrected protocol no longer passes'); process.exit(1); }
           "
 
+      - name: Verify no material raises a hard error when entered by volume
+        shell: bash
+        run: |
+          node -e "
+          const fs=require('fs');
+          const {check}=require('./app/engine.js');
+          const mats=JSON.parse(fs.readFileSync('data/materials.json')).materials;
+          const rules=JSON.parse(fs.readFileSync('data/rules.json'));
+          const span=JSON.parse(fs.readFileSync('classes/spanlastic.json'));
+          let errs=0;
+          for (const name of Object.keys(mats)) {
+            const r=check({components:[
+              {role:'drug',name:'Isradipine',amount:10,unit:'mg'},
+              {role:'bilayer_former',name:'Span 60',amount:100,unit:'mg'},
+              {role:'edge_activator',name,amount:0.5,unit:'mL'}],
+              process:{method:'thin_film',aqueous_ml:10,process_temp_c:60}},span,mats,rules);
+            if (r.errors.length) { errs++; console.error('hard error on '+name+': '+r.errors.join('; ')); }
+          }
+          console.log('materials checked: '+Object.keys(mats).length+', hard errors: '+errs);
+          process.exit(errs ? 1 : 0);
+          "
+
+      - name: Verify every class and every method runs clean
+        shell: bash
+        run: |
+          node -e "
+          const fs=require('fs');
+          const {check,suggest}=require('./app/engine.js');
+          const mats=JSON.parse(fs.readFileSync('data/materials.json')).materials;
+          const rules=JSON.parse(fs.readFileSync('data/rules.json'));
+          let bad=0;
+          for (const f of fs.readdirSync('classes').filter(x=>x.endsWith('.json'))) {
+            const c=JSON.parse(fs.readFileSync('classes/'+f));
+            for (const m of (c.methods||[{id:null}])) {
+              const comps=(c.components||[]).map(x=>({role:x.role,label:x.label,
+                name:(x.options&&x.options.find(o=>o!=='none'))||'Isradipine',amount:50,unit:'mg'}));
+              const proc={method:m.id};
+              (c.process||[]).forEach(p=>{ if(p.type==='bool') proc[p.id]=true; else if(p.type!=='method') proc[p.id]=10; });
+              proc.aqueous_ml=10; proc.process_temp_c=70; proc.ethanol_pct=30;
+              try { check({components:comps,process:proc},c,mats,rules);
+                    suggest({components:comps,process:proc},c,mats,rules); }
+              catch(e) { bad++; console.error(c.id+' / '+m.id+' THREW: '+e.message); }
+            }
+          }
+          process.exit(bad ? 1 : 0);
+          "
+
       - name: Build portable exe and NSIS installer
         run: npm run build:win:all
         env:

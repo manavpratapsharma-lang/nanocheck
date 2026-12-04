@@ -44,6 +44,12 @@
   ],
   "process": [
     {
+      "id": "method",
+      "label": "Method of preparation",
+      "type": "method",
+      "required": true
+    },
+    {
       "id": "organic_ml",
       "label": "Organic phase volume",
       "required": true,
@@ -187,5 +193,37 @@
   "data_quality_notes": [
     "Cholesterol percent by weight cannot be computed for papers that give molar ratios or mmol rather than masses (olmesartan, amikacin). Those rows are left out rather than converted, since conversion needs molecular weights that the papers do not supply.",
     "Six documented niosome failures are recorded. Four are composition rules rather than numeric points: Span 80 with Tween 80 forms no niosomes at any cholesterol level, Span 80 without cholesterol forms none, and Span 60 or Span 40 with cholesterol alone aggregated at acidic pH."
+  ],
+  "methods": [
+    {
+      "id": "thin_film",
+      "label": "Thin film hydration",
+      "requires": [
+        "aqueous_ml",
+        "process_temp_c"
+      ],
+      "skip_checks": [
+        "organic_pct"
+      ],
+      "note": "The standard niosome method. Hydrate above the transition temperature of the Span used."
+    },
+    {
+      "id": "ethanol_injection",
+      "label": "Ethanol injection",
+      "requires": [
+        "organic_ml",
+        "aqueous_ml"
+      ],
+      "note": "Faster and easier to scale than thin film, but residual solvent must be removed."
+    },
+    {
+      "id": "reverse_phase",
+      "label": "Reverse phase evaporation",
+      "requires": [
+        "organic_ml",
+        "aqueous_ml"
+      ],
+      "note": "Higher aqueous volume entrapment, larger vesicles."
+    }
   ]
 }

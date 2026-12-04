@@ -56,6 +56,12 @@
   ],
   "process": [
     {
+      "id": "method",
+      "label": "Method of preparation",
+      "type": "method",
+      "required": true
+    },
+    {
       "id": "aqueous_ml",
       "label": "Dilution water volume",
       "unit": "mL",
@@ -170,6 +176,38 @@
       "design": "required-HLB screen with documented breakage",
       "drug": "none, soybean oil model",
       "provenance": "snippet"
+    }
+  ],
+  "methods": [
+    {
+      "id": "self_emulsifying",
+      "label": "Self-emulsifying (SNEDDS, low energy)",
+      "requires": [],
+      "note": "The blend must emulsify on gentle dilution with no energy input. This is the case where the oil to Smix ratio decides everything, and where the documented failures in this tool come from."
+    },
+    {
+      "id": "high_pressure",
+      "label": "High pressure homogenisation",
+      "requires": [
+        "aqueous_ml"
+      ],
+      "note": "High energy, so it will emulsify compositions that cannot self-emulsify. The composition envelope is correspondingly less binding."
+    },
+    {
+      "id": "ultrasonication",
+      "label": "Ultrasonication",
+      "requires": [
+        "aqueous_ml"
+      ],
+      "note": "High energy, lab scale only."
+    },
+    {
+      "id": "phase_inversion",
+      "label": "Phase inversion temperature",
+      "requires": [
+        "process_temp_c"
+      ],
+      "note": "Uses the temperature-dependent curvature of ethoxylated surfactants. Needs a surfactant with a usable phase inversion temperature."
     }
   ]
 }

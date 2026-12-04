@@ -98,7 +98,9 @@ select:focus-visible, input:focus-visible, button:focus-visible {
   outline: 2px solid var(--ink); outline-offset: 1px;
 }
 .mb4 { margin-bottom: 4px; }
-.row3 { display: grid; grid-template-columns: 1fr 74px 62px; gap: 6px; }
+.trio { display: grid; grid-template-columns: 1fr 78px 66px; gap: 6px; margin-bottom: 2px; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
+.duo > div { min-width: 0; }
 .note { font-size: 12.5px; color: var(--ink-soft); margin: 7px 0 0; }
 .sect {
   font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
@@ -146,7 +148,8 @@ select:focus-visible, input:focus-visible, button:focus-visible {
 /* ---------- verdict ---------- */
 #verdict { margin: 0 0 18px; }
 .vcard { border-left: 3px solid var(--none); background: var(--none-bg); padding: 12px 15px; }
-.vcard b { display: block; font-size: 16px; margin-bottom: 3px; }
+.vcard b { display: block; font-size: 15px; margin-bottom: 4px; line-height: 1.3; }
+.vcard span { display: block; }
 .vcard span { font-size: 13.5px; color: var(--ink-soft); }
 .v-PASS { border-color: var(--pass); background: var(--pass-bg); } .v-PASS b { color: var(--pass); }
 .v-NOTE { border-color: var(--note); background: var(--note-bg); } .v-NOTE b { color: var(--note); }
@@ -227,11 +230,11 @@ td.n { text-align: right; font: 15px var(--mono); white-space: nowrap; }
   display: inline-block; padding: 2px 8px; font-size: 10.5px;
   font-weight: 700; letter-spacing: 0.06em; white-space: nowrap;
 }
-.f-PASS .flag, .flag.f-PASS { background: var(--pass-bg); color: var(--pass); }
-.f-NOTE .flag, .flag.f-NOTE { background: var(--note-bg); color: var(--note); }
-.f-CAUTION .flag, .flag.f-CAUTION { background: var(--caut-bg); color: var(--caut); }
-.f-FAIL .flag, .flag.f-FAIL { background: var(--fail-bg); color: var(--fail); }
-.f-NODATA, .f-NOENVELOPE, .f-NOTCHECKED { background: var(--none-bg); color: var(--none); }
+.flag.f-PASS { background: var(--pass-bg); color: var(--pass); }
+.flag.f-NOTE { background: var(--note-bg); color: var(--note); }
+.flag.f-CAUTION { background: var(--caut-bg); color: var(--caut); }
+.flag.f-FAIL { background: var(--fail-bg); color: var(--fail); }
+.flag.f-NODATA, .flag.f-NOENVELOPE, .flag.f-NOTCHECKED { background: var(--none-bg); color: var(--none); }
 
 /* ---------- composition rules ---------- */
 #rules:not(:empty) { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--rule); }
@@ -269,4 +272,88 @@ td.n { text-align: right; font: 15px var(--mono); white-space: nowrap; }
   .bcore { transform: scaleX(1); }
   .bmark { opacity: 1; }
   #stages li { opacity: 1; color: var(--ink-soft); }
+}
+
+
+/* ---------- everything the renderer emits that had no rules ---------- */
+
+/* column headings above the material rows, so the first field is obviously
+   the material name and not something numeric */
+tr.f-NODATA .lab, tr.f-NOTCHECKED .lab, tr.f-NOENVELOPE .lab { color: var(--ink-faint); }
+tr.f-NODATA .why, tr.f-NOTCHECKED .why { display: none; }
+
+.triohead {
+  display: grid; grid-template-columns: 1fr 78px 66px; gap: 6px;
+  font-size: 10.5px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase;
+  color: var(--ink-faint); margin: 16px 0 5px; padding-top: 12px;
+  border-top: 1px solid var(--rule);
+}
+
+/* method of preparation */
+.methodbox { margin: 2px 0 6px; }
+.methodnote {
+  font-size: 12.5px; color: var(--ink-soft); line-height: 1.45;
+  border-left: 2px solid var(--rule); padding: 7px 0 7px 11px; margin: 9px 0 2px;
+}
+
+/* what to change */
+#fixes:not(:empty) { margin-top: 22px; padding-top: 18px; border-top: 2px solid var(--ink); }
+.fixhd { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+.fixsub { font-size: 12.5px; color: var(--ink-soft); margin: 0 0 14px; max-width: 70ch; }
+.fixstep { display: grid; grid-template-columns: 22px 1fr; gap: 11px; padding: 11px 0; border-top: 1px solid var(--grid); }
+.fixstep:first-of-type { border-top: 0; }
+.fixnum {
+  width: 21px; height: 21px; border-radius: 50%; background: var(--ink); color: var(--paper);
+  font: 600 11px/21px var(--sans); text-align: center;
+}
+.fixwhat { font-size: 14px; }
+.fixwhat b { font-weight: 600; }
+.fixmove { font: 13px var(--mono); margin-top: 3px; }
+.fixmove .from { color: var(--fail); text-decoration: line-through; }
+.fixmove .arr { color: var(--ink-faint); padding: 0 7px; }
+.fixmove .to { color: var(--pass); font-weight: 700; }
+.fixfixes { font-size: 12px; color: var(--ink-soft); margin-top: 4px; }
+.fixdone { margin-top: 15px; padding: 11px 14px; border-left: 3px solid var(--pass); background: var(--pass-bg); font-size: 13.5px; color: var(--pass); }
+.fixpart { margin-top: 15px; padding: 11px 14px; border-left: 3px solid var(--caut); background: var(--caut-bg); font-size: 13.5px; color: var(--caut); }
+
+/* blocked conversions: explained, never fatal */
+.blocked { border-left: 3px solid var(--caut); background: var(--caut-bg); padding: 11px 14px; margin-bottom: 16px; font-size: 13px; }
+.blocked b { display: block; margin-bottom: 3px; }
+
+/* library */
+table.lib { width: 100%; border-collapse: collapse; margin-top: 16px; }
+table.lib th { font-size: 10.5px; padding-bottom: 7px; }
+table.lib td { font-size: 13px; padding: 9px 10px 9px 0; }
+.cell-in { font: inherit; font-size: 12.5px; border: 1px solid var(--rule); background: var(--paper-2); color: var(--ink); padding: 4px 6px; width: 100%; }
+.empty { text-align: left; padding: 30px 0 10px; max-width: 62ch; }
+.empty h3 { font-size: 15px; margin: 0 0 9px; }
+.empty p { font-size: 13.5px; color: var(--ink-soft); margin: 0 0 9px; line-height: 1.55; }
+
+/* reference */
+.stat { display: grid; grid-template-columns: 1fr auto; gap: 7px 20px; margin: 13px 0 18px; max-width: 480px; }
+.stat > div:nth-child(odd) { font-size: 13px; color: var(--ink-soft); }
+.stat > div:nth-child(even) { font: 14px var(--mono); text-align: right; }
+.classcard { border-left: 2px solid var(--rule); padding: 11px 0 11px 14px; margin-bottom: 13px; }
+.classcard b { display: block; font-size: 14px; margin: 5px 0 4px; }
+.classcard p { margin: 0; font-size: 12.5px; color: var(--ink-soft); line-height: 1.55; max-width: 72ch; }
+.st { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 7px; }
+.stvalidated { background: var(--pass-bg); color: var(--pass); }
+.stprovisional { background: var(--caut-bg); color: var(--caut); }
+.stpartial, .stawaitingdata { background: var(--none-bg); color: var(--none); }
+.doi { display: inline-block; font: 11.5px var(--mono); color: var(--note); cursor: pointer; margin: 0 9px 5px 0; }
+.doi:hover { text-decoration: underline; }
+.pill-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin: 9px 0; }
+.mono { font-family: var(--mono); }
+#refBody h3, #libBody h3 { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); margin: 28px 0 10px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
+#refBody p { font-size: 13.5px; color: var(--ink-soft); line-height: 1.6; max-width: 74ch; }
+#refBody, #libBody { background: var(--paper-2); border: 1px solid var(--rule); padding: 20px 24px 28px; }
+.btn.primary { background: var(--ink); color: var(--paper); border-color: var(--ink); font-weight: 600; }
+
+/* print: the PDF is generated from this page, so give it paper styling */
+@media print {
+  body { background: #fff; color: #000; }
+  #top nav, .btnrow, #stages { display: none !important; }
+  .panel, #refBody, #libBody { border: 0; padding: 0; }
+  .cols { display: block; }
+  tr, .fixstep, .rule { break-inside: avoid; }
 }

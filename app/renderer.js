@@ -24,6 +24,8 @@ const UNITS = ["mg", "g", "mL", "µg"];
 
 function buildForm() {
   const cbox = $("#components"); cbox.innerHTML = "";
+  cbox.appendChild(el("div", { class: "triohead" }, [
+    el("span", { text: "Material" }), el("span", { text: "Amount" }), el("span", { text: "Unit" })]));
   (CLS.components || []).forEach((c, i) => {
     cbox.appendChild(el("label", { class: "f", text: c.required || /optional/i.test(c.label) ? c.label : c.label + " (optional)" }));
     const row = el("div", { class: "trio" });
@@ -41,8 +43,34 @@ function buildForm() {
   });
 
   const pbox = $("#process"); pbox.innerHTML = "";
+  // method of preparation. It changes which checks apply, so it comes first.
+  const pbox0 = $("#process");
+  const mdef = (CLS.process || []).find(p => p.type === "method");
+  if (mdef && (CLS.methods || []).length) {
+    pbox0.appendChild(el("label", { class: "f", text: mdef.label }));
+    const msel = el("select", { "data-p": "method", class: "methodbox" });
+    CLS.methods.forEach(m => msel.appendChild(el("option", { value: m.id, text: m.label })));
+    pbox0.appendChild(msel);
+    const mnote = el("div", { class: "methodnote" });
+    const paint = () => {
+      const m = CLS.methods.find(x => x.id === msel.value) || CLS.methods[0];
+      mnote.textContent = m ? m.note || "" : "";
+      const skipped = (m && m.skip_checks) || [];
+      if (skipped.length) {
+        const names = skipped.map(id => {
+          const d = (CLS.derived || []).find(y => y.id === id);
+          return d ? d.label : id;
+        });
+        mnote.textContent += "  This method does not use the checks for: " + names.join(", ") + ".";
+      }
+    };
+    msel.addEventListener("change", () => { paint(); run(); });
+    paint();
+    pbox0.appendChild(mnote);
+  }
+
   const bools = (CLS.process || []).filter(p => p.type === "bool");
-  const nums = (CLS.process || []).filter(p => p.type !== "bool");
+  const nums = (CLS.process || []).filter(p => p.type !== "bool" && p.type !== "method");
   for (let i = 0; i < nums.length; i += 2) {
     const duo = el("div", { class: "duo" });
     nums.slice(i, i + 2).forEach(p => {
@@ -73,9 +101,169 @@ function readRecipe() {
   const process = {};
   (CLS.process || []).forEach(p => {
     const n = $(`[data-p="${p.id}"]`); if (!n) return;
-    process[p.id] = p.type === "bool" ? n.checked : (n.value === "" ? null : Number(n.value));
+    process[p.id] = p.type === "bool" ? n.checked
+                  : p.type === "method" ? n.value
+                  : (n.value === "" ? null : Number(n.value));
   });
   return { components, process };
+}
+
+
+/* ---------- the PDF report ----------
+   Written as a document, not a screenshot of the app: a plain-language
+   interpretation first, then the numbers, then what to change, then exactly
+   what the reference data behind each verdict was. Self-contained HTML so the
+   main process can print it offscreen. */
+function esc(t) {
+  return String(t == null ? "" : t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+}
+
+function interpret(r, cls) {
+  const fails = r.results.filter(x => x.flag === "FAIL");
+  const cauts = r.results.filter(x => x.flag === "CAUTION");
+  const notes = r.results.filter(x => x.flag === "NOTE");
+  const notChecked = r.results.filter(x => x.flag === "NOT CHECKED" || x.flag === "NO DATA");
+  const out = [];
+
+  if (r.errors.length) {
+    out.push("The recipe could not be read, so no verdict was reached. Fix the entries listed and run it again.");
+    return out;
+  }
+  if (fails.length) {
+    out.push("This recipe is outside published practice on " + fails.length + " of " + r.results.length +
+      " parameters: " + fails.map(x => x.label.toLowerCase()).join(", ") + ". " +
+      "No formulation in the reference data has produced the intended structure in this region, so the batch is " +
+      "very likely to fail on composition alone, before anything about technique matters.");
+  } else if (cauts.length) {
+    out.push("Every parameter is inside the full observed range, but " + cauts.length +
+      " sits outside the central 90 percent of published formulations: " +
+      cauts.map(x => x.label.toLowerCase()).join(", ") + ". It is workable but not well explored. Run a control batch alongside.");
+  } else if (notes.length) {
+    out.push("Nothing is outside published practice. Several checks carry thin evidence, so treat them as information rather than a verdict.");
+  } else {
+    out.push("Every parameter sits inside published practice. That means the recipe is not ruled out on composition. " +
+      "It is not a prediction that the batch will work: technique, material grade and purity all matter and none of them are visible here.");
+  }
+
+  if (r.method) out.push("Method of preparation: " + r.method.label + ". " + (r.method.note || ""));
+  if (r.blocked && r.blocked.length) out.push("One or more amounts could not be converted to mass: " + r.blocked.join(" "));
+  if (notChecked.length) out.push("Not checked, because there is no reference data for " +
+    (notChecked.length === 1 ? "it" : "them") + " yet: " + notChecked.map(x => x.label.toLowerCase()).join(", ") + ".");
+
+  const V = cls.validation || {};
+  if (V.specificity_lopo != null) {
+    out.push("Confidence: this class is validated at " + Math.round(V.specificity_lopo * 100) +
+      " percent specificity on held-out papers, meaning that proportion of real published formulations are correctly passed.");
+  } else {
+    out.push("Confidence: this class has had no held-out validation. It is built from " + (cls.sources || []).length +
+      " paper" + ((cls.sources || []).length === 1 ? "" : "s") + ", so every flag is advisory and is capped in severity for that reason.");
+  }
+  return out;
+}
+
+function buildReportHtml(r, sg, recipe) {
+  const d = new Date();
+  const when = d.toLocaleDateString() + " " + d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  const rows = r.results.map(x => {
+    const e = x.envelope || {};
+    const band = e.p5 == null ? "no reference data"
+      : (+e.p5).toFixed(x.dp ?? 2) + " to " + (+e.p95).toFixed(x.dp ?? 2) +
+        (e.lo != null ? "  (full range " + (+e.lo).toFixed(x.dp ?? 2) + " to " + (+e.hi).toFixed(x.dp ?? 2) + ")" : "");
+    const ev = x.n_papers != null ? x.n_papers + " paper" + (x.n_papers === 1 ? "" : "s") : "";
+    return `<tr class="r-${esc(x.flag).replace(/\s/g, "")}">
+      <td><b>${esc(x.label)}</b>${x.why ? `<div class="w">${esc(x.why)}</div>` : ""}</td>
+      <td class="n">${x.value == null ? "&mdash;" : (+x.value).toFixed(x.dp ?? 2)} ${esc(x.unit || "")}</td>
+      <td class="n">${esc(band)}</td>
+      <td class="n">${esc(ev)}</td>
+      <td class="fl">${esc(x.flag)}</td></tr>`;
+  }).join("");
+
+  const comps = (r.normalised || []).filter(c => c.name && c.name !== "none").map(c =>
+    `<tr><td>${esc(c.label || c.role)}</td><td>${esc(c.name)}</td>
+     <td class="n">${esc(c.amount)} ${esc(c.unit)}</td>
+     <td class="n">${c.mg == null ? "not converted" : Math.round(c.mg) + " mg"}</td></tr>`).join("");
+
+  const proc = Object.entries(recipe.process || {}).filter(([k, v]) => v !== null && v !== "" && k !== "method")
+    .map(([k, v]) => `<tr><td>${esc(k.replace(/_/g, " "))}</td><td class="n">${esc(typeof v === "boolean" ? (v ? "yes" : "no") : v)}</td></tr>`).join("");
+
+  const fixes = (sg && sg.steps && sg.steps.length) ? `
+    <h2>What to change so it forms</h2>
+    <p class="sub">Found by re-running the whole check against every alternative, not by a rule of thumb.</p>
+    <ol class="fx">${sg.steps.map(st => `<li><b>${esc(st.label)}</b>${st.name ? " (" + esc(st.name) + ")" : ""}<br>
+      <span class="mv"><s>${esc(st.from)}</s> &rarr; <b>${esc(st.to)}</b></span>
+      ${st.fixed && st.fixed.length ? `<div class="w">Brings inside range: ${esc(st.fixed.join(", "))}</div>` : ""}</li>`).join("")}</ol>
+    <p class="${sg.fixedAll ? "ok" : "part"}">${sg.fixedAll
+      ? "With those changes every parameter sits inside published practice. That is not a promise the batch will work, only that it is no longer ruled out on composition."
+      : "Those changes help but do not clear everything. The rest may need a different material or a different method."}</p>` : "";
+
+  const rules = (r.rules || []).length ? `
+    <h2>Composition rules that apply</h2>
+    ${r.rules.map(x => `<div class="rl"><b>${esc(x.label)}</b><p>${esc(x.why)}</p>
+      <cite>${esc((x.sources || []).join("  ·  "))}${x.n_papers != null ? "   (" + x.n_papers + " paper" + (x.n_papers === 1 ? "" : "s") + ")" : ""}</cite></div>`).join("")}` : "";
+
+  return `<!doctype html><html><head><meta charset="utf-8"><title>NanoCheck report</title><style>
+  @page { size: A4; }
+  body { font: 10.5pt/1.5 "Segoe UI", system-ui, sans-serif; color: #111; margin: 0; }
+  h1 { font-size: 19pt; margin: 0 0 2px; letter-spacing: -0.01em; }
+  .meta { color: #666; font-size: 9pt; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 2px solid #111; }
+  h2 { font-size: 10pt; text-transform: uppercase; letter-spacing: .09em; color: #555;
+       margin: 24px 0 9px; padding-bottom: 6px; border-bottom: 1px solid #ccc; }
+  .verdict { border-left: 4px solid #999; padding: 11px 15px; margin-bottom: 16px; background: #f4f4f4; }
+  .verdict b { font-size: 13pt; display: block; }
+  .v-FAIL { border-color: #9C2B1B; background: #fbeae8; } .v-FAIL b { color: #9C2B1B; }
+  .v-CAUTION { border-color: #A8700C; background: #fdf4e3; } .v-CAUTION b { color: #A8700C; }
+  .v-NOTE { border-color: #5B6E86; background: #eef1f5; } .v-NOTE b { color: #5B6E86; }
+  .v-PASS { border-color: #0E7C66; background: #e7f2eb; } .v-PASS b { color: #0E7C66; }
+  p.int { margin: 0 0 9px; max-width: 95%; }
+  table { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+  th { text-align: left; font-size: 8pt; text-transform: uppercase; letter-spacing: .06em; color: #666;
+       border-bottom: 1px solid #bbb; padding: 0 8px 5px 0; }
+  td { padding: 7px 8px 7px 0; border-bottom: 1px solid #e6e6e6; vertical-align: top; }
+  td.n { text-align: right; font-family: Consolas, monospace; white-space: nowrap; }
+  td.fl { text-align: right; font-size: 8pt; font-weight: 700; }
+  .r-FAIL td.fl { color: #9C2B1B; } .r-CAUTION td.fl { color: #A8700C; }
+  .r-NOTE td.fl { color: #5B6E86; } .r-PASS td.fl { color: #0E7C66; }
+  .w { font-size: 8.5pt; color: #555; margin-top: 3px; }
+  .sub { font-size: 9pt; color: #555; margin: 0 0 10px; }
+  ol.fx { padding-left: 18px; } ol.fx li { margin-bottom: 11px; }
+  .mv { font-family: Consolas, monospace; font-size: 9.5pt; }
+  .ok { border-left: 3px solid #0E7C66; background: #e7f2eb; padding: 9px 13px; color: #0E7C66; }
+  .part { border-left: 3px solid #A8700C; background: #fdf4e3; padding: 9px 13px; color: #A8700C; }
+  .rl { border-left: 3px solid #A8700C; background: #fdf4e3; padding: 9px 13px; margin-bottom: 8px; }
+  .rl p { margin: 4px 0 0; font-size: 9pt; } .rl cite { font-size: 8pt; color: #666; font-style: normal; }
+  .foot { margin-top: 26px; padding-top: 11px; border-top: 1px solid #ccc; font-size: 8.5pt; color: #666; }
+  tr, li, .rl { break-inside: avoid; }
+  </style></head><body>
+  <h1>NanoCheck report</h1>
+  <div class="meta">${esc(CLS.label)} &nbsp;·&nbsp; ${esc(when)} &nbsp;·&nbsp; NanoCheck ${esc(CFG.version || "")}</div>
+
+  <div class="verdict v-${esc(r.verdict).replace(/\s/g, "")}">
+    <b>${esc(r.verdict)}</b>
+    <span>${esc((VERDICT_TEXT[r.verdict] || ["", ""])[0])}</span>
+  </div>
+
+  <h2>Interpretation</h2>
+  ${interpret(r, CLS).map(t => `<p class="int">${esc(t)}</p>`).join("")}
+
+  <h2>Parameters</h2>
+  <table><thead><tr><th>Parameter</th><th class="n">This recipe</th>
+    <th class="n">Published central range</th><th class="n">Evidence</th><th></th></tr></thead>
+    <tbody>${rows}</tbody></table>
+
+  ${rules}
+  ${fixes}
+
+  <h2>Recipe as entered</h2>
+  <table><thead><tr><th>Role</th><th>Material</th><th class="n">Entered</th><th class="n">As mass</th></tr></thead>
+    <tbody>${comps}</tbody></table>
+  ${proc ? `<table style="margin-top:10px"><thead><tr><th>Process</th><th class="n">Value</th></tr></thead><tbody>${proc}</tbody></table>` : ""}
+
+  <div class="foot">
+    A pass means this recipe sits where particles have been reported, not that the batch will succeed.
+    NanoCheck does not predict particle size, entrapment efficiency or drug loading, because the published
+    literature does not support prediction across laboratories.
+    Generated by NanoCheck, github.com/manavpratapsharma-lang/nanocheck
+  </div></body></html>`;
 }
 
 /* ---------- the check ---------- */
@@ -202,7 +390,7 @@ function run() {
              : r.verdict === "CAUTION" ? `${nCaut} parameter${nCaut > 1 ? "s" : ""} ${head}`
              : r.verdict === "PASS" ? `All ${nTot} parameters ${head}` : head;
   const v = $("#verdict");
-  v.className = "v-" + (r.verdict === "NO ENVELOPE" ? "NOENV" : r.verdict === "INPUT ERROR" ? "INPUT" : r.verdict);
+  v.className = "vcard v-" + String(r.verdict).replace(/\s/g, "");
   v.innerHTML = ""; v.append(el("b", { text: lead }), el("span", { text: sub }));
   const V = CLS.validation || {};
   $("#resCount").textContent = (V.specificity_lopo != null)
@@ -244,6 +432,45 @@ function run() {
         el("cite", { text: (ru.sources || []).join("  \u00b7  ") + (np != null ? "   (" + np + " paper" + (np === 1 ? "" : "s") + ")" : "") })
       ]));
     });
+  }
+
+  // blocked conversions, explained rather than fatal
+  const eb = $("#errors"); eb.innerHTML = "";
+  (r.blocked || []).forEach(b => {
+    eb.appendChild(el("div", { class: "blocked" }, [
+      el("b", { text: "Could not convert this amount" }), el("span", { text: b })]));
+  });
+  (r.errors || []).forEach(e => eb.appendChild(el("div", { class: "err", text: e })));
+
+  // what to change. Only worth showing when something is actually wrong.
+  lastResult = { r, recipe, sg: null };
+  const fx = $("#fixes"); fx.innerHTML = "";
+  if (r.verdict === "FAIL" || r.verdict === "CAUTION" || (r.blocked || []).length) {
+    let sg = null;
+    try { sg = suggest(recipe, CLS, CFG.materials, CFG.rules); } catch (e) { sg = null; }
+    lastResult.sg = sg;
+    if (sg && sg.needed && sg.steps.length) {
+      fx.appendChild(el("div", { class: "fixhd", text: "What to change so it forms" }));
+      fx.appendChild(el("p", { class: "fixsub",
+        text: "Found by re-running the full check against every alternative, not by a rule of thumb. Each step is the single change that moves the most parameters inside published ranges." }));
+      sg.steps.forEach((st, i) => {
+        const body = el("div");
+        body.appendChild(el("div", { class: "fixwhat" }, [
+          el("b", { text: st.label }), document.createTextNode(st.name ? "  (" + st.name + ")" : "")]));
+        body.appendChild(el("div", { class: "fixmove" }, [
+          el("span", { class: "from", text: st.from }),
+          el("span", { class: "arr", text: "\u2192" }),
+          el("span", { class: "to", text: st.to })]));
+        if (st.fixed && st.fixed.length)
+          body.appendChild(el("div", { class: "fixfixes", text: "Brings inside range: " + st.fixed.join(", ") }));
+        fx.appendChild(el("div", { class: "fixstep" }, [
+          el("div", { class: "fixnum", text: String(i + 1) }), body]));
+      });
+      fx.appendChild(el("div", { class: sg.fixedAll ? "fixdone" : "fixpart",
+        text: sg.fixedAll
+          ? "With those changes every parameter sits inside published practice. That is not a promise the batch will work, only that it is no longer ruled out on composition."
+          : "Those changes help but do not clear everything. The remaining failures may need a different material or a different method." }));
+    }
   }
 
   // one orchestrated sequence: stages tick through, then the bands draw and
@@ -420,6 +647,22 @@ function loadDemo() {
   buildForm(); run();
   $("#saveBtn").addEventListener("click", saveRecord);
   $("#runBtn") && $("#runBtn").addEventListener("click", run);
+  $("#pdfBtn") && $("#pdfBtn").addEventListener("click", async () => {
+    if (!lastResult) { run(); }
+    if (!lastResult) return;
+    const btn = $("#pdfBtn"), was = btn.textContent;
+    btn.textContent = "Preparing\u2026"; btn.disabled = true;
+    try {
+      const html = buildReportHtml(lastResult.r, lastResult.sg, lastResult.recipe);
+      const stamp = new Date().toISOString().slice(0, 10);
+      const res = await window.api.exportPdf({ html, suggested: `nanocheck-${CLS.id}-${stamp}.pdf` });
+      btn.textContent = res && res.ok ? "Saved" : (res && res.cancelled ? was : "Could not save");
+      if (res && res.ok) setTimeout(() => { btn.textContent = was; }, 2200);
+      else if (!res || !res.cancelled) setTimeout(() => { btn.textContent = was; }, 2600);
+    } catch (e) {
+      btn.textContent = "Could not save"; setTimeout(() => { btn.textContent = was; }, 2600);
+    } finally { btn.disabled = false; }
+  });
   $("#demoBtn").addEventListener("click", loadDemo);
   $("#clearBtn").addEventListener("click", () => { buildForm(); run(); });
 })();

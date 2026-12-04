@@ -49,6 +49,34 @@ ipcMain.handle("load-config", () => ({
   version: readJson(path.join(ROOT, "package.json"), {}).version || "0.0.0"
 }));
 
+ipcMain.handle("export-pdf", async (_e, { html, suggested }) => {
+  const { dialog, BrowserWindow } = require("electron");
+  const res = await dialog.showSaveDialog({
+    title: "Save report",
+    defaultPath: suggested || "nanocheck-report.pdf",
+    filters: [{ name: "PDF", extensions: ["pdf"] }]
+  });
+  if (res.canceled || !res.filePath) return { ok: false, cancelled: true };
+
+  // Render in a hidden window so the report is laid out for paper rather than
+  // being a screenshot of the app.
+  const win = new BrowserWindow({ show: false, webPreferences: { offscreen: true, javascript: false } });
+  try {
+    await win.loadURL("data:text/html;charset=utf-8," + encodeURIComponent(html));
+    const pdf = await win.webContents.printToPDF({
+      pageSize: "A4",
+      printBackground: true,
+      margins: { top: 0.6, bottom: 0.6, left: 0.6, right: 0.6 }
+    });
+    fs.writeFileSync(res.filePath, pdf);
+    return { ok: true, filePath: res.filePath };
+  } catch (err) {
+    return { ok: false, error: String(err && err.message || err) };
+  } finally {
+    win.destroy();
+  }
+});
+
 ipcMain.handle("library-read", () => readJson(userFile(), []));
 ipcMain.handle("library-write", (_e, records) => {
   fs.mkdirSync(path.dirname(userFile()), { recursive: true });

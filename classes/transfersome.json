@@ -50,6 +50,12 @@
   ],
   "process": [
     {
+      "id": "method",
+      "label": "Method of preparation",
+      "type": "method",
+      "required": true
+    },
+    {
       "id": "aqueous_ml",
       "label": "Hydration volume",
       "unit": "mL",
@@ -166,6 +172,34 @@
       "design": "screening",
       "drug": "loxoprofen",
       "provenance": "snippet"
+    }
+  ],
+  "methods": [
+    {
+      "id": "thin_film",
+      "label": "Thin film hydration",
+      "requires": [
+        "aqueous_ml",
+        "process_temp_c"
+      ],
+      "note": "The usual route for phospholipid vesicles. Follow with sonication or extrusion to bring the size down."
+    },
+    {
+      "id": "ethanol_injection",
+      "label": "Ethanol injection (ethosome)",
+      "requires": [
+        "aqueous_ml",
+        "ethanol_pct"
+      ],
+      "note": "For ethosomes the ethanol stays in the formulation rather than being removed, which is what makes the vesicle deformable. The ethanol fraction is then the critical parameter."
+    },
+    {
+      "id": "mechanical_dispersion",
+      "label": "Mechanical dispersion",
+      "requires": [
+        "aqueous_ml"
+      ],
+      "note": "Simplest route, widest size distribution."
     }
   ]
 }

@@ -54,6 +54,12 @@
   ],
   "process": [
     {
+      "id": "method",
+      "label": "Method of preparation",
+      "type": "method",
+      "required": true
+    },
+    {
       "id": "aqueous_ml",
       "label": "Aqueous phase volume",
       "unit": "mL",
@@ -291,6 +297,50 @@
       "design": "RSM plus surfactant series",
       "drug": "erythromycin",
       "lipid": "glyceryl monostearate"
+    }
+  ],
+  "methods": [
+    {
+      "id": "hot_homog_sonication",
+      "label": "Hot homogenisation then probe sonication",
+      "requires": [
+        "aqueous_ml",
+        "process_temp_c",
+        "homog_rpm",
+        "sonication_min"
+      ],
+      "note": "The commonest route. The lipid must be fully molten before the hot aqueous phase is added, or the emulsion never forms properly."
+    },
+    {
+      "id": "hot_homogenisation",
+      "label": "Hot high-pressure homogenisation",
+      "requires": [
+        "aqueous_ml",
+        "process_temp_c",
+        "homog_rpm"
+      ],
+      "note": "Scales well and avoids organic solvent. Needs a high-pressure homogeniser."
+    },
+    {
+      "id": "solvent_emulsification",
+      "label": "Solvent emulsification and evaporation",
+      "requires": [
+        "organic_ml",
+        "aqueous_ml"
+      ],
+      "note": "Useful for thermolabile drugs because it avoids melting the lipid, but the solvent must be fully removed."
+    },
+    {
+      "id": "microemulsion",
+      "label": "Microemulsion dilution",
+      "requires": [
+        "aqueous_ml",
+        "process_temp_c"
+      ],
+      "skip_checks": [
+        "organic_pct"
+      ],
+      "note": "A hot microemulsion is dispersed into cold water. Very small particles, but the dispersion is dilute."
     }
   ]
 }

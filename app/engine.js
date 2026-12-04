@@ -25,8 +25,17 @@ function toMg(materials, name, amount, unit) {
   if (u === "ml" || u === "l") {
     const ml = u === "l" ? a * 1000 : a;
     const m = lookup(materials, name);
-    if (!m || m.density == null)
-      return { mg: null, error: `no density on file for ${name}. Weigh it, or add a density to materials.json.` };
+    // A missing density must never stop the check. If the material is a solid,
+    // the right answer is to weigh it, not to invent a density; if it is a
+    // liquid we simply do not know yet. Either way, say so and carry on with
+    // every other parameter.
+    if (!m || m.density == null) {
+      const state = m && m.state;
+      const msg = (state === "solid" || state === "semisolid")
+        ? `${name} is a ${state} at room temperature, so a volume cannot be converted. Weigh it and enter the amount in mg.`
+        : `No density on file for ${name}, so mL cannot be converted to mass. Enter it in mg, or add a density to materials.json.`;
+      return { mg: null, blocked: msg };
+    }
     const mg = ml * 1000 * m.density;
     return { mg, note: `${ml} mL of ${name} at ${m.density} g/mL = ${Math.round(mg)} mg` };
   }
@@ -250,12 +259,13 @@ function evalRules(rulesDoc, carrierClass, ctx, derivedByIndex) {
 /* Main entry point.
    recipe = { components:[{role,name,amount,unit}], process:{...} } */
 function check(recipe, carrierClass, materials, rulesDoc) {
-  const notes = [], errors = [];
+  const notes = [], errors = [], blocked = [];
   const norm = (recipe.components || []).map(c => {
     if (!c.name || c.name === "none" || c.amount === "" || c.amount == null)
       return { ...c, mg: null };
     const r = toMg(materials, c.name, c.amount, c.unit);
     if (r.error) errors.push(`${c.label || c.role}: ${r.error}`);
+    if (r.blocked) blocked.push(`${c.label || c.role}: ${r.blocked}`);
     if (r.note) notes.push(r.note);
     const m = lookup(materials, c.name);
     if (m && m.warn && String(c.unit).toLowerCase() === "ml") notes.push(`${c.name}: ${m.warn}`);
@@ -268,7 +278,10 @@ function check(recipe, carrierClass, materials, rulesDoc) {
     : (Number(p.organic_ml) || 0) + (Number(p.aqueous_ml) || 0);
   const ctx = { norm, process: p, materials, finalVolume };
 
-  const results = (carrierClass.derived || []).map(d => {
+  const method = (carrierClass.methods || []).find(m => m.id === p.method) || null;
+  const skip = new Set((method && method.skip_checks) || []);
+
+  const results = (carrierClass.derived || []).filter(d => !skip.has(d.id)).map(d => {
     const value = evalFormula(d.formula, ctx);
     const flag = flagFor(value, d.envelope, d.tier || "validated");
     return {
@@ -312,7 +325,131 @@ function check(recipe, carrierClass, materials, rulesDoc) {
   else if (counts.PASS) verdict = "PASS";
   else verdict = "NO ENVELOPE";
 
-  return { results, rules, counts, verdict, notes, errors, finalVolume, normalised: norm };
+  return { results, rules, counts, verdict, notes, errors, blocked, method, finalVolume, normalised: norm };
 }
 
-if (typeof module !== "undefined") module.exports = { check, toMg, lookup, FORMULAS, flagFor };
+
+/* ---------- what to change ----------
+   Not a heuristic. This searches the real engine: it varies one quantity at a
+   time over a realistic range, re-runs the whole check, and keeps whatever
+   actually moves parameters inside their published ranges. Then it does it
+   again on top of the winner, up to three changes, which is how a recipe with
+   several linked failures (every one of which depends on the same component)
+   gets fixed in one answer. */
+
+const FIX_SCORE = { PASS: 3, NOTE: 2, CAUTION: 1, FAIL: 0 };
+
+function scoreOf(r) {
+  let s = 0;
+  r.results.forEach(x => { if (x.flag in FIX_SCORE) s += FIX_SCORE[x.flag]; });
+  r.rules.forEach(x => { s -= (x.flag === "FAIL" ? 3 : x.flag === "CAUTION" ? 2 : 1); });
+  if (r.errors.length || r.blocked.length) s -= 5;
+  return s;
+}
+function nFail(r) { return r.results.filter(x => x.flag === "FAIL").length; }
+
+function massGrid(current) {
+  // 0.1 mg to 20 g, log spaced, plus some round numbers a person would weigh
+  const g = [];
+  for (let e = -1; e <= 4.3; e += 0.08) g.push(Math.pow(10, e));
+  [1,2,5,10,15,20,25,30,40,50,75,100,125,150,200,250,300,400,500,750,1000].forEach(v => g.push(v));
+  if (current > 0) g.push(current);
+  return [...new Set(g.map(v => v >= 100 ? Math.round(v / 5) * 5 : Math.round(v * 10) / 10))].sort((a, b) => a - b);
+}
+
+function cloneRecipe(r) {
+  return { components: r.components.map(c => ({ ...c })), process: { ...r.process } };
+}
+
+function trialsFor(recipe, carrierClass) {
+  const t = [];
+  // booleans first: "evaporate the solvent to completion" beats "use a tenth
+  // of the solvent" when both score the same
+  (carrierClass.process || []).forEach(p => {
+    if (p.type !== "bool") return;
+    const cur = recipe.process[p.id];
+    t.push({ kind: "process", id: p.id, label: p.label, to: !cur, unit: "",
+             apply: r => { r.process[p.id] = !cur; } });
+  });
+  recipe.components.forEach((c, i) => {
+    if (!c.name || c.name === "none") return;
+    const cur = Number(c.amount) || 0;
+    massGrid(cur).forEach(mg => {
+      if (mg === cur && String(c.unit).toLowerCase() === "mg") return;
+      t.push({
+        kind: "component", i, label: c.label || c.role, name: c.name,
+        to: mg, unit: "mg",
+        apply: r => { r.components[i].amount = mg; r.components[i].unit = "mg"; }
+      });
+    });
+  });
+  (carrierClass.process || []).forEach(p => {
+    const cur = recipe.process[p.id];
+    if (p.type === "bool") {
+      return;
+    } else {
+      const vals = /_ml$/.test(p.id) ? [1,2,3,5,7.5,10,15,20,25,30,40,50,75,100]
+                 : /temp/.test(p.id) ? [25,30,40,45,50,55,60,65,70,75,80,85,90]
+                 : /rpm/.test(p.id) ? [5000,8000,10000,12000,15000,20000,24000]
+                 : [0,1,2,3,5,7.5,10,15,20,25,30,40,50,60];
+      vals.forEach(v => {
+        if (v === Number(cur)) return;
+        t.push({ kind: "process", id: p.id, label: p.label, to: v, unit: p.unit || "",
+                 apply: r => { r.process[p.id] = v; } });
+      });
+    }
+  });
+  return t;
+}
+
+function suggest(recipe, carrierClass, materials, rulesDoc, maxChanges = 3) {
+  const base = check(recipe, carrierClass, materials, rulesDoc);
+  if (!nFail(base) && !base.blocked.length && !base.errors.length) {
+    return { needed: false, base, steps: [], final: base };
+  }
+  let working = cloneRecipe(recipe);
+  let current = base;
+  const steps = [];
+
+  for (let round = 0; round < maxChanges; round++) {
+    if (!nFail(current) && !current.blocked.length) break;
+    let best = null;
+    for (const tr of trialsFor(working, carrierClass)) {
+      const cand = cloneRecipe(working);
+      tr.apply(cand);
+      let r;
+      try { r = check(cand, carrierClass, materials, rulesDoc); } catch (e) { continue; }
+      const sc = scoreOf(r);
+      if (!best || sc > best.sc || (sc === best.sc && nFail(r) < nFail(best.r))) {
+        best = { sc, r, tr, cand };
+      }
+    }
+    if (!best || best.sc <= scoreOf(current)) break;
+
+    const before = working.components[best.tr.i];
+    steps.push({
+      kind: best.tr.kind,
+      label: best.tr.label,
+      name: best.tr.name,
+      from: best.tr.kind === "component"
+        ? `${before.amount || 0} ${before.unit || "mg"}`
+        : (working.process[best.tr.id] == null ? "not set"
+           : typeof working.process[best.tr.id] === "boolean"
+             ? (working.process[best.tr.id] ? "yes" : "no")
+             : `${working.process[best.tr.id]} ${best.tr.unit}`.trim()),
+      to: best.tr.kind === "process" && typeof best.tr.to === "boolean"
+        ? (best.tr.to ? "yes" : "no")
+        : `${best.tr.to} ${best.tr.unit}`.trim(),
+      fixed: current.results.filter(x => x.flag === "FAIL")
+        .filter(x => { const m = best.r.results.find(y => y.id === x.id); return m && m.flag !== "FAIL"; })
+        .map(x => x.label),
+      verdictAfter: best.r.verdict
+    });
+    working = best.cand;
+    current = best.r;
+  }
+
+  return { needed: true, base, steps, final: current, fixedAll: nFail(current) === 0 };
+}
+
+if (typeof module !== "undefined") module.exports = { check, suggest, toMg, lookup, FORMULAS, flagFor };

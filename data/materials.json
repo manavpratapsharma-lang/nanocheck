@@ -7,7 +7,8 @@
       "tc_c": 16,
       "aliases": [
         "sorbitan monolaurate"
-      ]
+      ],
+      "state": "liquid"
     },
     "Span 40": {
       "hlb": 6.7,
@@ -15,7 +16,9 @@
       "tc_c": 42,
       "aliases": [
         "sorbitan monopalmitate"
-      ]
+      ],
+      "state": "solid",
+      "warn": "Span 40 is a solid at room temperature. Weigh it; do not measure it by volume."
     },
     "Span 60": {
       "hlb": 4.7,
@@ -23,7 +26,9 @@
       "tc_c": 53,
       "aliases": [
         "sorbitan monostearate"
-      ]
+      ],
+      "state": "solid",
+      "warn": "Span 60 is a solid at room temperature. Weigh it; do not measure it by volume."
     },
     "Span 65": {
       "hlb": 2.1,
@@ -31,7 +36,9 @@
       "tc_c": 53,
       "aliases": [
         "sorbitan tristearate"
-      ]
+      ],
+      "state": "solid",
+      "warn": "Span 65 is a solid at room temperature. Weigh it; do not measure it by volume."
     },
     "Span 80": {
       "hlb": 4.3,
@@ -39,7 +46,8 @@
       "tc_c": -12,
       "aliases": [
         "sorbitan monooleate"
-      ]
+      ],
+      "state": "liquid"
     },
     "Span 85": {
       "hlb": 1.8,
@@ -47,7 +55,8 @@
       "tc_c": null,
       "aliases": [
         "sorbitan trioleate"
-      ]
+      ],
+      "state": "liquid"
     },
     "Tween 20": {
       "hlb": 16.7,
@@ -55,7 +64,8 @@
       "tc_c": null,
       "aliases": [
         "polysorbate 20"
-      ]
+      ],
+      "state": "liquid"
     },
     "Tween 40": {
       "hlb": 15.6,
@@ -63,7 +73,8 @@
       "tc_c": null,
       "aliases": [
         "polysorbate 40"
-      ]
+      ],
+      "state": "liquid"
     },
     "Tween 60": {
       "hlb": 14.9,
@@ -72,7 +83,8 @@
       "aliases": [
         "polysorbate 60"
       ],
-      "warn": "semi-solid at room temperature; weigh rather than pipette"
+      "warn": "semi-solid at room temperature; weigh rather than pipette",
+      "state": "liquid"
     },
     "Tween 80": {
       "hlb": 15.0,
@@ -81,13 +93,16 @@
       "aliases": [
         "polysorbate 80"
       ],
-      "warn": "viscous; 0.2 mL is about 214 mg. Weigh it."
+      "warn": "viscous; 0.2 mL is about 214 mg. Weigh it.",
+      "state": "liquid"
     },
     "Brij 35": {
       "hlb": 16.9,
       "density": null,
       "tc_c": null,
-      "aliases": []
+      "aliases": [],
+      "state": "solid",
+      "warn": "Brij 35 is a solid at room temperature. Weigh it; do not measure it by volume."
     },
     "Pluronic F127": {
       "hlb": 22.0,
@@ -95,7 +110,9 @@
       "tc_c": null,
       "aliases": [
         "poloxamer 407"
-      ]
+      ],
+      "state": "solid",
+      "warn": "Pluronic F127 is a solid at room temperature. Weigh it; do not measure it by volume."
     },
     "Poloxamer 188": {
       "hlb": 29.0,
@@ -104,7 +121,8 @@
       "aliases": [
         "Pluronic F68"
       ],
-      "warn": "Poloxamer 188 is cited in several SLN papers but the IUPAC/commercial grades are 184, 188, 237, 338, 407. Confirm which grade you actually have."
+      "warn": "Poloxamer 188 is cited in several SLN papers but the IUPAC/commercial grades are 184, 188, 237, 338, 407. Confirm which grade you actually have.",
+      "state": "solid"
     },
     "Poloxamer 407": {
       "hlb": 22.0,
@@ -112,23 +130,27 @@
       "tc_c": null,
       "aliases": [
         "Pluronic F127"
-      ]
+      ],
+      "state": "solid",
+      "warn": "Poloxamer 407 is a solid at room temperature. Weigh it; do not measure it by volume."
     },
     "Cremophor RH40": {
       "hlb": 14.5,
-      "density": null,
+      "density": 1.05,
       "tc_c": null,
       "aliases": [
         "Kolliphor RH40"
-      ]
+      ],
+      "state": "liquid"
     },
     "Kolliphor RH40": {
       "hlb": 14.5,
-      "density": null,
+      "density": 1.05,
       "tc_c": null,
       "aliases": [
         "Cremophor RH40"
-      ]
+      ],
+      "state": "liquid"
     },
     "Cremophor EL": {
       "hlb": 13.0,
@@ -136,7 +158,8 @@
       "tc_c": null,
       "aliases": [
         "Kolliphor EL"
-      ]
+      ],
+      "state": "liquid"
     },
     "Kolliphor EL": {
       "hlb": 13.0,
@@ -144,13 +167,15 @@
       "tc_c": null,
       "aliases": [
         "Cremophor EL"
-      ]
+      ],
+      "state": "liquid"
     },
     "Labrasol": {
       "hlb": 12.0,
       "density": 1.06,
       "tc_c": null,
-      "aliases": []
+      "aliases": [],
+      "state": "liquid"
     },
     "TPGS": {
       "hlb": 13.2,
@@ -158,31 +183,41 @@
       "tc_c": null,
       "aliases": [
         "vitamin E TPGS"
-      ]
+      ],
+      "state": "solid",
+      "warn": "TPGS is a solid at room temperature. Weigh it; do not measure it by volume."
     },
     "Sodium deoxycholate": {
       "hlb": 16.0,
       "density": null,
       "tc_c": null,
-      "aliases": []
+      "aliases": [],
+      "state": "solid",
+      "warn": "Sodium deoxycholate is a solid at room temperature. Weigh it; do not measure it by volume."
     },
     "Sodium cholate": {
       "hlb": 18.0,
       "density": null,
       "tc_c": null,
-      "aliases": []
+      "aliases": [],
+      "state": "solid",
+      "warn": "Sodium cholate is a solid at room temperature. Weigh it; do not measure it by volume."
     },
     "Dicetyl phosphate": {
       "hlb": null,
       "density": null,
       "tc_c": null,
-      "aliases": []
+      "aliases": [],
+      "state": "solid",
+      "warn": "Dicetyl phosphate is a solid at room temperature. Weigh it; do not measure it by volume."
     },
     "Soluplus": {
       "hlb": null,
       "density": null,
       "tc_c": null,
-      "aliases": []
+      "aliases": [],
+      "state": "solid",
+      "warn": "Soluplus is a solid at room temperature. Weigh it; do not measure it by volume."
     },
     "PVA": {
       "hlb": null,
@@ -190,7 +225,9 @@
       "tc_c": null,
       "aliases": [
         "polyvinyl alcohol"
-      ]
+      ],
+      "state": "solid",
+      "warn": "PVA is a solid at room temperature. Weigh it; do not measure it by volume."
     },
     "Lecithin": {
       "hlb": 4.0,
@@ -199,7 +236,8 @@
       "aliases": [
         "soya lecithin"
       ],
-      "warn": "HLB varies widely with grade, roughly 4 to 9"
+      "warn": "HLB varies widely with grade, roughly 4 to 9",
+      "state": "semisolid"
     },
     "Glyceryl monostearate": {
       "hlb": 3.8,
@@ -207,7 +245,9 @@
       "mp_c": 57,
       "aliases": [
         "GMS"
-      ]
+      ],
+      "state": "solid",
+      "warn": "Glyceryl monostearate is a solid at room temperature. Weigh it; do not measure it by volume."
     },
     "Compritol 888 ATO": {
       "hlb": 2.0,
@@ -215,7 +255,9 @@
       "mp_c": 71,
       "aliases": [
         "glyceryl behenate"
-      ]
+      ],
+      "state": "solid",
+      "warn": "Compritol 888 ATO is a solid at room temperature. Weigh it; do not measure it by volume."
     },
     "Precirol ATO 5": {
       "hlb": 2.0,
@@ -223,7 +265,9 @@
       "mp_c": 54,
       "aliases": [
         "glyceryl palmitostearate"
-      ]
+      ],
+      "state": "solid",
+      "warn": "Precirol ATO 5 is a solid at room temperature. Weigh it; do not measure it by volume."
     },
     "Stearic acid": {
       "hlb": 15.0,
@@ -231,7 +275,8 @@
       "mp_c": 69,
       "aliases": [
         "octadecanoic acid"
-      ]
+      ],
+      "state": "solid"
     },
     "Tristearin": {
       "hlb": null,
@@ -239,7 +284,9 @@
       "mp_c": 72,
       "aliases": [
         "glyceryl tristearate"
-      ]
+      ],
+      "state": "solid",
+      "warn": "Tristearin is a solid at room temperature. Weigh it; do not measure it by volume."
     },
     "Dynasan 114": {
       "hlb": null,
@@ -247,37 +294,48 @@
       "mp_c": 56,
       "aliases": [
         "trimyristin"
-      ]
+      ],
+      "state": "solid",
+      "warn": "Dynasan 114 is a solid at room temperature. Weigh it; do not measure it by volume."
     },
     "Oleic acid": {
       "hlb": 1.0,
       "density": 0.895,
       "mp_c": 14,
-      "aliases": []
+      "aliases": [],
+      "state": "liquid"
     },
     "Capryol 90": {
       "hlb": 6.0,
       "density": 0.95,
       "mp_c": null,
-      "aliases": []
+      "aliases": [
+        "propylene glycol monocaprylate"
+      ],
+      "state": "liquid"
     },
     "Labrafac": {
       "hlb": 1.0,
       "density": 0.94,
       "mp_c": null,
-      "aliases": []
+      "aliases": [
+        "Labrafac lipophile WL1349"
+      ],
+      "state": "liquid"
     },
     "Miglyol 812": {
       "hlb": null,
       "density": 0.945,
       "mp_c": null,
-      "aliases": []
+      "aliases": [],
+      "state": "liquid"
     },
     "Castor oil": {
       "hlb": 14.0,
       "density": 0.961,
       "mp_c": null,
-      "aliases": []
+      "aliases": [],
+      "state": "liquid"
     },
     "Isopropyl myristate": {
       "hlb": 11.5,
@@ -285,31 +343,36 @@
       "mp_c": null,
       "aliases": [
         "IPM"
-      ]
+      ],
+      "state": "liquid"
     },
     "Olive oil": {
       "hlb": 7.0,
       "density": 0.911,
       "mp_c": null,
-      "aliases": []
+      "aliases": [],
+      "state": "liquid"
     },
     "Transcutol P": {
       "hlb": 4.2,
       "density": 0.988,
       "mp_c": null,
-      "aliases": []
+      "aliases": [],
+      "state": "liquid"
     },
     "PEG 400": {
       "hlb": null,
       "density": 1.128,
       "mp_c": null,
-      "aliases": []
+      "aliases": [],
+      "state": "liquid"
     },
     "Propylene glycol": {
       "hlb": null,
       "density": 1.036,
       "mp_c": null,
-      "aliases": []
+      "aliases": [],
+      "state": "liquid"
     },
     "Glycerol": {
       "hlb": null,
@@ -317,7 +380,8 @@
       "mp_c": null,
       "aliases": [
         "glycerin"
-      ]
+      ],
+      "state": "liquid"
     },
     "Ethanol": {
       "hlb": null,
@@ -325,13 +389,15 @@
       "mp_c": null,
       "aliases": [
         "absolute ethanol"
-      ]
+      ],
+      "state": "liquid"
     },
     "Methanol": {
       "hlb": null,
       "density": 0.792,
       "mp_c": null,
-      "aliases": []
+      "aliases": [],
+      "state": "liquid"
     },
     "Isopropanol": {
       "hlb": null,
@@ -340,19 +406,22 @@
       "aliases": [
         "IPA",
         "isopropyl alcohol"
-      ]
+      ],
+      "state": "liquid"
     },
     "Acetone": {
       "hlb": null,
       "density": 0.784,
       "mp_c": null,
-      "aliases": []
+      "aliases": [],
+      "state": "liquid"
     },
     "Chloroform": {
       "hlb": null,
       "density": 1.489,
       "mp_c": null,
-      "aliases": []
+      "aliases": [],
+      "state": "liquid"
     },
     "Dichloromethane": {
       "hlb": null,
@@ -360,13 +429,15 @@
       "mp_c": null,
       "aliases": [
         "DCM"
-      ]
+      ],
+      "state": "liquid"
     },
     "Water": {
       "hlb": null,
       "density": 1.0,
       "mp_c": null,
-      "aliases": []
+      "aliases": [],
+      "state": "liquid"
     },
     "Cetyl palmitate": {
       "hlb": null,
@@ -374,7 +445,9 @@
       "mp_c": 54,
       "aliases": [
         "hexadecyl hexadecanoate"
-      ]
+      ],
+      "state": "solid",
+      "warn": "Cetyl palmitate is a solid at room temperature. Weigh it; do not measure it by volume."
     },
     "Trilaurin": {
       "hlb": null,
@@ -382,7 +455,9 @@
       "mp_c": 46,
       "aliases": [
         "glyceryl trilaurate"
-      ]
+      ],
+      "state": "solid",
+      "warn": "Trilaurin is a solid at room temperature. Weigh it; do not measure it by volume."
     },
     "Glyceryl behenate": {
       "hlb": 2.0,
@@ -390,7 +465,9 @@
       "mp_c": 72,
       "aliases": [
         "Compritol"
-      ]
+      ],
+      "state": "solid",
+      "warn": "Glyceryl behenate is a solid at room temperature. Weigh it; do not measure it by volume."
     },
     "Soya lecithin": {
       "hlb": 4.0,
@@ -399,7 +476,9 @@
       "aliases": [
         "soybean lecithin",
         "lecithin"
-      ]
+      ],
+      "state": "semisolid",
+      "warn": "Soya lecithin is a semisolid at room temperature. Weigh it; do not measure it by volume."
     },
     "Phospholipon 90G": {
       "hlb": null,
@@ -407,7 +486,9 @@
       "mp_c": null,
       "aliases": [
         "phosphatidylcholine 90G"
-      ]
+      ],
+      "state": "semisolid",
+      "warn": "Phospholipon 90G is a semisolid at room temperature. Weigh it; do not measure it by volume."
     },
     "Phospholipon 90H": {
       "hlb": null,
@@ -415,7 +496,172 @@
       "mp_c": null,
       "aliases": [
         "hydrogenated phosphatidylcholine"
+      ],
+      "state": "solid",
+      "warn": "Phospholipon 90H is a solid at room temperature. Weigh it; do not measure it by volume."
+    },
+    "PEG 200": {
+      "hlb": null,
+      "density": 1.124,
+      "state": "liquid",
+      "aliases": [
+        "polyethylene glycol 200"
       ]
+    },
+    "Transcutol HP": {
+      "hlb": null,
+      "density": 0.988,
+      "state": "liquid",
+      "aliases": [
+        "diethylene glycol monoethyl ether"
+      ]
+    },
+    "Soybean oil": {
+      "hlb": 6.0,
+      "density": 0.917,
+      "state": "liquid",
+      "aliases": [
+        "soya oil"
+      ]
+    },
+    "Sesame oil": {
+      "hlb": 7.0,
+      "density": 0.92,
+      "state": "liquid",
+      "aliases": []
+    },
+    "Triacetin": {
+      "hlb": null,
+      "density": 1.16,
+      "state": "liquid",
+      "aliases": [
+        "glyceryl triacetate"
+      ]
+    },
+    "Mentha oil": {
+      "hlb": null,
+      "density": 0.9,
+      "state": "liquid",
+      "aliases": [
+        "peppermint oil"
+      ]
+    },
+    "Vitamin E": {
+      "hlb": null,
+      "density": 0.95,
+      "state": "liquid",
+      "aliases": [
+        "alpha-tocopherol",
+        "tocopherol"
+      ]
+    },
+    "Chitosan": {
+      "hlb": null,
+      "density": null,
+      "state": "solid",
+      "aliases": [],
+      "warn": "Chitosan is a solid at room temperature. Weigh it; do not measure it by volume."
+    },
+    "Albumin": {
+      "hlb": null,
+      "density": null,
+      "state": "solid",
+      "aliases": [
+        "BSA",
+        "bovine serum albumin"
+      ],
+      "warn": "Albumin is a solid at room temperature. Weigh it; do not measure it by volume."
+    },
+    "PLGA 50:50": {
+      "hlb": null,
+      "density": 1.34,
+      "state": "solid",
+      "aliases": [
+        "PLGA",
+        "Resomer RG503H",
+        "poly(lactic-co-glycolic acid)"
+      ]
+    },
+    "PLGA 75:25": {
+      "hlb": null,
+      "density": 1.3,
+      "state": "solid",
+      "aliases": []
+    },
+    "PLA": {
+      "hlb": null,
+      "density": 1.25,
+      "state": "solid",
+      "aliases": [
+        "polylactic acid"
+      ]
+    },
+    "PCL": {
+      "hlb": null,
+      "density": 1.145,
+      "state": "solid",
+      "aliases": [
+        "polycaprolactone"
+      ]
+    },
+    "Eudragit RS100": {
+      "hlb": null,
+      "density": 1.0,
+      "state": "solid",
+      "aliases": [
+        "Eudragit RS"
+      ]
+    },
+    "Eudragit S100": {
+      "hlb": null,
+      "density": 1.0,
+      "state": "solid",
+      "aliases": [
+        "Eudragit S"
+      ]
+    },
+    "Gelatin": {
+      "hlb": null,
+      "density": null,
+      "state": "solid",
+      "aliases": [],
+      "warn": "Gelatin is a solid at room temperature. Weigh it; do not measure it by volume."
+    },
+    "Carbopol": {
+      "hlb": null,
+      "density": null,
+      "state": "solid",
+      "aliases": [
+        "carbomer"
+      ],
+      "warn": "Carbopol is a solid at room temperature. Weigh it; do not measure it by volume."
+    },
+    "Soya phosphatidylcholine": {
+      "hlb": null,
+      "density": null,
+      "state": "semisolid",
+      "aliases": [
+        "SPC",
+        "soy phosphatidylcholine"
+      ],
+      "warn": "Soya phosphatidylcholine is a semisolid at room temperature. Weigh it; do not measure it by volume."
+    },
+    "Egg yolk lecithin": {
+      "hlb": null,
+      "density": null,
+      "state": "semisolid",
+      "aliases": [
+        "egg lecithin",
+        "EPC"
+      ],
+      "warn": "Egg yolk lecithin is a semisolid at room temperature. Weigh it; do not measure it by volume."
+    },
+    "Lipoid S100": {
+      "hlb": null,
+      "density": null,
+      "state": "semisolid",
+      "aliases": [],
+      "warn": "Lipoid S100 is a semisolid at room temperature. Weigh it; do not measure it by volume."
     }
   }
 }

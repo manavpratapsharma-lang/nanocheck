@@ -64,6 +64,12 @@
   ],
   "process": [
     {
+      "id": "method",
+      "label": "Method of preparation",
+      "type": "method",
+      "required": true
+    },
+    {
       "id": "aqueous_ml",
       "label": "Aqueous phase volume",
       "unit": "mL",
@@ -230,6 +236,45 @@
       "drug": "rifapentine",
       "lipid": "Precirol ATO 5 with Miglyol 812",
       "provenance": "full text, transcribed"
+    }
+  ],
+  "methods": [
+    {
+      "id": "hot_homog_sonication",
+      "label": "Hot homogenisation then probe sonication",
+      "requires": [
+        "aqueous_ml",
+        "process_temp_c",
+        "sonication_min"
+      ],
+      "note": "Both lipids are melted together before the hot aqueous phase is added. The liquid lipid lowers the melting point of the blend, so the process temperature can be lower than for the solid lipid alone."
+    },
+    {
+      "id": "hot_homogenisation",
+      "label": "Hot high-pressure homogenisation",
+      "requires": [
+        "aqueous_ml",
+        "process_temp_c",
+        "homog_rpm"
+      ],
+      "note": "The industrial route."
+    },
+    {
+      "id": "solvent_emulsification",
+      "label": "Solvent emulsification and evaporation",
+      "requires": [
+        "aqueous_ml"
+      ],
+      "note": "Avoids heat. The solvent must be fully removed."
+    },
+    {
+      "id": "melt_emulsification",
+      "label": "Melt emulsification",
+      "requires": [
+        "aqueous_ml",
+        "process_temp_c"
+      ],
+      "note": "No solvent and no high pressure, but gives larger particles."
     }
   ]
 }
