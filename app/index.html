@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'">
+<title>NanoCheck</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="shell">
+
+<div id="top">
+  <div id="brand">Nano<em>Check</em></div>
+  <nav>
+    <button data-go="check" aria-current="true">Check</button>
+    <button data-go="library">Library</button>
+    <button data-go="reference">Reference</button>
+  </nav>
+  <div id="ver"></div>
+</div>
+
+<main>
+
+<section class="page" data-page="check" data-on>
+  <div class="cols">
+    <div class="panel">
+      <h2>Recipe</h2>
+      <label class="f">Carrier class</label>
+      <select id="classSel" class="mb4"></select>
+      <div id="classNote" class="note"></div>
+      <div id="components"></div>
+      <div class="sect">Process</div>
+      <div id="process"></div>
+      <div class="btnrow">
+        <button class="btn run" id="runBtn">Run check</button>
+        <button class="btn" id="saveBtn">Save to library</button>
+        <button class="btn" id="demoBtn">Load worked example</button>
+        <button class="btn" id="clearBtn">Clear</button>
+      </div>
+    </div>
+
+    <div>
+      <div id="errors"></div>
+      <div class="panel">
+        <h2>Result <span class="n" id="resCount"></span></h2>
+        <ol id="stages" aria-live="polite"></ol>
+        <div id="verdict"></div>
+        <table>
+          <thead><tr>
+            <th>Parameter</th><th class="n">This recipe</th>
+            <th class="band-h">Where it sits against published formulations</th><th></th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <div id="rules"></div>
+        <div class="foot" id="conv"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page" data-page="library">
+  <div id="libBody"></div>
+</section>
+
+<section class="page" data-page="reference">
+  <div class="ref" id="refBody"></div>
+</section>
+
+</main>
+</div>
+<script src="engine.js"></script>
+<script src="renderer.js"></script>
+</body>
+</html>

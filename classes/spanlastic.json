@@ -1,0 +1,227 @@
+{
+  "id": "spanlastic",
+  "label": "Spanlastic (cholesterol-free elastic vesicle)",
+  "family": "vesicular",
+  "status": "validated",
+  "notes": "Span surfactant plus a high-HLB edge activator, no cholesterol. Envelope built from 114 formulations in 11 open-access papers.",
+  "components": [
+    {
+      "role": "drug",
+      "label": "Drug",
+      "required": true
+    },
+    {
+      "role": "bilayer_former",
+      "label": "Span surfactant",
+      "required": true,
+      "options": [
+        "Span 20",
+        "Span 40",
+        "Span 60",
+        "Span 65",
+        "Span 80"
+      ]
+    },
+    {
+      "role": "edge_activator",
+      "label": "Edge activator",
+      "required": true,
+      "options": [
+        "Tween 20",
+        "Tween 40",
+        "Tween 60",
+        "Tween 80",
+        "Brij 35",
+        "Pluronic F127",
+        "Cremophor RH40",
+        "Sodium deoxycholate",
+        "Sodium cholate",
+        "TPGS",
+        "Labrasol"
+      ]
+    },
+    {
+      "role": "stabiliser",
+      "label": "Steric stabiliser (optional)",
+      "required": false,
+      "options": [
+        "none",
+        "Soluplus",
+        "Pluronic F127",
+        "PVA"
+      ]
+    }
+  ],
+  "process": [
+    {
+      "id": "organic_ml",
+      "label": "Organic phase volume",
+      "unit": "mL",
+      "required": true
+    },
+    {
+      "id": "aqueous_ml",
+      "label": "Aqueous phase volume",
+      "unit": "mL",
+      "required": true
+    },
+    {
+      "id": "solvent_removed",
+      "label": "Organic solvent evaporated to completion",
+      "type": "bool",
+      "required": true
+    },
+    {
+      "id": "process_temp_c",
+      "label": "Process temperature",
+      "unit": "C",
+      "required": false
+    },
+    {
+      "id": "stir_rpm",
+      "label": "Stirring speed",
+      "unit": "rpm",
+      "required": false
+    },
+    {
+      "id": "sonication_min",
+      "label": "Sonication time",
+      "unit": "min",
+      "required": false
+    },
+    {
+      "id": "extrusion_passes",
+      "label": "Extrusion passes",
+      "unit": "passes",
+      "required": false
+    }
+  ],
+  "derived": [
+    {
+      "id": "ea_pct_ww",
+      "formula": "ea_fraction",
+      "label": "Edge activator",
+      "unit": "% w/w",
+      "dp": 1,
+      "envelope": {
+        "p5": 10.0,
+        "p95": 50.0,
+        "lo": 10.0,
+        "hi": 63.1,
+        "n": 114,
+        "hard_ceiling": 63.1
+      },
+      "why": "Above roughly 50% the bilayer is progressively dismantled into mixed micelles. Nothing above 63.1% w/w has been reported to form vesicles."
+    },
+    {
+      "id": "blend_hlb",
+      "formula": "blend_hlb",
+      "label": "Blend HLB",
+      "unit": "",
+      "dp": 2,
+      "envelope": {
+        "p5": 5.7,
+        "p95": 10.7,
+        "lo": 5.4,
+        "hi": 11.6,
+        "n": 114
+      },
+      "why": "Weighted mean HLB of the two surfactants. A value approaching that of the edge activator alone describes a micellar solution, not a bilayer."
+    },
+    {
+      "id": "bilayer_mgml",
+      "formula": "bilayer_conc",
+      "label": "Bilayer former concentration",
+      "unit": "mg/mL final",
+      "dp": 2,
+      "envelope": {
+        "p5": 8.0,
+        "p95": 35.0,
+        "lo": 5.0,
+        "hi": 50.0,
+        "n": null
+      },
+      "why": "Too dilute and there is not enough material to close a bilayer. Range taken from the methods sections of the reference papers, not from a fitted distribution."
+    },
+    {
+      "id": "drug_ratio",
+      "formula": "drug_to_bilayer",
+      "label": "Drug to bilayer former",
+      "unit": "by mass",
+      "dp": 2,
+      "envelope": {
+        "p5": 0.0,
+        "p95": 0.5,
+        "lo": 0.0,
+        "hi": 0.6,
+        "n": null
+      },
+      "why": "Above roughly 0.5 the drug disrupts bilayer packing and entrapment collapses."
+    },
+    {
+      "id": "organic_pct",
+      "formula": "residual_organic",
+      "label": "Residual organic solvent",
+      "unit": "% v/v",
+      "dp": 1,
+      "envelope": {
+        "p5": 0.0,
+        "p95": 12.0,
+        "lo": 0.0,
+        "hi": 15.0,
+        "n": null
+      },
+      "why": "Ethanol acts as a co-solvent. Above 10 to 15% v/v the bilayer stays solubilised and the dispersion reads optically clear."
+    },
+    {
+      "id": "temp_vs_tc",
+      "formula": "temp_above_tc",
+      "label": "Process temp above surfactant Tc",
+      "unit": "C",
+      "dp": 1,
+      "envelope": {
+        "p5": 0.0,
+        "p95": 25.0,
+        "lo": -2.0,
+        "hi": 30.0,
+        "n": null
+      },
+      "why": "Span 60 has a gel to liquid transition near 53 C. Mixing below it gives precipitate rather than vesicles."
+    },
+    {
+      "id": "sonication_min_v",
+      "formula": "passthrough:sonication_min",
+      "label": "Sonication time",
+      "unit": "min",
+      "dp": 1,
+      "envelope": {
+        "p5": 0.0,
+        "p95": 10.0,
+        "lo": 0.0,
+        "hi": 15.0,
+        "n": 76
+      },
+      "why": "Each additional minute cost about 1.4 points of entrapment in a mixed-effects fit across 10 papers (p = 0.042). Long sonication fragments vesicles toward micelles."
+    }
+  ],
+  "validation": {
+    "specificity_lopo": 0.86,
+    "passed": 98,
+    "total": 114,
+    "failures_caught": 2,
+    "failures_tested": 3
+  },
+  "sources": [
+    "10.1080/10717544.2021.1886377",
+    "10.22052/JNS.2026.04.053",
+    "10.3390/polym14081528",
+    "10.3389/fphar.2023.1321517",
+    "10.3390/ph14010068",
+    "10.3389/jpps.2025.15406",
+    "10.3390/ph15030348",
+    "10.2147/IJN.S319348",
+    "10.1080/10717544.2019.1686087",
+    "10.3390/pharmaceutics12090866",
+    "10.3390/pharmaceutics14071419"
+  ]
+}

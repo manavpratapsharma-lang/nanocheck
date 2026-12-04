@@ -1,0 +1,127 @@
+study,doi,code,span,edge_activator,ea_pct_ww,prep_method,sonication_min,size_nm,pdi,zeta_mv,ee_pct,notes
+Elhabak2021,10.1080/10717544.2021.1886377,F1,Span 40,Tween 60,50.0,ethanol injection,0,,,,,FAILED precipitated no vesicles
+Elhabak2021,10.1080/10717544.2021.1886377,F2,Span 60,Tween 60,50.0,ethanol injection,0,,,,42.75,
+Elhabak2021,10.1080/10717544.2021.1886377,F3,Span 80,Tween 60,50.0,ethanol injection,0,,,,,FAILED precipitated no vesicles
+Elhabak2021,10.1080/10717544.2021.1886377,F4,Span 60,TPGS,50.0,ethanol injection,0,,,,31.88,
+Elhabak2021,10.1080/10717544.2021.1886377,F5,Span 60,Tween 60,50.0,ethanol injection,0,,,,35.44,
+Elhabak2021,10.1080/10717544.2021.1886377,F6,Span 60,Tween 80,50.0,ethanol injection,0,,,,22.29,
+Elhabak2021,10.1080/10717544.2021.1886377,F7,Span 60,Tween 60,16.7,ethanol injection,0,,,,84.4,
+Elhabak2021,10.1080/10717544.2021.1886377,F8,Span 60,Tween 60,28.6,ethanol injection,0,,,,64.5,
+Elhabak2021,10.1080/10717544.2021.1886377,F9,Span 60,Tween 60,16.7,ethanol injection,0,,,,86.79,
+Elhabak2021,10.1080/10717544.2021.1886377,F10,Span 60,Tween 60,16.7,ethanol injection,0,642.6,0.533,-23.5,89.77,optimised
+Elhabak2021,10.1080/10717544.2021.1886377,F11,Span 60,Tween 60,16.7,ethanol injection,0,,,,39.37,drug overload
+Salih2026,10.22052/JNS.2026.04.053,Run1,Span 60,Tween 80,10.0,ethanol injection,0,261.7,0.538,,95.0,
+Salih2026,10.22052/JNS.2026.04.053,Run2,Span 60,Tween 80,10.0,ethanol injection,10,278.8,0.468,,92.6,
+Salih2026,10.22052/JNS.2026.04.053,Run3,Span 60,Tween 80,50.0,ethanol injection,0,374.4,0.685,,77.8,
+Salih2026,10.22052/JNS.2026.04.053,Run4,Span 60,Tween 80,50.0,ethanol injection,10,404.1,0.727,,72.2,
+Salih2026,10.22052/JNS.2026.04.053,Run5,Span 60,Tween 80,10.0,ethanol injection,5,309.3,0.528,,94.2,
+Salih2026,10.22052/JNS.2026.04.053,Run6,Span 60,Tween 80,10.0,ethanol injection,5,233.5,0.432,,93.5,
+Salih2026,10.22052/JNS.2026.04.053,Run7,Span 60,Tween 80,50.0,ethanol injection,5,322.6,0.437,,75.0,
+Salih2026,10.22052/JNS.2026.04.053,Run8,Span 60,Tween 80,50.0,ethanol injection,5,278.3,0.543,,72.64,
+Salih2026,10.22052/JNS.2026.04.053,Run9,Span 60,Tween 80,30.0,ethanol injection,0,310.6,0.471,,90.86,
+Salih2026,10.22052/JNS.2026.04.053,Run10,Span 60,Tween 80,30.0,ethanol injection,0,170.7,0.39,,90.2,
+Salih2026,10.22052/JNS.2026.04.053,Run11,Span 60,Tween 80,30.0,ethanol injection,10,254.5,0.505,,85.5,
+Salih2026,10.22052/JNS.2026.04.053,Run12,Span 60,Tween 80,30.0,ethanol injection,10,59.63,0.277,,84.0,
+Salih2026,10.22052/JNS.2026.04.053,Run13,Span 60,Tween 80,30.0,ethanol injection,5,375.4,0.606,,87.3,
+Salih2026,10.22052/JNS.2026.04.053,Run14,Span 60,Tween 80,30.0,ethanol injection,5,384.4,0.444,,86.4,
+Salih2026,10.22052/JNS.2026.04.053,Run15,Span 60,Tween 80,30.0,ethanol injection,5,296.3,0.539,,88.2,
+Zaki2022a,10.3390/polym14081528,F1,Span 60,Tween 80,15.0,modified ethanol injection,5,38.1,0.112,-20.16,55.8,
+Zaki2022a,10.3390/polym14081528,F2,Span 60,Tween 80,20.0,modified ethanol injection,5,143.8,0.176,-16.0,71.1,
+Zaki2022a,10.3390/polym14081528,F3,Span 60,Tween 80,25.0,modified ethanol injection,5,240.7,0.213,-22.2,85.7,
+Zaki2022a,10.3390/polym14081528,F4,Span 60,Tween 80,30.0,modified ethanol injection,5,360.8,0.311,-19.3,77.8,
+Zaki2022a,10.3390/polym14081528,F5,Span 60,Tween 80,50.0,modified ethanol injection,5,407.3,0.386,-18.9,65.1,
+Zaki2022a,10.3390/polym14081528,F3_PG0.5,Span 60,Tween 80,25.0,modified ethanol injection,5,301.6,0.281,-17.4,84.7,+PG
+Zaki2022a,10.3390/polym14081528,F3_PG1,Span 60,Tween 80,25.0,modified ethanol injection,5,375.5,0.327,-20.4,82.7,+PG
+Zaki2022a,10.3390/polym14081528,F3_OA0.5,Span 60,Tween 80,25.0,modified ethanol injection,5,276.1,0.265,-18.4,89.5,+OA
+Zaki2022a,10.3390/polym14081528,F3_OA1,Span 60,Tween 80,25.0,modified ethanol injection,5,297.03,0.281,-24.5,91.2,+OA
+Safhi2023,10.3389/fphar.2023.1321517,Run1,Span 60,Tween 80,33.3,ethanol injection,0,253,,,45,
+Safhi2023,10.3389/fphar.2023.1321517,Run2,Span 60,Tween 80,33.3,ethanol injection,0,253,,,48,
+Safhi2023,10.3389/fphar.2023.1321517,Run3,Span 60,Tween 80,21.1,ethanol injection,0,25,,,52,
+Safhi2023,10.3389/fphar.2023.1321517,Run4,Span 60,Tween 80,44.4,ethanol injection,0,396,,,61,
+Safhi2023,10.3389/fphar.2023.1321517,Run5,Span 60,Tween 80,33.3,ethanol injection,0,254,,,49,
+Safhi2023,10.3389/fphar.2023.1321517,Run6,Span 60,Tween 80,33.3,ethanol injection,0,259,,,51,
+Safhi2023,10.3389/fphar.2023.1321517,Run7,Span 60,Tween 80,33.3,ethanol injection,0,261,,,47,
+Safhi2023,10.3389/fphar.2023.1321517,Run8,Span 60,Tween 80,28.6,ethanol injection,0,480,,,99,
+Safhi2023,10.3389/fphar.2023.1321517,Run9,Span 60,Tween 80,26.4,ethanol injection,0,82,,,35,
+Safhi2023,10.3389/fphar.2023.1321517,Run10,Span 60,Tween 80,39.1,ethanol injection,0,385,,,76,
+Safhi2023,10.3389/fphar.2023.1321517,Run11,Span 60,Tween 80,22.7,ethanol injection,0,450,,,85,
+Safhi2023,10.3389/fphar.2023.1321517,Run12,Span 60,Tween 80,54.5,ethanol injection,0,620,,,58,
+Safhi2023,10.3389/fphar.2023.1321517,Run13,Span 60,Tween 80,63.1,ethanol injection,0,788,,,78,
+Safhi2023,10.3389/fphar.2023.1321517,Opt,Span 60,Tween 80,28.9,ethanol injection,0,464.57,0.14,-34.5,96.379,
+Mazyed2021,10.3390/ph14010068,F1,Span 60,Tween 80,40.0,ethanol injection,3,263.6,,,88.04,
+Mazyed2021,10.3390/ph14010068,F2,Span 60,Tween 60,40.0,ethanol injection,3,229.0,,,92.35,
+Mazyed2021,10.3390/ph14010068,F3,Span 80,Tween 80,40.0,ethanol injection,3,318.8,,,70.53,
+Mazyed2021,10.3390/ph14010068,F4,Span 80,Tween 60,40.0,ethanol injection,3,243.8,0.21,-41.23,80.56,
+Mazyed2021,10.3390/ph14010068,F5,Span 60,Tween 80,20.0,ethanol injection,3,419.2,,,90.49,
+Mazyed2021,10.3390/ph14010068,F6,Span 60,Tween 60,20.0,ethanol injection,3,304.5,,,97.93,
+Mazyed2021,10.3390/ph14010068,F7,Span 80,Tween 80,20.0,ethanol injection,3,441.1,,,80.32,
+Mazyed2021,10.3390/ph14010068,F8,Span 80,Tween 60,20.0,ethanol injection,3,377.0,,,89.99,
+ElShenawy2025,10.3389/jpps.2025.15406,F1,Span 60,Tween 80,33.3,thin film hydration,0,447.2,0.143,,61.09,
+ElShenawy2025,10.3389/jpps.2025.15406,F2,Span 60,Tween 80,40.0,thin film hydration,0,318.3,0.44,,54.35,
+ElShenawy2025,10.3389/jpps.2025.15406,F3,Span 60,Tween 80,50.0,thin film hydration,0,198.1,0.23,,43.78,
+ElShenawy2025,10.3389/jpps.2025.15406,F4,Span 60,Tween 80,57.1,thin film hydration,0,145.8,0.212,,40.51,
+ElShenawy2025,10.3389/jpps.2025.15406,F5,Span 60,Tween 80,62.5,thin film hydration,0,103.2,0.175,,37.89,
+ElShenawy2025,10.3389/jpps.2025.15406,F6,Span 60,Tween 80,30.8,thin film hydration,0,504.8,0.487,,66.89,
+ElShenawy2025,10.3389/jpps.2025.15406,F7,Span 60,Tween 80,45.5,thin film hydration,0,245.8,0.315,,50.22,
+ElShenawy2025,10.3389/jpps.2025.15406,F8,Span 60,Tween 80,25.0,thin film hydration,0,574.3,0.282,,71.54,
+ElShenawy2025,10.3389/jpps.2025.15406,F9,Span 60,Tween 80,35.7,thin film hydration,0,469.5,0.411,,64.11,
+Zaki2022b,10.3390/ph15030348,S1,Span 60,Tween 80,20.0,ethanol injection,5,465.7,0.441,-23.5,88.7,
+Zaki2022b,10.3390/ph15030348,S2,Span 60,Pluronic F127,40.0,ethanol injection,10,773.4,0.627,-28.2,45.8,
+Zaki2022b,10.3390/ph15030348,S3,Span 60,Tween 80,40.0,ethanol injection,5,493.5,0.573,-22.5,72.8,
+Zaki2022b,10.3390/ph15030348,S4,Span 60,Tween 80,40.0,ethanol injection,7.5,460.2,0.351,-26.2,68.3,
+Zaki2022b,10.3390/ph15030348,S5,Span 60,Pluronic F127,20.0,ethanol injection,5,621.6,0.432,-24.3,63.5,
+Zaki2022b,10.3390/ph15030348,S6,Span 60,Pluronic F127,40.0,ethanol injection,7.5,794.3,0.631,-25.4,47.3,
+Zaki2022b,10.3390/ph15030348,S7,Span 60,Pluronic F127,40.0,ethanol injection,5,832.2,0.507,-22.4,52.3,
+Zaki2022b,10.3390/ph15030348,S8,Span 60,Pluronic F127,20.0,ethanol injection,7.5,592.4,0.235,-29.3,56.2,
+Zaki2022b,10.3390/ph15030348,S9,Span 60,Tween 80,20.0,ethanol injection,7.5,402.6,0.436,-24.6,83.1,
+Zaki2022b,10.3390/ph15030348,S10,Span 60,Pluronic F127,20.0,ethanol injection,7.5,589.3,0.602,-30.2,54.5,
+Zaki2022b,10.3390/ph15030348,S11,Span 60,Pluronic F127,20.0,ethanol injection,10,579.4,0.648,-33.2,54.7,
+Zaki2022b,10.3390/ph15030348,S12,Span 60,Tween 80,40.0,ethanol injection,10,441.3,0.553,-32.8,65.7,
+Zaki2022b,10.3390/ph15030348,S13,Span 60,Tween 80,20.0,ethanol injection,10,388,0.474,-29.6,81.5,
+Abdelbari2021,10.2147/IJN.S319348,S1,Span 60,Tween 80,20.0,ethanol injection,0,206.2,0.39,-29.6,66.54,
+Abdelbari2021,10.2147/IJN.S319348,S7,Span 60,Tween 80,40.0,ethanol injection,0,309.5,0.44,-25.4,94.52,
+Abdelbari2021,10.2147/IJN.S319348,S9,Span 60,Kolliphor RH40,40.0,ethanol injection,0,245.4,0.47,-21.2,80.12,
+ElMenshawe2019,10.1080/10717544.2019.1686087,S1,Span 60,Tween 80,10.0,thin film hydration,0,692.57,0.45,,65.7,
+ElMenshawe2019,10.1080/10717544.2019.1686087,S2,Span 60,Tween 80,20.0,thin film hydration,0,388.4,0.34,,80.07,
+ElMenshawe2019,10.1080/10717544.2019.1686087,S3,Span 60,Brij 35,10.0,thin film hydration,0,569.4,0.48,,61.13,
+ElMenshawe2019,10.1080/10717544.2019.1686087,S4,Span 60,Brij 35,20.0,thin film hydration,0,322.07,0.5,,78.7,
+ElMenshawe2019,10.1080/10717544.2019.1686087,S5,Span 80,Tween 80,10.0,thin film hydration,0,275.07,0.37,,57.65,
+ElMenshawe2019,10.1080/10717544.2019.1686087,S6,Span 80,Tween 80,20.0,thin film hydration,0,220.53,0.27,,77.13,
+ElMenshawe2019,10.1080/10717544.2019.1686087,S7,Span 80,Brij 35,10.0,thin film hydration,0,250.57,0.34,,54.4,
+ElMenshawe2019,10.1080/10717544.2019.1686087,S8,Span 80,Brij 35,20.0,thin film hydration,0,215.0,0.34,,73.13,
+ElMenshawe2019,10.1080/10717544.2019.1686087,S9,Span 60,Tween 80,10.0,thin film hydration,5,576.67,0.49,,43.17,
+ElMenshawe2019,10.1080/10717544.2019.1686087,S10,Span 60,Tween 80,20.0,thin film hydration,5,329.33,0.38,,58.4,
+ElMenshawe2019,10.1080/10717544.2019.1686087,S11,Span 60,Brij 35,10.0,thin film hydration,5,380.0,0.37,,42.53,
+ElMenshawe2019,10.1080/10717544.2019.1686087,S12,Span 60,Brij 35,20.0,thin film hydration,5,280.2,0.32,,50.17,
+ElMenshawe2019,10.1080/10717544.2019.1686087,S13,Span 80,Tween 80,10.0,thin film hydration,5,264.17,0.46,,40.5,
+ElMenshawe2019,10.1080/10717544.2019.1686087,S14,Span 80,Tween 80,20.0,thin film hydration,5,170.0,0.33,,46.77,
+ElMenshawe2019,10.1080/10717544.2019.1686087,S15,Span 80,Brij 35,10.0,thin film hydration,5,230.53,0.45,,34.27,
+ElMenshawe2019,10.1080/10717544.2019.1686087,S16,Span 80,Brij 35,20.0,thin film hydration,5,167.83,0.35,,43.33,
+Badria2020,10.3390/pharmaceutics12090866,F1,Span 60,Tween 80,40.0,ethanol injection,3,,,,79.44,
+Badria2020,10.3390/pharmaceutics12090866,F2,Span 60,Tween 80,40.0,ethanol injection,3,,,,70.18,
+Badria2020,10.3390/pharmaceutics12090866,F3,Span 60,Cremophor RH40,40.0,ethanol injection,3,,,,82.3,
+Badria2020,10.3390/pharmaceutics12090866,F4,Span 60,Cremophor RH40,40.0,ethanol injection,3,,,,79.48,
+Badria2020,10.3390/pharmaceutics12090866,F5,Span 60,Tween 80,20.0,ethanol injection,3,,,,95.53,
+Badria2020,10.3390/pharmaceutics12090866,F6,Span 60,Tween 80,20.0,ethanol injection,3,,,,90.32,
+Badria2020,10.3390/pharmaceutics12090866,F7,Span 60,Cremophor RH40,20.0,ethanol injection,3,,,,97.68,
+Badria2020,10.3390/pharmaceutics12090866,F8,Span 60,Cremophor RH40,20.0,ethanol injection,3,222.9,0.34,-35.63,93.34,
+Almuqbil2022,10.3390/pharmaceutics14071419,P1,Span 60,Tween 80,,ethanol injection,5,252.1,,-16.5,63.1,"PB screen, EA% not reported"
+Almuqbil2022,10.3390/pharmaceutics14071419,P2,Span 65,Tween 80,,ethanol injection,5,309.2,,-17.8,65.2,"PB screen, EA% not reported"
+Almuqbil2022,10.3390/pharmaceutics14071419,P3,Span 60,Sodium deoxycholate,,ethanol injection,0,778.3,,-14.3,45.5,"PB screen, EA% not reported"
+Almuqbil2022,10.3390/pharmaceutics14071419,P4,Span 65,Tween 80,,ethanol injection,5,313.2,,-16.7,65.3,"PB screen, EA% not reported"
+Almuqbil2022,10.3390/pharmaceutics14071419,P5,Span 65,Sodium deoxycholate,,ethanol injection,5,734.1,,-15.9,55.9,"PB screen, EA% not reported"
+Almuqbil2022,10.3390/pharmaceutics14071419,P6,Span 65,Sodium deoxycholate,,ethanol injection,0,851.3,,-18.8,81.9,"PB screen, EA% not reported"
+Almuqbil2022,10.3390/pharmaceutics14071419,P7,Span 60,Sodium deoxycholate,,ethanol injection,5,613.3,,-16.2,79.8,"PB screen, EA% not reported"
+Almuqbil2022,10.3390/pharmaceutics14071419,P8,Span 60,Tween 80,,ethanol injection,0,411.2,,-18.3,44.6,"PB screen, EA% not reported"
+Almuqbil2022,10.3390/pharmaceutics14071419,P9,Span 60,Tween 80,,ethanol injection,0,423.6,,-19.3,27.9,"PB screen, EA% not reported"
+Almuqbil2022,10.3390/pharmaceutics14071419,P10,Span 65,Tween 80,,ethanol injection,0,479.2,,-18.1,27.1,"PB screen, EA% not reported"
+Almuqbil2022,10.3390/pharmaceutics14071419,P11,Span 60,Sodium deoxycholate,,ethanol injection,5,706.5,,-16.1,55.8,"PB screen, EA% not reported"
+Almuqbil2022,10.3390/pharmaceutics14071419,P12,Span 65,Sodium deoxycholate,,ethanol injection,0,862.2,,-14.9,68.3,"PB screen, EA% not reported"
+Almuqbil2022,10.3390/pharmaceutics14071419,FD1,Span 60,Tween 80,44.44,ethanol injection,0,235.3,,,,"factorial, no EE reported"
+Almuqbil2022,10.3390/pharmaceutics14071419,FD2,Span 60,Tween 80,40.0,ethanol injection,0,602.2,,,,"factorial, no EE reported"
+Almuqbil2022,10.3390/pharmaceutics14071419,FD3,Span 60,Tween 80,50.0,ethanol injection,0,241.4,,,,"factorial, no EE reported"
+Almuqbil2022,10.3390/pharmaceutics14071419,FD4,Span 60,Tween 80,45.45,ethanol injection,0,569.7,,,,"factorial, no EE reported"
+Almuqbil2022,10.3390/pharmaceutics14071419,FD5,Span 60,Tween 80,44.44,ethanol injection,5,241.3,,,,"factorial, no EE reported"
+Almuqbil2022,10.3390/pharmaceutics14071419,FD6,Span 60,Tween 80,40.0,ethanol injection,5,393.1,,,,"factorial, no EE reported"
+Almuqbil2022,10.3390/pharmaceutics14071419,FD7,Span 60,Tween 80,50.0,ethanol injection,5,180.5,,,,"factorial, no EE reported"
+Almuqbil2022,10.3390/pharmaceutics14071419,FD8,Span 60,Tween 80,45.45,ethanol injection,5,302.9,,,,"factorial, no EE reported"

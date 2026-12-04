@@ -1,0 +1,30 @@
+class,study_id,doi,code,composition_known,what_failed,printed_description,usable_in_envelope,provenance
+snedds,Ornidazole2024,10.1038/s41598-024-73760-7,A1,yes,10% oil / Smix-to-oil 9.0,Phase separation,yes,full_text
+snedds,Ornidazole2024,10.1038/s41598-024-73760-7,A2,yes,20% oil / Smix-to-oil 4.0,Phase separation,yes,full_text
+snedds,Ornidazole2024,10.1038/s41598-024-73760-7,A3,yes,30% oil / Smix-to-oil 2.33,Phase separation,yes,full_text
+snedds,Ornidazole2024,10.1038/s41598-024-73760-7,A4,yes,40% oil / Smix-to-oil 1.5,Viscous,yes,full_text
+snedds,Ornidazole2024,10.1038/s41598-024-73760-7,A6,yes,60% oil / Smix-to-oil 0.67,Phase separation,contradicts_A5_A7,full_text
+nanoemulsion,NaNan2024,10.2147/NSA.S492639,sorbitan-trioleate series,partial,10% w/w soybean oil + 7.5% w/w surfactant at required HLB 8 with sorbitan trioleate,Broke into complete oil/water separation after centrifugation,hlb_rule_only,snippet
+nanoemulsion,Sesame2024,preprints.org/202410.2054,castor oil series,no,castor oil nanoemulsions,Phase separation after 24 hours,no,snippet
+transfersome,Amnuaikit2018,10.1016/j.ajps.2018.02.004,IV-2,no,invasome,"Yellow colloidal precipitate, all responses ND",no,snippet
+transfersome,Amnuaikit2018,10.1016/j.ajps.2018.02.004,IV-4,no,invasome,"Yellow colloidal precipitate, all responses ND",no,snippet
+transfersome,Amnuaikit2018,10.1016/j.ajps.2018.02.004,IV-5,no,invasome,"Yellow colloidal precipitate, all responses ND",no,snippet
+transfersome,Amnuaikit2018,10.1016/j.ajps.2018.02.004,IV-7,no,invasome,"Yellow colloidal precipitate, all responses ND",no,snippet
+transfersome,Amnuaikit2018,10.1016/j.ajps.2018.02.004,Tr-3,no,transfersome,"Yellow colloidal precipitate, all responses ND",no,snippet
+transfersome,Amnuaikit2018,10.1016/j.ajps.2018.02.004,Tr-8,no,transfersome,"Yellow colloidal precipitate, all responses ND",no,snippet
+transfersome,Amnuaikit2018,10.1016/j.ajps.2018.02.004,Tr-13,no,transfersome,"Yellow colloidal precipitate, all responses ND",no,snippet
+transfersome,Amnuaikit2018,10.1016/j.ajps.2018.02.004,Span80-TFS,partial,transfersome with Span 80 as edge activator,Precipitated after preparation,ea_rule_only,snippet
+transfersome,Amnuaikit2018,10.1016/j.ajps.2018.02.004,Span20-TFS,partial,Span 20 edge activator HLB 8.6,Grossly oversized at 991.30 +/- 330.60 nm vs 350 to 388 nm for Tween 80 / Tween 20 / SDC,ea_rule_only,snippet
+ethosome,Mishra2012felodipine,RJPT-2012-5-12-20,FS4,yes,50% w/v ethanol,Discarded on account of being unstable,yes,snippet
+ethosome,Mishra2012felodipine,RJPT-2012-5-12-20,FS8,yes,50% w/v ethanol,Discarded on account of being unstable,yes,snippet
+ethosome,Mishra2012felodipine,RJPT-2012-5-12-20,FS12,yes,50% w/v ethanol,Discarded on account of being unstable,yes,snippet
+ethosome,Mishra2012felodipine,RJPT-2012-5-12-20,FS16,yes,50% w/v ethanol,Discarded on account of being unstable,yes,snippet
+ethosome,Limsuwan-PER,researchgate/305776708,PER-10pct,yes,10% v/v ethanol,Failed to solubilise the active,yes,snippet
+ethosome,Limsuwan-PER,researchgate/305776708,PER-50pct,yes,50% v/v ethanol,Precipitation / vesicle disruption,yes,snippet
+ethosome,Limsuwan-PER,researchgate/305776708,PER-60pct,yes,60% v/v ethanol,Precipitation / vesicle disruption,yes,snippet
+niosome,Curcumin-PMC8264222,PMC8264222,Span80-Tween80,partial,Span 80 / Tween 80 combination at any cholesterol level,Was not able to produce niosome at any cholesterol level,composition_rule,snippet
+niosome,Curcumin-PMC8264222,PMC8264222,A|C|J|K|L,no,four named formulations,Did not lead to formation of niosome; large particles and crystals of cholesterol evident,no,snippet
+niosome,Curcumin-PMC8264222,PMC8264222,B,yes,Span 20 / Tween 20 / cholesterol 30:30:40 mol%,Was not able to undergo the sonication process,yes,snippet
+niosome,Dox-pH-gradient,10.3390/pharmaceutics17070862,Span60-chol,partial,Span 60 with cholesterol only at acidic pH,Not possible to form stable niosomes; aggregated into big visible pieces,composition_rule,snippet
+niosome,Dox-pH-gradient,10.3390/pharmaceutics17070862,Span40-chol,partial,Span 40 with cholesterol only at acidic pH,Same aggregation occurred,composition_rule,snippet
+niosome,Varshosaz2003,cited-in-PMC11768252,Span80-nochol,partial,Span 80 with no cholesterol,Niosomes were not formed,composition_rule,snippet

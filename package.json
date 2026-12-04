@@ -1,0 +1,42 @@
+{
+  "name": "nanocheck",
+  "productName": "NanoCheck",
+  "version": "0.2.0",
+  "description": "Pre-flight design-space check for nanoformulations",
+  "main": "app/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win portable --publish never",
+    "build:win:installer": "electron-builder --win nsis --publish never"
+  },
+  "author": "",
+  "license": "MIT",
+  "build": {
+    "appId": "org.nanocheck.app",
+    "files": [
+      "app/**/*",
+      "classes/**/*",
+      "data/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "portable",
+        "nsis"
+      ],
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "forceCodeSigning": false
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8"
+  },
+  "dependencies": {
+    "jsdom": "^31.0.1"
+  }
+}

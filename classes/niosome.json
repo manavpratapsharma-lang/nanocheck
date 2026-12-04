@@ -1,0 +1,191 @@
+{
+  "id": "niosome",
+  "label": "Niosome (cholesterol-containing non-ionic surfactant vesicle)",
+  "family": "vesicular",
+  "status": "provisional",
+  "notes": "A cholesterol-containing non-ionic surfactant vesicle. The cholesterol is what separates a niosome from a spanlastic: remove it and you have a spanlastic, which is a different class with its own envelopes. The cholesterol fraction below is the only envelope fitted from niosome papers; the remaining envelopes are inherited from the spanlastic class and labelled as inherited in the readout.",
+  "components": [
+    {
+      "role": "drug",
+      "label": "Drug",
+      "required": true
+    },
+    {
+      "role": "bilayer_former",
+      "label": "Span surfactant",
+      "required": true,
+      "options": [
+        "Span 20",
+        "Span 40",
+        "Span 60",
+        "Span 65",
+        "Span 80"
+      ]
+    },
+    {
+      "role": "sterol",
+      "label": "Cholesterol",
+      "required": true
+    },
+    {
+      "role": "edge_activator",
+      "label": "Edge activator (optional)",
+      "required": false,
+      "options": [
+        "none",
+        "Tween 20",
+        "Tween 60",
+        "Tween 80",
+        "Brij 35",
+        "Sodium deoxycholate",
+        "Dicetyl phosphate"
+      ]
+    }
+  ],
+  "process": [
+    {
+      "id": "organic_ml",
+      "label": "Organic phase volume",
+      "required": true,
+      "unit": "mL"
+    },
+    {
+      "id": "aqueous_ml",
+      "label": "Aqueous phase volume",
+      "required": true,
+      "unit": "mL"
+    },
+    {
+      "id": "solvent_removed",
+      "label": "Organic solvent removed",
+      "required": true,
+      "type": "bool"
+    },
+    {
+      "id": "hydration_temp_c",
+      "label": "Hydration temperature",
+      "required": false,
+      "unit": "C"
+    },
+    {
+      "id": "hydration_min",
+      "label": "Hydration time",
+      "required": false,
+      "unit": "min"
+    },
+    {
+      "id": "stir_rpm",
+      "label": "Stirring speed",
+      "required": false,
+      "unit": "rpm"
+    },
+    {
+      "id": "sonication_min",
+      "label": "Sonication time",
+      "required": false,
+      "unit": "min"
+    },
+    {
+      "id": "extrusion_passes",
+      "label": "Extrusion passes",
+      "required": false,
+      "unit": "passes"
+    }
+  ],
+  "derived": [
+    {
+      "id": "ea_pct_ww",
+      "formula": "ea_fraction",
+      "label": "Edge activator",
+      "unit": "% w/w",
+      "dp": 1,
+      "envelope": {
+        "p5": 10.0,
+        "p95": 50.0,
+        "lo": 10.0,
+        "hi": 63.1,
+        "n": 114,
+        "inherited": true
+      },
+      "why": "Inherited from cholesterol-free data. Cholesterol stiffens the bilayer, so niosomes probably tolerate more edge activator than this envelope implies. Treat a CAUTION here as weak evidence."
+    },
+    {
+      "id": "bilayer_mgml",
+      "formula": "bilayer_conc",
+      "label": "Bilayer former concentration",
+      "unit": "mg/mL final",
+      "dp": 2,
+      "envelope": {
+        "p5": 8.0,
+        "p95": 35.0,
+        "lo": 5.0,
+        "hi": 50.0,
+        "n": null,
+        "inherited": true
+      },
+      "why": "Too dilute and there is not enough material to close a bilayer."
+    },
+    {
+      "id": "drug_ratio",
+      "formula": "drug_to_bilayer",
+      "label": "Drug to bilayer former",
+      "unit": "by mass",
+      "dp": 2,
+      "envelope": {
+        "p5": 0.0,
+        "p95": 0.5,
+        "lo": 0.0,
+        "hi": 0.6,
+        "n": null,
+        "inherited": true
+      },
+      "why": "Above roughly 0.5 the drug disrupts packing and entrapment collapses."
+    },
+    {
+      "id": "organic_pct",
+      "formula": "residual_organic",
+      "label": "Residual organic solvent",
+      "unit": "% v/v",
+      "dp": 1,
+      "envelope": {
+        "p5": 0.0,
+        "p95": 12.0,
+        "lo": 0.0,
+        "hi": 15.0,
+        "n": null,
+        "inherited": true
+      },
+      "why": "Above 10 to 15% v/v the bilayer stays solubilised."
+    },
+    {
+      "id": "chol_pct_ww",
+      "formula": "sterol_fraction",
+      "label": "Cholesterol as % of total amphiphile",
+      "unit": "% w/w",
+      "dp": 1,
+      "envelope": {
+        "p5": 25.0,
+        "p95": 67.0,
+        "lo": 5.0,
+        "hi": 80.0,
+        "n": 10
+      },
+      "tier": "provisional",
+      "n_papers": 4,
+      "why": "Across four papers that print both masses the cholesterol fraction runs from about 5 to 80 percent, with most sitting between 25 and 67 percent. The spread is genuinely that wide, so this check is loose by nature. Two documented failures bound it from below: niosomes did not form from Span 80 with no cholesterol at all, and one study could not form stable niosomes from Span 60 with cholesterol at acidic pH. A third reported that a Span 20 with Tween 20 pair formed niosomes only once cholesterol reached 40 percent.",
+      "sources": [
+        "10.3389/fphar.2024.1519649",
+        "10.3390/ph16081169",
+        "PMC10520944",
+        "10.1016/j.msec.2016.11.009"
+      ]
+    }
+  ],
+  "sources": [
+    "inherited from the spanlastic reference set"
+  ],
+  "data_quality_notes": [
+    "Cholesterol percent by weight cannot be computed for papers that give molar ratios or mmol rather than masses (olmesartan, amikacin). Those rows are left out rather than converted, since conversion needs molecular weights that the papers do not supply.",
+    "Six documented niosome failures are recorded. Four are composition rules rather than numeric points: Span 80 with Tween 80 forms no niosomes at any cholesterol level, Span 80 without cholesterol forms none, and Span 60 or Span 40 with cholesterol alone aggregated at acidic pH."
+  ]
+}

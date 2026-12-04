@@ -1,0 +1,207 @@
+{
+  "id": "polymeric",
+  "label": "Polymeric nanoparticle",
+  "family": "polymer",
+  "status": "provisional",
+  "notes": "Drug entrapped in a polymer matrix, made by nanoprecipitation or by single or double emulsion followed by solvent removal. Built from one fully transcribed 17-run Box-Behnken table on a double-emulsion PLGA system.",
+  "components": [
+    {
+      "role": "drug",
+      "label": "Drug",
+      "required": true
+    },
+    {
+      "role": "polymer",
+      "label": "Polymer",
+      "required": true,
+      "options": [
+        "PLGA 50:50",
+        "PLGA 75:25",
+        "PLGA (Resomer RG503H)",
+        "PLA",
+        "PCL",
+        "Eudragit RS100",
+        "Eudragit S100",
+        "Chitosan",
+        "Albumin"
+      ]
+    },
+    {
+      "role": "stabiliser",
+      "label": "Stabiliser",
+      "required": true,
+      "options": [
+        "PVA",
+        "Poloxamer 188",
+        "Poloxamer 407",
+        "Tween 80",
+        "TPGS",
+        "Gelatin",
+        "Carbopol"
+      ]
+    }
+  ],
+  "process": [
+    {
+      "id": "organic_ml",
+      "label": "Organic phase volume",
+      "unit": "mL",
+      "required": true
+    },
+    {
+      "id": "aqueous_ml",
+      "label": "Aqueous phase volume",
+      "unit": "mL",
+      "required": true
+    },
+    {
+      "id": "solvent_removed",
+      "label": "Organic solvent fully removed",
+      "type": "bool",
+      "required": true
+    },
+    {
+      "id": "homog_rpm",
+      "label": "Homogenisation speed",
+      "unit": "rpm",
+      "required": false
+    },
+    {
+      "id": "sonication_min",
+      "label": "Sonication time",
+      "unit": "min",
+      "required": false
+    }
+  ],
+  "derived": [
+    {
+      "id": "drug_to_polymer",
+      "formula": "drug_to_polymer",
+      "label": "Drug to polymer ratio",
+      "unit": "w/w",
+      "dp": 3,
+      "envelope": {
+        "p5": 0.05,
+        "p95": 0.2,
+        "lo": 0.05,
+        "hi": 0.25,
+        "n": 17
+      },
+      "tier": "indicative",
+      "n_papers": 3,
+      "why": "The 17-run PLGA design spanned 0.05 to 0.2 and every run formed particles, but entrapment fell sharply as the ratio rose: 62 percent at the low level against 14 to 35 percent at the high level. Other papers report 1:10 to 1:20 drug to polymer, which is the same 0.05 to 0.1 region. More drug per polymer costs entrapment.",
+      "sources": [
+        "10.1186/2008-2231-21-68",
+        "PMC3909165"
+      ]
+    },
+    {
+      "id": "stab_pct_wv",
+      "formula": "stabiliser_conc",
+      "label": "Stabiliser concentration",
+      "unit": "% w/v",
+      "dp": 2,
+      "envelope": {
+        "p5": 0.1,
+        "p95": 2.0,
+        "lo": 0.1,
+        "hi": 6.0,
+        "n": 17
+      },
+      "tier": "indicative",
+      "n_papers": 3,
+      "why": "The PLGA design used 0.1 to 1 percent PVA. Other papers go to 2 to 4 percent and one notes formulations at 6 percent. The observed range is wide because stabiliser demand scales with how much interface the method creates, so a double emulsion needs more than a nanoprecipitation.",
+      "sources": [
+        "10.1186/2008-2231-21-68",
+        "PMC3909165"
+      ]
+    },
+    {
+      "id": "org_to_aq",
+      "formula": "organic_to_aqueous",
+      "label": "Organic to aqueous volume ratio",
+      "unit": "v/v",
+      "dp": 3,
+      "envelope": {
+        "p5": 0.2,
+        "p95": 0.5,
+        "lo": 0.1,
+        "hi": 0.6,
+        "n": 17
+      },
+      "tier": "indicative",
+      "n_papers": 2,
+      "why": "The PLGA design varied its internal-to-organic ratio from 0.25 to 0.5. A nanoprecipitation paper injected 5 mL acetone into 25 mL aqueous, a ratio of 0.2. All formed particles.",
+      "sources": [
+        "10.1186/2008-2231-21-68"
+      ]
+    },
+    {
+      "id": "residual_organic",
+      "formula": "residual_organic",
+      "label": "Residual organic solvent",
+      "unit": "% v/v",
+      "dp": 1,
+      "envelope": {
+        "p5": 0.0,
+        "p95": 0.0,
+        "lo": 0.0,
+        "hi": 5.0,
+        "n": 17,
+        "hard_ceiling": 20.0
+      },
+      "tier": "provisional",
+      "n_papers": 3,
+      "why": "Every polymeric paper found removes the organic solvent to completion, by rotary evaporation under reduced pressure or by overnight stirring. Solvent left in the dispersion keeps the polymer swollen, so the particle never hardens and the drug leaks back out. This is a process requirement rather than a fitted range.",
+      "sources": [
+        "10.1186/2008-2231-21-68"
+      ]
+    }
+  ],
+  "process_checks": [
+    {
+      "id": "homog_rpm",
+      "label": "Homogenisation speed",
+      "unit": "rpm",
+      "dp": 0,
+      "envelope": {
+        "p5": 20000,
+        "p95": 20000,
+        "lo": 8000,
+        "hi": 24000,
+        "n": 1
+      },
+      "tier": "indicative",
+      "n_papers": 1,
+      "why": "The PLGA source homogenised its secondary emulsion at 20000 rpm for 3 min after a probe sonication at 80 percent energy for 3 min."
+    }
+  ],
+  "validation": {
+    "method": "none",
+    "specificity_lopo": null,
+    "note": "No held-out validation. All 17 runs in the primary source formed particles, so this class has no documented failures at all and cannot yet be tested for sensitivity."
+  },
+  "data_quality_notes": [
+    "The sildenafil PLGA source prints its design in coded levels (-1, 0, +1). The codes are decoded here using the factor-level line given in its methods: drug/polymer 0.05/0.13/0.2, internal-to-organic 0.25/0.38/0.5, PVA 0.1/0.55/1 percent.",
+    "That source reports no zeta potential and gives PDI only as less than 0.5 for all runs, not per run.",
+    "Organic-to-aqueous ratio could not be computed for several other polymeric papers because they print the organic volume but omit the aqueous, or the reverse."
+  ],
+  "sources": [
+    {
+      "doi": "10.1186/2008-2231-21-68",
+      "rows": 17,
+      "design": "Box-Behnken",
+      "drug": "sildenafil citrate",
+      "polymer": "PLGA Resomer RG503H 50:50",
+      "provenance": "full text, transcribed"
+    },
+    {
+      "doi": "PMC3909165",
+      "rows": 0,
+      "design": "3x3 factorial",
+      "drug": "nimesulide",
+      "polymer": "PLGA",
+      "provenance": "snippet"
+    }
+  ]
+}

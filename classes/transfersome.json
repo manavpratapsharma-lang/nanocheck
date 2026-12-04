@@ -1,0 +1,171 @@
+{
+  "id": "transfersome",
+  "label": "Transfersome / ethosome",
+  "family": "vesicle",
+  "status": "provisional",
+  "notes": "An ultradeformable phospholipid vesicle. A transfersome uses an edge activator to soften the bilayer; an ethosome uses a high ethanol fraction instead. Both are built on phosphatidylcholine rather than a Span, which is what separates them from a spanlastic.",
+  "components": [
+    {
+      "role": "drug",
+      "label": "Drug",
+      "required": true
+    },
+    {
+      "role": "bilayer_former",
+      "label": "Phospholipid",
+      "required": true,
+      "options": [
+        "Phospholipon 90G",
+        "Phospholipon 90H",
+        "Soya phosphatidylcholine",
+        "Egg yolk lecithin",
+        "Soya lecithin",
+        "Lipoid S100"
+      ]
+    },
+    {
+      "role": "edge_activator",
+      "label": "Edge activator",
+      "required": false,
+      "options": [
+        "none",
+        "Tween 80",
+        "Tween 20",
+        "Span 80",
+        "Span 20",
+        "Sodium deoxycholate",
+        "Sodium cholate",
+        "TPGS"
+      ]
+    },
+    {
+      "role": "sterol",
+      "label": "Cholesterol (optional)",
+      "required": false,
+      "options": [
+        "none",
+        "Cholesterol"
+      ]
+    }
+  ],
+  "process": [
+    {
+      "id": "aqueous_ml",
+      "label": "Hydration volume",
+      "unit": "mL",
+      "required": true
+    },
+    {
+      "id": "ethanol_pct",
+      "label": "Ethanol in the hydration phase",
+      "unit": "% v/v",
+      "required": false
+    },
+    {
+      "id": "process_temp_c",
+      "label": "Process temperature",
+      "unit": "C",
+      "required": false
+    },
+    {
+      "id": "sonication_min",
+      "label": "Sonication time",
+      "unit": "min",
+      "required": false
+    },
+    {
+      "id": "extrusion_passes",
+      "label": "Extrusion passes",
+      "unit": "passes",
+      "required": false
+    }
+  ],
+  "derived": [
+    {
+      "id": "ea_pct_ww",
+      "formula": "ea_fraction",
+      "label": "Edge activator as % of total amphiphile",
+      "unit": "% w/w",
+      "dp": 1,
+      "envelope": {
+        "p5": 5.0,
+        "p95": 25.0,
+        "lo": 5.0,
+        "hi": 30.0,
+        "n": 8
+      },
+      "tier": "indicative",
+      "n_papers": 3,
+      "why": "Reported phospholipid to edge activator ratios run from 95:5 to 75:25, which is 5 to 25 percent. One study's 80:20 formulation was its best at 118.6 nm. Unlike a spanlastic, which tolerates up to about 50 percent, the phospholipid bilayer appears to need far less edge activator before it comes apart.",
+      "sources": [
+        "10.1016/j.ajps.2018.02.004",
+        "PMC10305085",
+        "innovare IJAP"
+      ]
+    },
+    {
+      "id": "drug_to_lipid",
+      "formula": "drug_to_bilayer",
+      "label": "Drug to phospholipid ratio",
+      "unit": "w/w",
+      "dp": 3,
+      "envelope": null,
+      "tier": "none",
+      "n_papers": 0,
+      "why": "Not populated. The transfersome papers found state the phospholipid amount and the active's percentage but not against a common basis, so no honest ratio can be computed.",
+      "sources": []
+    }
+  ],
+  "process_checks": [
+    {
+      "id": "ethanol_pct",
+      "label": "Ethanol in the hydration phase",
+      "unit": "% v/v",
+      "dp": 0,
+      "envelope": {
+        "p5": 20,
+        "p95": 40,
+        "lo": 15,
+        "hi": 45,
+        "n": 11,
+        "hard_ceiling": 60
+      },
+      "tier": "provisional",
+      "n_papers": 3,
+      "why": "Three independent studies converge on a working window of 20 to 40 percent. Four formulations at 50 percent were discarded as unstable in one; a second reported precipitation and vesicle disruption at 50 and 60 percent; a third found 40 percent already enlarged vesicles to 201.6 nm by destabilising the membrane. Below about 15 percent the problem flips from structure to solubility: at 10 percent, one study's active would not dissolve at all. This is the only envelope in the tool outside the spanlastic class with three papers behind it."
+    }
+  ],
+  "validation": {
+    "method": "none",
+    "specificity_lopo": null,
+    "note": "No held-out validation. There are 9 documented failures in this class but 7 of them report every response as not determined, with no composition given, so they cannot be used numerically. They are recorded in the failures dataset and need the full texts fetched to become usable."
+  },
+  "data_quality_notes": [
+    "Seven failed formulations from one study (invasomes IV-2, IV-4, IV-5, IV-7 and transfersomes Tr-3, Tr-8, Tr-13) are described only as a yellow colloidal precipitate with all responses not determined. Their compositions are not given in the extract, so they are known failures that cannot yet be placed on any axis.",
+    "Most of this class's data came through ResearchGate and Academia mirrors rather than publisher full text, and is marked snippet-level. Re-fetch before treating any of it as gold.",
+    "One study's ethanol is printed as percent w/v while two others use percent v/v. They are not the same basis and no conversion has been applied."
+  ],
+  "sources": [
+    {
+      "doi": "10.1016/j.ajps.2018.02.004",
+      "rows": 10,
+      "design": "comparison with failure column",
+      "drug": "phenylethyl resorcinol",
+      "provenance": "snippet"
+    },
+    {
+      "doi": "RJPT 2012;5(12):1509",
+      "rows": 16,
+      "design": "3x3 full factorial",
+      "drug": "felodipine",
+      "provenance": "snippet"
+    },
+    {
+      "doi": "PMC12057754",
+      "rows": 0,
+      "design": "screening",
+      "drug": "loxoprofen",
+      "provenance": "snippet"
+    }
+  ]
+}

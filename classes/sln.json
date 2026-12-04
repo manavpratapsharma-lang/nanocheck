@@ -1,0 +1,296 @@
+{
+  "id": "sln",
+  "label": "Solid lipid nanoparticle (SLN)",
+  "family": "lipid",
+  "status": "provisional",
+  "notes": "Drug dispersed in a lipid that is solid at room and body temperature, stabilised by surfactant, with no liquid lipid. If a liquid lipid is present it is an NLC, not an SLN. Built from 3 papers and 38 formulations. Every envelope here is advisory, not validated.",
+  "components": [
+    {
+      "role": "drug",
+      "label": "Drug",
+      "required": true
+    },
+    {
+      "role": "lipid_solid",
+      "label": "Solid lipid",
+      "required": true,
+      "options": [
+        "Glyceryl monostearate",
+        "Stearic acid",
+        "Cetyl palmitate",
+        "Compritol 888 ATO",
+        "Precirol ATO 5",
+        "Trilaurin",
+        "Tristearin",
+        "Glyceryl behenate"
+      ]
+    },
+    {
+      "role": "stabiliser",
+      "label": "Surfactant",
+      "required": true,
+      "options": [
+        "Tween 80",
+        "Tween 20",
+        "Poloxamer 188",
+        "Poloxamer 407",
+        "PVA",
+        "Span 60",
+        "TPGS"
+      ]
+    },
+    {
+      "role": "cosurfactant",
+      "label": "Co-surfactant (optional)",
+      "required": false,
+      "options": [
+        "none",
+        "Soya lecithin",
+        "Phospholipon 90G",
+        "Phospholipon 90H",
+        "TPGS"
+      ]
+    }
+  ],
+  "process": [
+    {
+      "id": "aqueous_ml",
+      "label": "Aqueous phase volume",
+      "unit": "mL",
+      "required": true
+    },
+    {
+      "id": "organic_ml",
+      "label": "Organic phase volume",
+      "unit": "mL",
+      "required": false
+    },
+    {
+      "id": "solvent_removed",
+      "label": "Organic solvent evaporated to completion",
+      "type": "bool",
+      "required": false
+    },
+    {
+      "id": "process_temp_c",
+      "label": "Process temperature",
+      "unit": "C",
+      "required": true
+    },
+    {
+      "id": "homog_rpm",
+      "label": "Homogenisation speed",
+      "unit": "rpm",
+      "required": false
+    },
+    {
+      "id": "homog_min",
+      "label": "Homogenisation time",
+      "unit": "min",
+      "required": false
+    },
+    {
+      "id": "sonication_min",
+      "label": "Probe sonication time",
+      "unit": "min",
+      "required": false
+    }
+  ],
+  "derived": [
+    {
+      "id": "lipid_mgml",
+      "formula": "lipid_conc",
+      "label": "Solid lipid concentration",
+      "unit": "mg/mL",
+      "dp": 1,
+      "envelope": {
+        "p5": 15.0,
+        "p95": 25.0,
+        "lo": 10.0,
+        "hi": 40.0,
+        "n": 9
+      },
+      "tier": "indicative",
+      "n_papers": 1,
+      "why": "One paper only, so this is that paper's design range and not a literature design space. In it size rose steadily from 193 nm at 15 mg/mL to 526 nm at 25 mg/mL, so the low end is the safer end.",
+      "sources": [
+        "10.1155/2014/495439"
+      ]
+    },
+    {
+      "id": "surf_pct_wv",
+      "formula": "stabiliser_conc",
+      "label": "Surfactant concentration",
+      "unit": "% w/v",
+      "dp": 2,
+      "envelope": {
+        "p5": 1.0,
+        "p95": 3.0,
+        "lo": 0.5,
+        "hi": 5.0,
+        "n": 20
+      },
+      "tier": "indicative",
+      "n_papers": 2,
+      "why": "Two papers, both using glyceryl monostearate, both showing a size minimum near 2 percent. In one, size fell from 338 nm at 1 percent to 138 nm at 2 percent then climbed back to 387 nm at 5 percent, so more surfactant is not monotonically better.",
+      "sources": [
+        "10.1080/17435889.2024.2364585",
+        "10.1155/2014/495439"
+      ]
+    },
+    {
+      "id": "surf_to_lipid",
+      "formula": "stabiliser_to_lipid",
+      "label": "Surfactant to lipid ratio",
+      "unit": "w/w",
+      "dp": 3,
+      "envelope": {
+        "p5": 0.0625,
+        "p95": 0.75,
+        "lo": 0.05,
+        "hi": 1.0,
+        "n": 9
+      },
+      "tier": "indicative",
+      "n_papers": 1,
+      "why": "One paper's factorial range. All nine of its runs formed particles between 163 and 183 nm, so this span is known to work but its edges are untested rather than known limits.",
+      "sources": [
+        "10.3389/fphar.2025.1612733"
+      ]
+    },
+    {
+      "id": "temp_vs_mp",
+      "formula": "temp_above_lipid_mp",
+      "label": "Temperature above lipid melting point",
+      "unit": "C",
+      "dp": 1,
+      "envelope": {
+        "p5": 10.0,
+        "p95": 30.0,
+        "lo": 5.0,
+        "hi": 40.0,
+        "n": 2,
+        "hard_floor": 0.0
+      },
+      "tier": "indicative",
+      "n_papers": 2,
+      "why": "Only two of the three papers report a lipid melting point at all, giving plus 28 and plus 25 C. The bounds here are the physical requirement that the lipid be fully molten with working headroom, not an observed distribution. At or below the melting point the lipid is not molten and no nanoparticle can form, so that is a hard failure regardless of how thin the evidence base is.",
+      "sources": [
+        "10.1080/17435889.2024.2364585",
+        "10.1155/2014/495439"
+      ]
+    },
+    {
+      "id": "drug_to_lipid",
+      "formula": "drug_to_lipid",
+      "label": "Drug to lipid ratio",
+      "unit": "w/w",
+      "dp": 3,
+      "envelope": null,
+      "tier": "none",
+      "n_papers": 0,
+      "why": "Not populated. None of the three papers states the drug amount per batch and the lipid amount per batch against the same volume unambiguously, so no honest ratio can be computed from them.",
+      "sources": []
+    }
+  ],
+  "process_checks": [
+    {
+      "id": "homog_rpm",
+      "label": "Homogenisation speed",
+      "unit": "rpm",
+      "dp": 0,
+      "envelope": {
+        "p5": 8000,
+        "p95": 15000,
+        "lo": 5000,
+        "hi": 24000,
+        "n": 38
+      },
+      "tier": "indicative",
+      "n_papers": 3,
+      "why": "All 38 formulations sit between 8000 and 15000 rpm. One paper reports that raising the speed increased both size and PDI and lowered entrapment, so faster is not better."
+    },
+    {
+      "id": "homog_min",
+      "label": "Homogenisation time",
+      "unit": "min",
+      "dp": 0,
+      "envelope": {
+        "p5": 5,
+        "p95": 10,
+        "lo": 2,
+        "hi": 30,
+        "n": 3
+      },
+      "tier": "indicative",
+      "n_papers": 3,
+      "why": "5 to 10 minutes in all three papers."
+    },
+    {
+      "id": "sonication_min",
+      "label": "Probe sonication time",
+      "unit": "min",
+      "dp": 0,
+      "envelope": {
+        "p5": 5,
+        "p95": 20,
+        "lo": 2,
+        "hi": 30,
+        "n": 2
+      },
+      "tier": "indicative",
+      "n_papers": 2,
+      "why": "Reported as 5 min at 50 W in one paper and 10 min at 35 percent amplitude in another. Watts and percent amplitude are not interchangeable and neither paper reports both, so this envelope covers time only."
+    },
+    {
+      "id": "process_temp_c",
+      "label": "Process temperature",
+      "unit": "C",
+      "dp": 0,
+      "envelope": {
+        "p5": 80,
+        "p95": 85,
+        "lo": 60,
+        "hi": 95,
+        "n": 3
+      },
+      "tier": "indicative",
+      "n_papers": 3,
+      "why": "80 to 85 C in all three papers. The real constraint is the lipid melting point, which the temperature-above-melting-point check handles."
+    }
+  ],
+  "validation": {
+    "method": "none",
+    "specificity_lopo": null,
+    "note": "No leave-one-paper-out test has been run for this class. Three papers is far too few for one. Every flag this class produces is advisory and is capped at NOTE severity for that reason."
+  },
+  "data_quality_notes": [
+    "PMC12405268 (ivacaftor) is called an SLN by its authors but includes a liquid lipid, which by the usual definition makes it an NLC. Its rows are kept here under the authors' own label and tagged.",
+    "PMC12405268 contradicts itself on its lead result: the abstract gives EE 90.54 percent, Section 3.4 and Table 3 give 70.54 percent, Table 2 gives 70.45 percent for the same batch. The table value is used here.",
+    "PMC4578209 (budesonide, 29 runs across a Taguchi and a Box-Behnken design) could not be used at all: its tables are page images with no extractable text.",
+    "Lalchandani 2024 never states the aqueous phase volume, so its surfactant percent w/v cannot be converted to a mass and no mass ratio can be derived from its 15 runs."
+  ],
+  "sources": [
+    {
+      "doi": "10.1080/17435889.2024.2364585",
+      "rows": 15,
+      "design": "Box-Behnken",
+      "drug": "atorvastatin + quercetin",
+      "lipid": "glyceryl monostearate"
+    },
+    {
+      "doi": "10.3389/fphar.2025.1612733",
+      "rows": 9,
+      "design": "factorial",
+      "drug": "ivacaftor",
+      "lipid": "cetyl palmitate"
+    },
+    {
+      "doi": "10.1155/2014/495439",
+      "rows": 14,
+      "design": "RSM plus surfactant series",
+      "drug": "erythromycin",
+      "lipid": "glyceryl monostearate"
+    }
+  ]
+}

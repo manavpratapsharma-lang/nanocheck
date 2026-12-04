@@ -1,0 +1,235 @@
+{
+  "id": "nlc",
+  "label": "Nanostructured lipid carrier (NLC)",
+  "family": "lipid",
+  "status": "provisional",
+  "notes": "A solid lipid blended with a liquid lipid (oil) so the matrix stays imperfectly crystalline, which raises drug loading over an SLN. If there is no liquid lipid it is an SLN, not an NLC. Built from one fully transcribed 15-run Box-Behnken table, so every envelope is indicative.",
+  "components": [
+    {
+      "role": "drug",
+      "label": "Drug",
+      "required": true
+    },
+    {
+      "role": "lipid_solid",
+      "label": "Solid lipid",
+      "required": true,
+      "options": [
+        "Precirol ATO 5",
+        "Glyceryl monostearate",
+        "Compritol 888 ATO",
+        "Stearic acid",
+        "Cetyl palmitate",
+        "Glyceryl behenate"
+      ]
+    },
+    {
+      "role": "lipid_liquid",
+      "label": "Liquid lipid (oil)",
+      "required": true,
+      "options": [
+        "Miglyol 812",
+        "Capryol 90",
+        "Labrafac",
+        "Oleic acid",
+        "Soybean oil",
+        "Vitamin E",
+        "Castor oil"
+      ]
+    },
+    {
+      "role": "stabiliser",
+      "label": "Surfactant",
+      "required": true,
+      "options": [
+        "Tween 80",
+        "Tween 20",
+        "Poloxamer 188",
+        "Poloxamer 407",
+        "PVA",
+        "TPGS"
+      ]
+    },
+    {
+      "role": "cosurfactant",
+      "label": "Co-surfactant (optional)",
+      "required": false,
+      "options": [
+        "none",
+        "Soya lecithin",
+        "Phospholipon 90G",
+        "TPGS"
+      ]
+    }
+  ],
+  "process": [
+    {
+      "id": "aqueous_ml",
+      "label": "Aqueous phase volume",
+      "unit": "mL",
+      "required": true
+    },
+    {
+      "id": "process_temp_c",
+      "label": "Process temperature",
+      "unit": "C",
+      "required": true
+    },
+    {
+      "id": "homog_rpm",
+      "label": "Homogenisation speed",
+      "unit": "rpm",
+      "required": false
+    },
+    {
+      "id": "sonication_min",
+      "label": "Probe sonication time",
+      "unit": "min",
+      "required": false
+    },
+    {
+      "id": "sonication_pct",
+      "label": "Sonication amplitude",
+      "unit": "%",
+      "required": false
+    }
+  ],
+  "derived": [
+    {
+      "id": "liquid_lipid_pct",
+      "formula": "liquid_lipid_fraction",
+      "label": "Liquid lipid as % of total lipid",
+      "unit": "% w/w",
+      "dp": 1,
+      "envelope": {
+        "p5": 12.5,
+        "p95": 37.5,
+        "lo": 5.0,
+        "hi": 45.0,
+        "n": 15
+      },
+      "tier": "indicative",
+      "n_papers": 1,
+      "why": "All 15 runs sat between 12.5 and 37.5 percent and all formed particles. Below roughly 5 percent the matrix crystallises like an SLN and loses the loading advantage; well above 40 percent the particle starts behaving as a nanoemulsion droplet rather than a solid carrier.",
+      "sources": [
+        "10.3390/pharmaceutics12010075"
+      ]
+    },
+    {
+      "id": "lipid_mgml",
+      "formula": "lipid_conc",
+      "label": "Total lipid concentration",
+      "unit": "mg/mL",
+      "dp": 1,
+      "envelope": {
+        "p5": 50.0,
+        "p95": 83.33,
+        "lo": 20.0,
+        "hi": 120.0,
+        "n": 15
+      },
+      "tier": "indicative",
+      "n_papers": 1,
+      "why": "One paper's range. Particle size rose with total lipid across it, from 207 nm at the low end to 334 nm at the high end, so the low end is the safer end if small particles matter.",
+      "sources": [
+        "10.3390/pharmaceutics12010075"
+      ]
+    },
+    {
+      "id": "surf_to_lipid",
+      "formula": "stabiliser_to_lipid",
+      "label": "Surfactant to lipid ratio",
+      "unit": "w/w",
+      "dp": 3,
+      "envelope": {
+        "p5": 0.13,
+        "p95": 0.29,
+        "lo": 0.05,
+        "hi": 0.6,
+        "n": 15
+      },
+      "tier": "indicative",
+      "n_papers": 1,
+      "why": "One paper's factorial range, every run of which formed particles.",
+      "sources": [
+        "10.3390/pharmaceutics12010075"
+      ]
+    },
+    {
+      "id": "temp_vs_mp",
+      "formula": "temp_above_lipid_mp",
+      "label": "Temperature above lipid melting point",
+      "unit": "C",
+      "dp": 1,
+      "envelope": {
+        "p5": 10.0,
+        "p95": 25.0,
+        "lo": 5.0,
+        "hi": 40.0,
+        "n": 1,
+        "hard_floor": 0.0
+      },
+      "tier": "indicative",
+      "n_papers": 1,
+      "why": "The rifapentine work heated to 70 C against a Precirol ATO 5 melting point of about 56 C, roughly 14 C of headroom. The bounds here are the physical requirement that the solid lipid be fully molten, not an observed spread. At or below the melting point no particle can form, so that fails outright.",
+      "sources": [
+        "10.3390/pharmaceutics12010075"
+      ]
+    }
+  ],
+  "process_checks": [
+    {
+      "id": "sonication_pct",
+      "label": "Sonication amplitude",
+      "unit": "%",
+      "dp": 0,
+      "envelope": {
+        "p5": 60,
+        "p95": 70,
+        "lo": 30,
+        "hi": 90,
+        "n": 4
+      },
+      "tier": "indicative",
+      "n_papers": 4,
+      "why": "Four papers report 60 to 70 percent amplitude. Note that amplitude percent and watts are not interchangeable and most papers give only one."
+    },
+    {
+      "id": "process_temp_c",
+      "label": "Process temperature",
+      "unit": "C",
+      "dp": 0,
+      "envelope": {
+        "p5": 70,
+        "p95": 80,
+        "lo": 50,
+        "hi": 95,
+        "n": 3
+      },
+      "tier": "indicative",
+      "n_papers": 3,
+      "why": "70 to 80 C across the papers found. The binding constraint is the lipid melting point, handled by the check above."
+    }
+  ],
+  "validation": {
+    "method": "none",
+    "specificity_lopo": null,
+    "note": "No held-out validation. One paper supplies every numeric envelope here, so the envelopes describe that paper's design space rather than the literature's."
+  },
+  "data_quality_notes": [
+    "The rifapentine source reports no per-run PDI or zeta potential, only values for the optimised replicate, so those columns are absent rather than estimated.",
+    "No pure solid-lipid melting point is reported in the source; it gives DSC peak maxima for the lipid matrices only (placebo 60.3 C, loaded 58.7 C). The Precirol melting point used in the check comes from the materials table, not from that paper.",
+    "The source's loading capacity column is printed as a bare number with no percent sign in the header, so its unit is unverified and it is not used as a check.",
+    "Fluvastatin NLC (PMC7386805) and paliperidone NLC (PMC10674218) have full run tables but only their size columns could be confirmed; their EE and zeta columns are not ingested."
+  ],
+  "sources": [
+    {
+      "doi": "10.3390/pharmaceutics12010075",
+      "rows": 15,
+      "design": "Box-Behnken",
+      "drug": "rifapentine",
+      "lipid": "Precirol ATO 5 with Miglyol 812",
+      "provenance": "full text, transcribed"
+    }
+  ]
+}

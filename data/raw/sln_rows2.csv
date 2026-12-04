@@ -1,0 +1,24 @@
+study_id,doi,formulation_code,solid_lipid,lipid_mp_c,surfactant,lipid_mg,lipid_mgml,surf_mg,surf_pct_wv,surf_to_lipid,process_temp_c,homog_rpm,size_nm,pdi,ee_pct,dl_pct,flag
+Chandra2025ivacaftor,10.3389/fphar.2025.1612733,IVF-SLN1,Cetyl palmitate,,Polysorbate 20,40,,10,,0.2500,80,10000,163.24,0.316,55.86,,
+Chandra2025ivacaftor,10.3389/fphar.2025.1612733,IVF-SLN2,Cetyl palmitate,,Polysorbate 20,40,,20,,0.5000,80,10000,166.84,0.279,60.82,,
+Chandra2025ivacaftor,10.3389/fphar.2025.1612733,IVF-SLN3,Cetyl palmitate,,Polysorbate 20,100,,20,,0.2000,80,10000,169.65,0.241,67.95,,
+Chandra2025ivacaftor,10.3389/fphar.2025.1612733,IVF-SLN4,Cetyl palmitate,,Polysorbate 20,160,,20,,0.1250,80,10000,178.28,0.228,75.62,,
+Chandra2025ivacaftor,10.3389/fphar.2025.1612733,IVF-SLN5,Cetyl palmitate,,Polysorbate 20,100,,10,,0.1000,80,10000,165.90,0.262,61.82,,
+Chandra2025ivacaftor,10.3389/fphar.2025.1612733,IVF-SLN6,Cetyl palmitate,,Polysorbate 20,40,,30,,0.7500,80,10000,164.44,0.286,60.83,,
+Chandra2025ivacaftor,10.3389/fphar.2025.1612733,IVF-SLN7,Cetyl palmitate,,Polysorbate 20,160,,10,,0.0625,80,10000,175.86,0.233,72.28,,
+Chandra2025ivacaftor,10.3389/fphar.2025.1612733,IVF-SLN8,Cetyl palmitate,,Polysorbate 20,100,,30,,0.3000,80,10000,168.62,0.209,70.45,,
+Chandra2025ivacaftor,10.3389/fphar.2025.1612733,IVF-SLN9,Cetyl palmitate,,Polysorbate 20,160,,30,,0.1875,80,10000,182.66,0.191,78.32,,
+Kalhapure2014ery,10.1155/2014/495439,SLN1,Glyceryl monostearate,55,Poloxamer 188,,15,,,,80,15000,193.16,0.024,84.96,28.32,
+Kalhapure2014ery,10.1155/2014/495439,SLN2,Glyceryl monostearate,55,Poloxamer 188,,15,,,,80,15000,119.86,0.075,91.72,30.57,
+Kalhapure2014ery,10.1155/2014/495439,SLN3,Glyceryl monostearate,55,Poloxamer 188,,15,,,,80,15000,255.73,0.042,81.14,27.04,
+Kalhapure2014ery,10.1155/2014/495439,SLN4,Glyceryl monostearate,55,Poloxamer 188,,20,,,,80,15000,358.20,0.352,87.60,21.89,
+Kalhapure2014ery,10.1155/2014/495439,SLN5,Glyceryl monostearate,55,Poloxamer 188,,20,,,,80,15000,321.46,0.195,93.39,23.34,
+Kalhapure2014ery,10.1155/2014/495439,SLN6,Glyceryl monostearate,55,Poloxamer 188,,20,,,,80,15000,389.20,0.419,84.55,21.13,
+Kalhapure2014ery,10.1155/2014/495439,SLN7,Glyceryl monostearate,55,Poloxamer 188,,25,,,,80,15000,451.00,0.286,90.78,18.15,
+Kalhapure2014ery,10.1155/2014/495439,SLN8,Glyceryl monostearate,55,Poloxamer 188,,25,,,,80,15000,434.06,0.208,94.27,18.85,
+Kalhapure2014ery,10.1155/2014/495439,SLN9,Glyceryl monostearate,55,Poloxamer 188,,25,,,,80,15000,526.50,0.458,89.72,18.20,
+Kalhapure2014ery,10.1155/2014/495439,SURF1,Glyceryl monostearate,55,Poloxamer 188,,,,1,,80,15000,337.96,,79.99,25.99,oversize
+Kalhapure2014ery,10.1155/2014/495439,SURF2,Glyceryl monostearate,55,Poloxamer 188,,,,2,,80,15000,138.42,,84.52,28.17,best
+Kalhapure2014ery,10.1155/2014/495439,SURF3,Glyceryl monostearate,55,Poloxamer 188,,,,3,,80,15000,224.29,,79.14,26.37,
+Kalhapure2014ery,10.1155/2014/495439,SURF4,Glyceryl monostearate,55,Poloxamer 188,,,,4,,80,15000,338.76,,68.42,22.80,oversize
+Kalhapure2014ery,10.1155/2014/495439,SURF5,Glyceryl monostearate,55,Poloxamer 188,,,,5,,80,15000,387.29,,67.47,22.48,oversize

@@ -1,0 +1,16 @@
+study_id,doi,formulation_code,solid_lipid,surfactant,lipid_mg,surfactant_pct_wv,homog_rpm,process_temp_c,sonication_amplitude_pct,size_nm,pdi,ee_pct_drug1,ee_pct_drug2,data_source_quality
+Lalchandani2024,10.1080/17435889.2024.2364585,R1,Glyceryl monostearate,Tween 80,100,2,8000,85,35,79.96,0.446,78.36,72.05,full_text_table
+Lalchandani2024,10.1080/17435889.2024.2364585,R2,Glyceryl monostearate,Tween 80,120,1,10000,85,35,81.45,0.398,71.66,78.06,full_text_table
+Lalchandani2024,10.1080/17435889.2024.2364585,R3,Glyceryl monostearate,Tween 80,100,1,12000,85,35,78.45,0.387,72.77,77.92,full_text_table
+Lalchandani2024,10.1080/17435889.2024.2364585,R4,Glyceryl monostearate,Tween 80,80,1.5,8000,85,35,65.86,0.589,97.86,96.35,full_text_table
+Lalchandani2024,10.1080/17435889.2024.2364585,R5,Glyceryl monostearate,Tween 80,120,1.5,12000,85,35,87.45,0.356,87.57,90.68,full_text_table
+Lalchandani2024,10.1080/17435889.2024.2364585,R6,Glyceryl monostearate,Tween 80,100,1.5,10000,85,35,75.12,0.395,93.80,95.37,full_text_table
+Lalchandani2024,10.1080/17435889.2024.2364585,R7,Glyceryl monostearate,Tween 80,120,2,10000,85,35,92.45,0.397,86.18,86.37,full_text_table
+Lalchandani2024,10.1080/17435889.2024.2364585,R8,Glyceryl monostearate,Tween 80,100,2,12000,85,35,88.95,0.305,73.42,82.22,full_text_table
+Lalchandani2024,10.1080/17435889.2024.2364585,R9,Glyceryl monostearate,Tween 80,100,1.5,10000,85,35,72.14,0.418,94.68,95.50,full_text_table
+Lalchandani2024,10.1080/17435889.2024.2364585,R10,Glyceryl monostearate,Tween 80,120,1.5,8000,85,35,89.34,0.450,87.78,90.94,full_text_table
+Lalchandani2024,10.1080/17435889.2024.2364585,R11,Glyceryl monostearate,Tween 80,80,2,10000,85,35,68.48,0.407,92.79,85.08,full_text_table
+Lalchandani2024,10.1080/17435889.2024.2364585,R12,Glyceryl monostearate,Tween 80,80,1,10000,85,35,74.68,0.402,84.80,86.49,full_text_table
+Lalchandani2024,10.1080/17435889.2024.2364585,R13,Glyceryl monostearate,Tween 80,100,1.5,10000,85,35,70.65,0.412,97.26,95.37,full_text_table
+Lalchandani2024,10.1080/17435889.2024.2364585,R14,Glyceryl monostearate,Tween 80,80,1.5,12000,85,35,72.48,0.359,92.81,95.74,full_text_table
+Lalchandani2024,10.1080/17435889.2024.2364585,R15,Glyceryl monostearate,Tween 80,100,1,8000,85,35,83.69,0.441,75.58,89.34,full_text_table

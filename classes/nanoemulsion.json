@@ -1,0 +1,175 @@
+{
+  "id": "nanoemulsion",
+  "label": "Nanoemulsion / SNEDDS",
+  "family": "emulsion",
+  "status": "provisional",
+  "notes": "An oil, surfactant and co-surfactant blend that forms nano-sized droplets, either on gentle dilution (self-emulsifying, SNEDDS) or under high energy. This is the only class in NanoCheck whose source paper publishes an explicit pass/fail column for every batch, which makes it the only class where a failure boundary is observed rather than inferred.",
+  "components": [
+    {
+      "role": "drug",
+      "label": "Drug",
+      "required": true
+    },
+    {
+      "role": "oil",
+      "label": "Oil",
+      "required": true,
+      "options": [
+        "Mentha oil",
+        "Capryol 90",
+        "Labrafac",
+        "Oleic acid",
+        "Castor oil",
+        "Soybean oil",
+        "Sesame oil",
+        "Triacetin",
+        "Isopropyl myristate"
+      ]
+    },
+    {
+      "role": "stabiliser",
+      "label": "Surfactant",
+      "required": true,
+      "options": [
+        "Tween 80",
+        "Tween 20",
+        "Cremophor EL",
+        "Cremophor RH40",
+        "Labrasol",
+        "Span 85",
+        "Sorbitan trioleate"
+      ]
+    },
+    {
+      "role": "cosurfactant",
+      "label": "Co-surfactant",
+      "required": true,
+      "options": [
+        "PEG 200",
+        "PEG 400",
+        "Transcutol HP",
+        "Propylene glycol",
+        "Ethanol",
+        "Span 20"
+      ]
+    }
+  ],
+  "process": [
+    {
+      "id": "aqueous_ml",
+      "label": "Dilution water volume",
+      "unit": "mL",
+      "required": false
+    },
+    {
+      "id": "process_temp_c",
+      "label": "Process temperature",
+      "unit": "C",
+      "required": false
+    },
+    {
+      "id": "self_emulsifying",
+      "label": "Self-emulsifying (no high-energy input)",
+      "type": "bool",
+      "required": false
+    }
+  ],
+  "derived": [
+    {
+      "id": "oil_pct",
+      "formula": "oil_fraction",
+      "label": "Oil as % of anhydrous blend",
+      "unit": "% w/w",
+      "dp": 1,
+      "envelope": {
+        "p5": 50.0,
+        "p95": 80.0,
+        "lo": 40.0,
+        "hi": 90.0,
+        "n": 9
+      },
+      "tier": "indicative",
+      "n_papers": 1,
+      "why": "Every batch at 10, 20, 30 and 40 percent oil failed: three phase separated and one was too viscous to use. Batches at 50, 70 and 80 percent were stable. One batch at 60 percent also phase separated, sitting between two passes, so oil fraction alone does not fully determine the outcome and the boundary is a direction rather than a threshold.",
+      "sources": [
+        "10.1038/s41598-024-73760-7"
+      ]
+    },
+    {
+      "id": "smix",
+      "formula": "smix",
+      "label": "Surfactant to co-surfactant ratio",
+      "unit": "w/w",
+      "dp": 2,
+      "envelope": {
+        "p5": 1.0,
+        "p95": 2.0,
+        "lo": 0.5,
+        "hi": 3.0,
+        "n": 4
+      },
+      "tier": "indicative",
+      "n_papers": 3,
+      "why": "The self-emulsifying region was reported widest at a surfactant to co-surfactant ratio between 1:1 and 2:1 in three separate phase-diagram studies, with little difference between 1:1 and 1:2 in one of them.",
+      "sources": [
+        "10.1038/s41598-024-73760-7",
+        "10.3109/10717544.2013.878003"
+      ]
+    },
+    {
+      "id": "surf_to_oil",
+      "formula": "stabiliser_to_oil",
+      "label": "Surfactant to oil ratio",
+      "unit": "w/w",
+      "dp": 2,
+      "envelope": {
+        "p5": 0.25,
+        "p95": 1.0,
+        "lo": 0.1,
+        "hi": 1.5,
+        "n": 3
+      },
+      "tier": "indicative",
+      "n_papers": 1,
+      "why": "The three stable batches sat at surfactant-plus-cosurfactant to oil ratios of 1.0, 0.43 and 0.25. Every batch above 1.5 failed. Counter-intuitively, more surfactant was worse here, not better.",
+      "sources": [
+        "10.1038/s41598-024-73760-7"
+      ]
+    }
+  ],
+  "process_checks": [],
+  "validation": {
+    "method": "fit to the only pass/fail series found",
+    "specificity_lopo": null,
+    "note": "The oil fraction check separates 4 of 5 failures and 3 of 3 passes in the ornidazole series. Those are fit statistics, not validation, because the check was derived from that same series. The one miss is the 60 percent batch. This becomes a real measurement only when a second paper publishing a pass/fail column is found."
+  },
+  "data_quality_notes": [
+    "The ornidazole source carries six documented internal inconsistencies and should be read with that in mind: two different rows are labelled A2; the text says nine formulations in one sentence and six in the next; the Smix narrative gives 1:1/2:1/3:1 in the methods, then 1:2, then concludes 2:1; the Ratio of Smix column is actually oil-to-Smix proportion and is mislabelled; batch A9 drug content is 85.06 percent in a table and 85.16 percent in the text; and A9 is Stable in one table yet fails all three thermodynamic tests in another.",
+    "Batch A9 is recorded as ambiguous rather than as a pass or a failure, because the source contradicts itself about it.",
+    "Quantitative pseudo-ternary boundary coordinates could not be obtained. The phase diagrams found describe regions qualitatively, as confined or sprawling, rather than giving numeric vertices. The A1 to A9 composition series is the closest numeric substitute."
+  ],
+  "sources": [
+    {
+      "doi": "10.1038/s41598-024-73760-7",
+      "rows": 9,
+      "design": "composition series with pass/fail column",
+      "drug": "ornidazole",
+      "oil": "Mentha oil",
+      "provenance": "full text, transcribed"
+    },
+    {
+      "doi": "10.3109/10717544.2013.878003",
+      "rows": 0,
+      "design": "pseudo-ternary phase diagram",
+      "drug": "naringenin",
+      "provenance": "snippet"
+    },
+    {
+      "doi": "10.2147/NSA.S492639",
+      "rows": 0,
+      "design": "required-HLB screen with documented breakage",
+      "drug": "none, soybean oil model",
+      "provenance": "snippet"
+    }
+  ]
+}

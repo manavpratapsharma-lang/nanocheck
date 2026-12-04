@@ -1,0 +1,76 @@
+{
+  "_note": "Composition rules. These catch failures that no numeric envelope can express: a combination of materials that has been reported not to work at any ratio. Each rule names its source and its own confidence. A rule fires on material identity and optional numeric conditions. Rules never produce FAIL unless the source documents an outright failure to form the structure.",
+
+  "rules": [
+    {
+      "id": "niosome-span80-tween80",
+      "classes": ["niosome"],
+      "when": { "roles_include": { "bilayer_former": ["Span 80"], "edge_activator": ["Tween 80"] } },
+      "severity": "CAUTION",
+      "message": "This exact surfactant pair has been reported not to form niosomes at any cholesterol level.",
+      "detail": "One study testing a Span 80 with Tween 80 complex across its full cholesterol range reported that it was not able to produce niosomes at any cholesterol level. The same study reported that a Span 20 with Tween 20 pair formed niosomes only at 40 percent cholesterol. This is one paper, so it is a caution and not a verdict, but it is a documented negative result and those are rare.",
+      "sources": ["PMC8264222"],
+      "n_papers": 1
+    },
+    {
+      "id": "niosome-span-no-cholesterol",
+      "classes": ["niosome"],
+      "when": { "roles_include": { "bilayer_former": ["Span 80"] }, "role_absent_or_zero": "sterol" },
+      "severity": "CAUTION",
+      "message": "Span 80 with no cholesterol has been reported not to form niosomes.",
+      "detail": "Niosomes were reported not to form when Span 80 was used in the absence of cholesterol. Span 80 is unsaturated and has a low phase transition temperature, so the bilayer needs a sterol to hold order at room temperature. Note that a cholesterol-free Span formulation is a spanlastic, not a niosome, and the spanlastic class handles that case properly.",
+      "sources": ["Varshosaz 2003, cited in PMC11768252"],
+      "n_papers": 1
+    },
+    {
+      "id": "transfersome-span80-edge-activator",
+      "classes": ["transfersome", "spanlastic"],
+      "when": { "roles_include": { "edge_activator": ["Span 80"] } },
+      "severity": "NOTE",
+      "message": "Span 80 as the edge activator has been reported to precipitate after preparation.",
+      "detail": "A transfersome using Span 80 as its edge activator precipitated after preparation in one study. In the same study, Span 20, at HLB 8.6, gave grossly oversized vesicles of 991.3 nm against 350 to 388 nm for Tween 80, Tween 20 and sodium deoxycholate at the same concentration. Low-HLB sorbitan esters appear to work poorly as edge activators, which is consistent with the edge activator needing to be the more hydrophilic component.",
+      "sources": ["10.1016/j.ajps.2018.02.004"],
+      "n_papers": 1
+    },
+    {
+      "id": "ethosome-ethanol-window",
+      "classes": ["ethosome", "transfersome"],
+      "when": { "process_above": { "ethanol_pct": 45 } },
+      "severity": "CAUTION",
+      "message": "Ethanol above about 45 percent has been reported to disrupt vesicles in three separate studies.",
+      "detail": "Four formulations at 50 percent ethanol were discarded as unstable in one study. A second study reported precipitation and vesicle disruption at 50 and 60 percent and put the working window at 20 to 40 percent. A third reported that 40 percent already enlarged vesicles to 201.6 nm by destabilising the membrane. Three independent papers converge on the same upper bound, which is why this is a caution rather than a note.",
+      "sources": ["RJPT 2012;5(12):1509", "researchgate/305776708", "PMC12057754"],
+      "n_papers": 3
+    },
+    {
+      "id": "ethosome-ethanol-floor",
+      "classes": ["ethosome"],
+      "when": { "process_below": { "ethanol_pct": 15 } },
+      "severity": "NOTE",
+      "message": "Ethanol below about 15 percent may not solubilise the drug.",
+      "detail": "At 10 percent v/v ethanol, one study reported that the active failed to solubilise at all. This is a drug-specific limit rather than a structural one, so check your own drug's solubility in the ethanol fraction you plan to use.",
+      "sources": ["researchgate/305776708"],
+      "n_papers": 1
+    },
+    {
+      "id": "nanoemulsion-sorbitan-trioleate",
+      "classes": ["nanoemulsion", "snedds"],
+      "when": { "roles_include": { "stabiliser": ["Sorbitan trioleate", "Span 85"] } },
+      "severity": "NOTE",
+      "message": "Sorbitan trioleate formulations broke completely in an HLB screening study.",
+      "detail": "Every sorbitan trioleate formulation in one required-HLB screen, at 10 percent w/w soybean oil with 7.5 percent w/w surfactant at required HLB 8, broke into complete oil and water separation after centrifugation. Sorbitan trioleate is Span 85, HLB about 1.8, so reaching a required HLB of 8 needs a large co-surfactant fraction and the blend appears not to hold.",
+      "sources": ["10.2147/NSA.S492639"],
+      "n_papers": 1
+    },
+    {
+      "id": "snedds-low-oil",
+      "classes": ["snedds", "nanoemulsion"],
+      "when": { "derived_below": { "oil_pct": 50 } },
+      "severity": "CAUTION",
+      "message": "All four batches below 50 percent oil failed in the only study found that publishes a pass/fail column.",
+      "detail": "In a nine-batch ornidazole series, every batch at 10, 20, 30 and 40 percent oil failed: three by phase separation and one by becoming too viscous. Batches at 50, 70 and 80 percent were stable. One important caveat: the batch at 60 percent also phase separated, which sits between two passes and breaks the pattern, so oil fraction alone does not determine the outcome. That paper also carries six documented internal inconsistencies, including a duplicated batch label and a mislabelled ratio column, so treat the boundary as indicative of direction rather than an exact threshold.",
+      "sources": ["10.1038/s41598-024-73760-7"],
+      "n_papers": 1
+    }
+  ]
+}

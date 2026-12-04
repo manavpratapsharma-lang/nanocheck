@@ -1,0 +1,10 @@
+study_id,doi,batch,oil,surfactant,cosurfactant,drug_mg,oil_ml,surf_ml,cosurf_ml,oil_pct_anhydrous,smix_to_oil,refractive_index,viscosity_cps,outcome,outcome_printed,provenance
+Ornidazole2024,10.1038/s41598-024-73760-7,A1,Mentha oil,Tween 80,PEG 200,500,1,4.5,4.5,10,9.00,1.533,2.56,failed,Phase separation,full_text
+Ornidazole2024,10.1038/s41598-024-73760-7,A2,Mentha oil,Tween 80,PEG 200,500,2,4,4,20,4.00,1.522,2.96,failed,Phase separation,full_text
+Ornidazole2024,10.1038/s41598-024-73760-7,A3,Mentha oil,Tween 80,PEG 200,500,3,3.5,3.5,30,2.33,1.461,3.21,failed,Phase separation,full_text
+Ornidazole2024,10.1038/s41598-024-73760-7,A4,Mentha oil,Tween 80,PEG 200,500,4,3,3,40,1.50,1.532,3.86,failed,Viscous,full_text
+Ornidazole2024,10.1038/s41598-024-73760-7,A5,Mentha oil,Tween 80,PEG 200,500,5,2.5,2.5,50,1.00,1.520,1.42,formed,Stable,full_text
+Ornidazole2024,10.1038/s41598-024-73760-7,A6,Mentha oil,Tween 80,PEG 200,500,6,2,2,60,0.67,1.516,2.82,failed,Phase separation,full_text
+Ornidazole2024,10.1038/s41598-024-73760-7,A7,Mentha oil,Tween 80,PEG 200,500,7,1.5,1.5,70,0.43,1.506,1.25,formed,Stable optimised,full_text
+Ornidazole2024,10.1038/s41598-024-73760-7,A8,Mentha oil,Tween 80,PEG 200,500,8,1,1,80,0.25,1.530,2.55,formed,Stable,full_text
+Ornidazole2024,10.1038/s41598-024-73760-7,A9,Mentha oil,Tween 80,PEG 200,500,9,0.5,0.5,90,0.11,1.529,1.98,ambiguous,Stable in Table 4 but failed all three thermodynamic tests in Table 8,full_text

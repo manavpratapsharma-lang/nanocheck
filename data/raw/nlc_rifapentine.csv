@@ -1,0 +1,16 @@
+study_id,doi,run,solid_lipid,liquid_lipid,surfactant,solid_mg,liquid_mg,surf_mg,final_vol_ml,drug_mg,process_temp_c,sonication_pct,sonication_min,size_nm,ee_pct,lc_printed,outcome,provenance
+Jafari2020rifapentine,10.3390/pharmaceutics12010075,1,Precirol ATO 5,Miglyol 812,Tween 80,250,50,80,6,10,70,70,5,235,90.3,3.01,formed,full_text
+Jafari2020rifapentine,10.3390/pharmaceutics12010075,2,Precirol ATO 5,Miglyol 812,Tween 80,350,50,80,6,10,70,70,5,311,86.8,2.17,formed,full_text
+Jafari2020rifapentine,10.3390/pharmaceutics12010075,3,Precirol ATO 5,Miglyol 812,Tween 80,250,150,80,6,10,70,70,5,275,85.8,2.15,formed,full_text
+Jafari2020rifapentine,10.3390/pharmaceutics12010075,4,Precirol ATO 5,Miglyol 812,Tween 80,350,150,80,6,10,70,70,5,334,78.7,1.57,formed,full_text
+Jafari2020rifapentine,10.3390/pharmaceutics12010075,5,Precirol ATO 5,Miglyol 812,Tween 80,250,100,60,6,10,70,70,5,317,75.5,2.16,formed,full_text
+Jafari2020rifapentine,10.3390/pharmaceutics12010075,6,Precirol ATO 5,Miglyol 812,Tween 80,350,100,60,6,10,70,70,5,330,86.6,1.92,formed,full_text
+Jafari2020rifapentine,10.3390/pharmaceutics12010075,7,Precirol ATO 5,Miglyol 812,Tween 80,250,100,100,6,10,70,70,5,207,75.0,2.14,formed,full_text
+Jafari2020rifapentine,10.3390/pharmaceutics12010075,8,Precirol ATO 5,Miglyol 812,Tween 80,350,100,100,6,10,70,70,5,294,67.2,1.49,formed,full_text
+Jafari2020rifapentine,10.3390/pharmaceutics12010075,9,Precirol ATO 5,Miglyol 812,Tween 80,300,50,60,6,10,70,70,5,271,87.4,2.50,formed,full_text
+Jafari2020rifapentine,10.3390/pharmaceutics12010075,10,Precirol ATO 5,Miglyol 812,Tween 80,300,150,60,6,10,70,70,5,322,69.2,1.54,formed,full_text
+Jafari2020rifapentine,10.3390/pharmaceutics12010075,11,Precirol ATO 5,Miglyol 812,Tween 80,300,50,100,6,10,70,70,5,251,75.2,2.15,formed,full_text
+Jafari2020rifapentine,10.3390/pharmaceutics12010075,12,Precirol ATO 5,Miglyol 812,Tween 80,300,150,100,6,10,70,70,5,272,84.8,1.89,formed,full_text
+Jafari2020rifapentine,10.3390/pharmaceutics12010075,13,Precirol ATO 5,Miglyol 812,Tween 80,300,100,80,6,10,70,70,5,277,84.9,2.12,formed,full_text
+Jafari2020rifapentine,10.3390/pharmaceutics12010075,14,Precirol ATO 5,Miglyol 812,Tween 80,300,100,80,6,10,70,70,5,254,89.1,2.23,formed,full_text
+Jafari2020rifapentine,10.3390/pharmaceutics12010075,15,Precirol ATO 5,Miglyol 812,Tween 80,300,100,80,6,10,70,70,5,282,83.2,2.08,formed,full_text

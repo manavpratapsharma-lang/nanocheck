@@ -1,0 +1,421 @@
+{
+  "_note": "Typical literature and supplier values. Densities at 20 to 25 C. HLB values as conventionally tabulated. Transition and melting points are approximate and vary by grade and supplier. Check your certificate of analysis before relying on any of these for a publication. Edit this file to correct or extend it; no code change is needed.",
+  "materials": {
+    "Span 20": {
+      "hlb": 8.6,
+      "density": 1.03,
+      "tc_c": 16,
+      "aliases": [
+        "sorbitan monolaurate"
+      ]
+    },
+    "Span 40": {
+      "hlb": 6.7,
+      "density": null,
+      "tc_c": 42,
+      "aliases": [
+        "sorbitan monopalmitate"
+      ]
+    },
+    "Span 60": {
+      "hlb": 4.7,
+      "density": null,
+      "tc_c": 53,
+      "aliases": [
+        "sorbitan monostearate"
+      ]
+    },
+    "Span 65": {
+      "hlb": 2.1,
+      "density": null,
+      "tc_c": 53,
+      "aliases": [
+        "sorbitan tristearate"
+      ]
+    },
+    "Span 80": {
+      "hlb": 4.3,
+      "density": 0.99,
+      "tc_c": -12,
+      "aliases": [
+        "sorbitan monooleate"
+      ]
+    },
+    "Span 85": {
+      "hlb": 1.8,
+      "density": 0.95,
+      "tc_c": null,
+      "aliases": [
+        "sorbitan trioleate"
+      ]
+    },
+    "Tween 20": {
+      "hlb": 16.7,
+      "density": 1.1,
+      "tc_c": null,
+      "aliases": [
+        "polysorbate 20"
+      ]
+    },
+    "Tween 40": {
+      "hlb": 15.6,
+      "density": 1.08,
+      "tc_c": null,
+      "aliases": [
+        "polysorbate 40"
+      ]
+    },
+    "Tween 60": {
+      "hlb": 14.9,
+      "density": 1.04,
+      "tc_c": null,
+      "aliases": [
+        "polysorbate 60"
+      ],
+      "warn": "semi-solid at room temperature; weigh rather than pipette"
+    },
+    "Tween 80": {
+      "hlb": 15.0,
+      "density": 1.07,
+      "tc_c": null,
+      "aliases": [
+        "polysorbate 80"
+      ],
+      "warn": "viscous; 0.2 mL is about 214 mg. Weigh it."
+    },
+    "Brij 35": {
+      "hlb": 16.9,
+      "density": null,
+      "tc_c": null,
+      "aliases": []
+    },
+    "Pluronic F127": {
+      "hlb": 22.0,
+      "density": null,
+      "tc_c": null,
+      "aliases": [
+        "poloxamer 407"
+      ]
+    },
+    "Poloxamer 188": {
+      "hlb": 29.0,
+      "density": null,
+      "tc_c": null,
+      "aliases": [
+        "Pluronic F68"
+      ],
+      "warn": "Poloxamer 188 is cited in several SLN papers but the IUPAC/commercial grades are 184, 188, 237, 338, 407. Confirm which grade you actually have."
+    },
+    "Poloxamer 407": {
+      "hlb": 22.0,
+      "density": null,
+      "tc_c": null,
+      "aliases": [
+        "Pluronic F127"
+      ]
+    },
+    "Cremophor RH40": {
+      "hlb": 14.5,
+      "density": null,
+      "tc_c": null,
+      "aliases": [
+        "Kolliphor RH40"
+      ]
+    },
+    "Kolliphor RH40": {
+      "hlb": 14.5,
+      "density": null,
+      "tc_c": null,
+      "aliases": [
+        "Cremophor RH40"
+      ]
+    },
+    "Cremophor EL": {
+      "hlb": 13.0,
+      "density": 1.05,
+      "tc_c": null,
+      "aliases": [
+        "Kolliphor EL"
+      ]
+    },
+    "Kolliphor EL": {
+      "hlb": 13.0,
+      "density": 1.05,
+      "tc_c": null,
+      "aliases": [
+        "Cremophor EL"
+      ]
+    },
+    "Labrasol": {
+      "hlb": 12.0,
+      "density": 1.06,
+      "tc_c": null,
+      "aliases": []
+    },
+    "TPGS": {
+      "hlb": 13.2,
+      "density": null,
+      "tc_c": null,
+      "aliases": [
+        "vitamin E TPGS"
+      ]
+    },
+    "Sodium deoxycholate": {
+      "hlb": 16.0,
+      "density": null,
+      "tc_c": null,
+      "aliases": []
+    },
+    "Sodium cholate": {
+      "hlb": 18.0,
+      "density": null,
+      "tc_c": null,
+      "aliases": []
+    },
+    "Dicetyl phosphate": {
+      "hlb": null,
+      "density": null,
+      "tc_c": null,
+      "aliases": []
+    },
+    "Soluplus": {
+      "hlb": null,
+      "density": null,
+      "tc_c": null,
+      "aliases": []
+    },
+    "PVA": {
+      "hlb": null,
+      "density": null,
+      "tc_c": null,
+      "aliases": [
+        "polyvinyl alcohol"
+      ]
+    },
+    "Lecithin": {
+      "hlb": 4.0,
+      "density": null,
+      "tc_c": null,
+      "aliases": [
+        "soya lecithin"
+      ],
+      "warn": "HLB varies widely with grade, roughly 4 to 9"
+    },
+    "Glyceryl monostearate": {
+      "hlb": 3.8,
+      "density": null,
+      "mp_c": 57,
+      "aliases": [
+        "GMS"
+      ]
+    },
+    "Compritol 888 ATO": {
+      "hlb": 2.0,
+      "density": null,
+      "mp_c": 71,
+      "aliases": [
+        "glyceryl behenate"
+      ]
+    },
+    "Precirol ATO 5": {
+      "hlb": 2.0,
+      "density": null,
+      "mp_c": 54,
+      "aliases": [
+        "glyceryl palmitostearate"
+      ]
+    },
+    "Stearic acid": {
+      "hlb": 15.0,
+      "density": 0.94,
+      "mp_c": 69,
+      "aliases": [
+        "octadecanoic acid"
+      ]
+    },
+    "Tristearin": {
+      "hlb": null,
+      "density": null,
+      "mp_c": 72,
+      "aliases": [
+        "glyceryl tristearate"
+      ]
+    },
+    "Dynasan 114": {
+      "hlb": null,
+      "density": null,
+      "mp_c": 56,
+      "aliases": [
+        "trimyristin"
+      ]
+    },
+    "Oleic acid": {
+      "hlb": 1.0,
+      "density": 0.895,
+      "mp_c": 14,
+      "aliases": []
+    },
+    "Capryol 90": {
+      "hlb": 6.0,
+      "density": 0.95,
+      "mp_c": null,
+      "aliases": []
+    },
+    "Labrafac": {
+      "hlb": 1.0,
+      "density": 0.94,
+      "mp_c": null,
+      "aliases": []
+    },
+    "Miglyol 812": {
+      "hlb": null,
+      "density": 0.945,
+      "mp_c": null,
+      "aliases": []
+    },
+    "Castor oil": {
+      "hlb": 14.0,
+      "density": 0.961,
+      "mp_c": null,
+      "aliases": []
+    },
+    "Isopropyl myristate": {
+      "hlb": 11.5,
+      "density": 0.853,
+      "mp_c": null,
+      "aliases": [
+        "IPM"
+      ]
+    },
+    "Olive oil": {
+      "hlb": 7.0,
+      "density": 0.911,
+      "mp_c": null,
+      "aliases": []
+    },
+    "Transcutol P": {
+      "hlb": 4.2,
+      "density": 0.988,
+      "mp_c": null,
+      "aliases": []
+    },
+    "PEG 400": {
+      "hlb": null,
+      "density": 1.128,
+      "mp_c": null,
+      "aliases": []
+    },
+    "Propylene glycol": {
+      "hlb": null,
+      "density": 1.036,
+      "mp_c": null,
+      "aliases": []
+    },
+    "Glycerol": {
+      "hlb": null,
+      "density": 1.261,
+      "mp_c": null,
+      "aliases": [
+        "glycerin"
+      ]
+    },
+    "Ethanol": {
+      "hlb": null,
+      "density": 0.789,
+      "mp_c": null,
+      "aliases": [
+        "absolute ethanol"
+      ]
+    },
+    "Methanol": {
+      "hlb": null,
+      "density": 0.792,
+      "mp_c": null,
+      "aliases": []
+    },
+    "Isopropanol": {
+      "hlb": null,
+      "density": 0.786,
+      "mp_c": null,
+      "aliases": [
+        "IPA",
+        "isopropyl alcohol"
+      ]
+    },
+    "Acetone": {
+      "hlb": null,
+      "density": 0.784,
+      "mp_c": null,
+      "aliases": []
+    },
+    "Chloroform": {
+      "hlb": null,
+      "density": 1.489,
+      "mp_c": null,
+      "aliases": []
+    },
+    "Dichloromethane": {
+      "hlb": null,
+      "density": 1.326,
+      "mp_c": null,
+      "aliases": [
+        "DCM"
+      ]
+    },
+    "Water": {
+      "hlb": null,
+      "density": 1.0,
+      "mp_c": null,
+      "aliases": []
+    },
+    "Cetyl palmitate": {
+      "hlb": null,
+      "density": null,
+      "mp_c": 54,
+      "aliases": [
+        "hexadecyl hexadecanoate"
+      ]
+    },
+    "Trilaurin": {
+      "hlb": null,
+      "density": null,
+      "mp_c": 46,
+      "aliases": [
+        "glyceryl trilaurate"
+      ]
+    },
+    "Glyceryl behenate": {
+      "hlb": 2.0,
+      "density": null,
+      "mp_c": 72,
+      "aliases": [
+        "Compritol"
+      ]
+    },
+    "Soya lecithin": {
+      "hlb": 4.0,
+      "density": null,
+      "mp_c": null,
+      "aliases": [
+        "soybean lecithin",
+        "lecithin"
+      ]
+    },
+    "Phospholipon 90G": {
+      "hlb": null,
+      "density": null,
+      "mp_c": null,
+      "aliases": [
+        "phosphatidylcholine 90G"
+      ]
+    },
+    "Phospholipon 90H": {
+      "hlb": null,
+      "density": null,
+      "mp_c": null,
+      "aliases": [
+        "hydrogenated phosphatidylcholine"
+      ]
+    }
+  }
+}

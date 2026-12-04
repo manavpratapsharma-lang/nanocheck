@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+title: "NanoCheck: a pre-flight design-space checker for nanoformulation recipes"
+message: "If you use this software, please cite it using the metadata from this file."
+type: software
+authors:
+  - given-names: Manav
+    family-names: Sharma
+    affiliation: "Independent researcher, Ahmedabad, Gujarat, India"
+  - given-names: Varsha
+    family-names: Gadhvi
+    orcid: "https://orcid.org/0009-0000-9809-9851"
+    affiliation: "Gujarat Technological University, Ahmedabad, Gujarat, India"
+repository-code: "https://github.com/manavpratapsharma-lang/nanocheck"
+license: GPL-3.0-or-later
+version: 0.2.0
+date-released: "2026-12-04"
+keywords:
+  - nanoformulation
+  - spanlastics
+  - solid lipid nanoparticles
+  - formulation design space
+  - pharmaceutics
+abstract: >-
+  NanoCheck checks a nanoformulation recipe against the range of
+  compositions and process conditions that have actually been reported to
+  produce particles, before the batch is run. It reports which derived
+  parameters sit outside published practice and states how much evidence
+  stands behind each check. It does not predict particle size or
+  entrapment efficiency, because the available literature does not support
+  prediction across laboratories.
