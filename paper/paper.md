@@ -9,6 +9,7 @@ tags:
   - JavaScript
 authors:
   - name: Manav Sharma
+    orcid: 0009-0004-8631-5130
     affiliation: 1
   - name: Varsha Gadhvi
     orcid: 0009-0000-9809-9851
