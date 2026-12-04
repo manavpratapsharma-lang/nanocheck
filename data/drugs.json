@@ -1,0 +1,13 @@
+{
+  "_note": "Molecular properties for the drugs in the reference dataset and some common contrast cases. Every value comes from ChEMBL and carries its ChEMBL ID so it can be checked. alogp is ChEMBL's calculated Wildman-Crippen logP, psa is topological polar surface area in square angstroms, mw is the full molecular weight including any salt. Nothing here is estimated. A drug not listed can be entered by hand in the app.",
+  "_source": "ChEMBL database, retrieved 2026-12-04",
+  "drugs": {
+    "Isradipine":    { "chembl": "CHEMBL399539",  "alogp": 2.58,  "mw": 371.39, "psa": 103.55, "hba": 8,  "hbd": 1, "rtb": 4, "ro5_violations": 0, "formula": "C19H21N3O5",    "class_note": "dihydropyridine calcium channel blocker" },
+    "Indapamide":    { "chembl": "CHEMBL406",     "alogp": 2.08,  "mw": 365.84, "psa": 92.50,  "hba": 4,  "hbd": 2, "rtb": 3, "ro5_violations": 0, "formula": "C16H16ClN3O3S", "class_note": "thiazide-like diuretic" },
+    "Fluvastatin":   { "chembl": "CHEMBL2218894", "alogp": 4.63,  "mw": 433.45, "psa": 82.69,  "hba": 4,  "hbd": 3, "rtb": 8, "ro5_violations": 0, "formula": "C24H25FNNaO4",  "class_note": "HMG-CoA reductase inhibitor, sodium salt" },
+    "Brigatinib":    { "chembl": "CHEMBL3545311", "alogp": 5.09,  "mw": 584.11, "psa": 85.86,  "hba": 9,  "hbd": 2, "rtb": 8, "ro5_violations": 2, "formula": "C29H39ClN7O2P", "class_note": "ALK tyrosine kinase inhibitor" },
+    "Tacrolimus":    { "chembl": "CHEMBL269732",  "alogp": 4.64,  "mw": 804.03, "psa": 178.36, "hba": 12, "hbd": 3, "rtb": 7, "ro5_violations": 2, "formula": "C44H69NO12",    "class_note": "macrolide calcineurin inhibitor, very large" },
+    "Valproate":     { "chembl": "CHEMBL433",     "alogp": 2.29,  "mw": 166.20, "psa": 37.30,  "hba": 1,  "hbd": 1, "rtb": 5, "ro5_violations": 0, "formula": "C8H15NaO2",     "class_note": "short chain fatty acid anticonvulsant, sodium salt" },
+    "Metformin":     { "chembl": "CHEMBL1431",    "alogp": -1.03, "mw": 129.17, "psa": 88.99,  "hba": 2,  "hbd": 4, "rtb": 0, "ro5_violations": 0, "formula": "C4H11N5",       "class_note": "biguanide, strongly hydrophilic, a hard case for any lipid carrier" }
+  }
+}

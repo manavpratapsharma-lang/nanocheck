@@ -98,6 +98,20 @@
       "label": "Sonication amplitude",
       "unit": "%",
       "required": false
+    },
+    {
+      "id": "drug_logp",
+      "label": "Drug logP",
+      "unit": "",
+      "required": false,
+      "auto": "drug"
+    },
+    {
+      "id": "drug_mw",
+      "label": "Drug molecular weight",
+      "unit": "g/mol",
+      "required": false,
+      "auto": "drug"
     }
   ],
   "derived": [
@@ -180,6 +194,26 @@
       "why": "The rifapentine work heated to 70 C against a Precirol ATO 5 melting point of about 56 C, roughly 14 C of headroom. The bounds here are the physical requirement that the solid lipid be fully molten, not an observed spread. At or below the melting point no particle can form, so that fails outright.",
       "sources": [
         "10.3390/pharmaceutics12010075"
+      ]
+    },
+    {
+      "id": "drug_logp",
+      "formula": "passthrough:drug_logp",
+      "label": "Drug lipophilicity (logP)",
+      "unit": "",
+      "dp": 2,
+      "envelope": {
+        "p5": 2.5,
+        "p95": 5.5,
+        "lo": 1.5,
+        "hi": 7.0,
+        "n": 1
+      },
+      "tier": "indicative",
+      "n_papers": 1,
+      "why": "Same requirement as an SLN. The liquid lipid is there precisely to give the drug somewhere to sit, so an NLC tolerates a slightly more awkward drug than an SLN does.",
+      "sources": [
+        "ChEMBL calculated properties for the drugs in the reference set"
       ]
     }
   ],

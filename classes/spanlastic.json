@@ -100,6 +100,20 @@
       "label": "Extrusion passes",
       "unit": "passes",
       "required": false
+    },
+    {
+      "id": "drug_logp",
+      "label": "Drug logP",
+      "unit": "",
+      "required": false,
+      "auto": "drug"
+    },
+    {
+      "id": "drug_mw",
+      "label": "Drug molecular weight",
+      "unit": "g/mol",
+      "required": false,
+      "auto": "drug"
     }
   ],
   "derived": [
@@ -208,6 +222,26 @@
         "n": 76
       },
       "why": "Each additional minute cost about 1.4 points of entrapment in a mixed-effects fit across 10 papers (p = 0.042). Long sonication fragments vesicles toward micelles."
+    },
+    {
+      "id": "drug_logp",
+      "formula": "passthrough:drug_logp",
+      "label": "Drug lipophilicity (logP)",
+      "unit": "",
+      "dp": 2,
+      "envelope": {
+        "p5": 2.29,
+        "p95": 5.09,
+        "lo": 1.0,
+        "hi": 6.0,
+        "n": 4
+      },
+      "tier": "indicative",
+      "n_papers": 4,
+      "why": "Every drug found formulated as a spanlastic in the reference set is lipophilic, spanning logP 2.29 to 5.09. The vesicle entraps drug in the surfactant bilayer, so the drug has to partition into it. Below about logP 1 the drug stays in the aqueous phase and entrapment collapses whatever the composition says; above about 6 it tends to crystallise out of the bilayer instead of dissolving in it.",
+      "sources": [
+        "ChEMBL calculated properties for the drugs in the reference set"
+      ]
     }
   ],
   "validation": {

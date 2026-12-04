@@ -7,12 +7,27 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<div id="splash">
+  <div class="sp-mark">Nano<em>Check</em></div>
+  <div class="sp-tag">Pre-flight checking for nanoformulation recipes</div>
+  <ol class="sp-load">
+    <li data-k="classes">carrier classes</li>
+    <li data-k="materials">material properties</li>
+    <li data-k="drugs">drug chemistry</li>
+    <li data-k="rules">composition rules</li>
+  </ol>
+</div>
+
 <div id="shell">
 
 <div id="top">
   <div id="brand">Nano<em>Check</em></div>
   <nav>
     <button data-go="check" aria-current="true">Check</button>
+    <button data-go="materials">Materials</button>
+    <button data-go="chemistry">Chemistry</button>
+    <button data-go="methods">Methods</button>
+    <button data-go="data">Data</button>
     <button data-go="library">Library</button>
     <button data-go="reference">Reference</button>
   </nav>
@@ -44,6 +59,7 @@
       <div id="errors"></div>
       <div class="panel">
         <h2>Result <span class="n" id="resCount"></span></h2>
+        <div id="chem"></div>
         <ol id="stages" aria-live="polite"></ol>
         <div id="verdict"></div>
         <table>
@@ -60,6 +76,11 @@
     </div>
   </div>
 </section>
+
+<section class="page" data-page="materials"><div id="matBody"></div></section>
+<section class="page" data-page="chemistry"><div id="chemBody"></div></section>
+<section class="page" data-page="methods"><div id="methBody"></div></section>
+<section class="page" data-page="data"><div id="dataBody"></div></section>
 
 <section class="page" data-page="library">
   <div id="libBody"></div>

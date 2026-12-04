@@ -357,3 +357,83 @@ table.lib td { font-size: 13px; padding: 9px 10px 9px 0; }
   .cols { display: block; }
   tr, .fixstep, .rule { break-inside: avoid; }
 }
+
+/* ---------- drug chemistry ----------
+   Several checks and rules depend on these numbers, so they are shown rather
+   than hidden: if the lipophilicity check fires, you can see what it fired on. */
+#chem:not(:empty) {
+  margin-bottom: 18px; padding: 14px 16px;
+  background: var(--paper); border: 1px solid var(--rule);
+}
+.chemhd {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase;
+  color: var(--ink-soft); margin-bottom: 11px;
+}
+.chemgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 9px 16px; }
+.chemgrid .ck { font-size: 11px; color: var(--ink-faint); }
+.chemgrid .cv { font: 15px var(--mono); color: var(--ink); margin-top: -7px; }
+.chemnote { font-size: 12.5px; color: var(--ink-soft); margin-top: 11px; line-height: 1.5; max-width: 76ch; }
+
+/* ---------- startup ----------
+   Short, and it says what it is loading rather than spinning for effect. */
+#splash {
+  position: fixed; inset: 0; z-index: 50;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: var(--paper);
+  transition: opacity 420ms ease, visibility 420ms;
+}
+#splash[data-done] { opacity: 0; visibility: hidden; }
+.sp-mark {
+  font-size: 40px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink);
+  opacity: 0; transform: translateY(7px);
+  animation: spIn 560ms cubic-bezier(.22,.61,.36,1) forwards;
+}
+.sp-mark em { font-style: normal; font-weight: 300; color: var(--ink-soft); }
+.sp-tag {
+  font-size: 13.5px; color: var(--ink-soft); margin-top: 9px;
+  opacity: 0; animation: spIn 560ms cubic-bezier(.22,.61,.36,1) 140ms forwards;
+}
+.sp-load { list-style: none; margin: 34px 0 0; padding: 0; min-width: 210px; }
+.sp-load li {
+  display: flex; align-items: center; gap: 9px;
+  font-size: 12.5px; color: var(--ink-faint); padding: 3px 0; opacity: 0.3;
+  transition: opacity 200ms ease, color 200ms ease;
+}
+.sp-load li::before {
+  content: ""; width: 6px; height: 6px; border-radius: 50%;
+  border: 1px solid currentColor; transition: background 200ms ease;
+}
+.sp-load li[data-done] { opacity: 1; color: var(--ink-soft); }
+.sp-load li[data-done]::before { background: var(--pass); border-color: var(--pass); }
+@keyframes spIn { to { opacity: 1; transform: none; } }
+
+/* ---------- browse sections ---------- */
+#matBody, #chemBody, #methBody, #dataBody {
+  background: var(--paper-2); border: 1px solid var(--rule); padding: 20px 24px 28px;
+}
+#matBody h3, #chemBody h3, #methBody h3, #dataBody h3 {
+  font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink-soft); margin: 26px 0 10px; padding-bottom: 8px; border-bottom: 1px solid var(--rule);
+}
+#matBody h3:first-child, #chemBody h3:first-child, #methBody h3:first-child, #dataBody h3:first-child { margin-top: 0; }
+.srch { width: 320px; max-width: 100%; margin-bottom: 14px; }
+table.browse { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.browse th {
+  position: sticky; top: 0; background: var(--paper-2);
+  font-size: 10.5px; padding: 0 10px 7px 0; border-bottom: 1px solid var(--rule);
+}
+table.browse td { padding: 8px 10px 8px 0; border-bottom: 1px solid var(--grid); }
+table.browse td.n { text-align: right; font-family: var(--mono); font-size: 12.5px; white-space: nowrap; }
+table.browse tr:hover td { background: var(--paper); }
+.tagS { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .06em;
+        text-transform: uppercase; padding: 1px 6px; }
+.tag-solid { background: var(--none-bg); color: var(--none); }
+.tag-liquid { background: var(--note-bg); color: var(--note); }
+.tag-semisolid { background: var(--caut-bg); color: var(--caut); }
+.methcard { border-left: 2px solid var(--rule); padding: 10px 0 10px 14px; margin-bottom: 14px; }
+.methcard b { display: block; font-size: 14px; margin-bottom: 4px; }
+.methcard p { margin: 0; font-size: 12.5px; color: var(--ink-soft); line-height: 1.55; max-width: 76ch; }
+.methcard .req { font: 11px var(--mono); color: var(--ink-faint); margin-top: 6px; }
+.bigstat { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px,1fr)); gap: 18px; margin: 4px 0 20px; }
+.bigstat div b { display: block; font: 700 26px var(--sans); letter-spacing: -0.02em; }
+.bigstat div span { font-size: 12px; color: var(--ink-soft); }

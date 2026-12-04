@@ -46,6 +46,7 @@ ipcMain.handle("load-config", () => ({
   }),
   materials: readJson(path.join(ROOT, "data", "materials.json"), { materials: {} }).materials,
   rules: readJson(path.join(ROOT, "data", "rules.json"), { rules: [] }),
+  drugs: readJson(path.join(ROOT, "data", "drugs.json"), { drugs: {} }),
   version: readJson(path.join(ROOT, "package.json"), {}).version || "0.0.0"
 }));
 

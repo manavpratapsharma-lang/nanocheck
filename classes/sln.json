@@ -100,6 +100,20 @@
       "label": "Probe sonication time",
       "unit": "min",
       "required": false
+    },
+    {
+      "id": "drug_logp",
+      "label": "Drug logP",
+      "unit": "",
+      "required": false,
+      "auto": "drug"
+    },
+    {
+      "id": "drug_mw",
+      "label": "Drug molecular weight",
+      "unit": "g/mol",
+      "required": false,
+      "auto": "drug"
     }
   ],
   "derived": [
@@ -197,6 +211,26 @@
       "n_papers": 0,
       "why": "Not populated. None of the three papers states the drug amount per batch and the lipid amount per batch against the same volume unambiguously, so no honest ratio can be computed from them.",
       "sources": []
+    },
+    {
+      "id": "drug_logp",
+      "formula": "passthrough:drug_logp",
+      "label": "Drug lipophilicity (logP)",
+      "unit": "",
+      "dp": 2,
+      "envelope": {
+        "p5": 2.5,
+        "p95": 5.5,
+        "lo": 1.5,
+        "hi": 7.0,
+        "n": 3
+      },
+      "tier": "indicative",
+      "n_papers": 3,
+      "why": "The drug has to dissolve in the molten lipid and stay there as it crystallises. Poor lipid solubility is the commonest cause of low entrapment and of drug expulsion during storage, as the lipid matrix becomes more ordered over time and pushes the drug out.",
+      "sources": [
+        "ChEMBL calculated properties for the drugs in the reference set"
+      ]
     }
   ],
   "process_checks": [

@@ -15,8 +15,13 @@ document.querySelectorAll("nav button").forEach(b => b.addEventListener("click",
   document.querySelectorAll("nav button").forEach(x => x.setAttribute("aria-current", x === b));
   document.querySelectorAll(".page").forEach(p =>
     p.dataset.page === b.dataset.go ? p.setAttribute("data-on", "") : p.removeAttribute("data-on"));
-  if (b.dataset.go === "library") renderLibrary();
-  if (b.dataset.go === "reference") renderReference();
+  const go = b.dataset.go;
+  if (go === "library") renderLibrary();
+  if (go === "reference") renderReference();
+  if (go === "materials") renderMaterials();
+  if (go === "chemistry") renderChemistry();
+  if (go === "methods") renderMethods();
+  if (go === "data") renderData();
 }));
 
 /* ---------- form building ---------- */
@@ -34,7 +39,14 @@ function buildForm() {
       nameEl = el("select", { "data-k": "name", "data-i": i });
       c.options.forEach(o => nameEl.appendChild(el("option", { text: o })));
     } else {
-      nameEl = el("input", { "data-k": "name", "data-i": i, type: "text", placeholder: "material name", value: "" });
+      nameEl = el("input", { "data-k": "name", "data-i": i, type: "text",
+        placeholder: "material name", value: "", list: c.role === "drug" ? "druglist" : undefined });
+      if (c.role === "drug" && !$("#druglist")) {
+        const dl = el("datalist", { id: "druglist" });
+        Object.keys((CFG.drugs && CFG.drugs.drugs) || {}).sort()
+          .forEach(n => dl.appendChild(el("option", { value: n })));
+        document.body.appendChild(dl);
+      }
     }
     const amt = el("input", { "data-k": "amount", "data-i": i, type: "number", step: "any", placeholder: "0" });
     const unit = el("select", { "data-k": "unit", "data-i": i });
@@ -108,6 +120,148 @@ function readRecipe() {
   return { components, process };
 }
 
+
+
+/* ---------- browse sections ---------- */
+function renderMaterials() {
+  const b = $("#matBody"); b.innerHTML = "";
+  const M = CFG.materials || {};
+  const keys = Object.keys(M).sort();
+  b.appendChild(el("h3", { text: "Material properties  \u00b7  " + keys.length + " entries" }));
+  b.appendChild(el("p", { class: "chemnote",
+    text: "Every property the engine uses to convert your amounts and to run its checks. HLB drives the blend calculation, density converts a volume to a mass, the transition temperature decides whether a surfactant bilayer is fluid at your process temperature, and the melting point does the same for a solid lipid. A blank means the value is not on file, not that it is zero." }));
+  const inp = el("input", { type: "text", class: "srch", placeholder: "Filter materials" });
+  b.appendChild(inp);
+  const t = el("table", { class: "browse" });
+  t.appendChild(el("thead", {}, el("tr", {}, [
+    el("th", { text: "Material" }), el("th", { text: "State" }),
+    el("th", { class: "n", text: "HLB" }), el("th", { class: "n", text: "Density g/mL" }),
+    el("th", { class: "n", text: "Tc \u00b0C" }), el("th", { class: "n", text: "mp \u00b0C" }),
+    el("th", { text: "Also known as" })])));
+  const tb = el("tbody"); t.appendChild(tb); b.appendChild(t);
+  const paint = () => {
+    const q = inp.value.trim().toLowerCase();
+    tb.innerHTML = "";
+    keys.filter(k => !q || k.toLowerCase().includes(q) ||
+        (M[k].aliases || []).some(a => String(a).toLowerCase().includes(q)))
+      .forEach(k => {
+        const m = M[k];
+        tb.appendChild(el("tr", {}, [
+          el("td", {}, el("b", { text: k })),
+          el("td", {}, el("span", { class: "tagS tag-" + (m.state || "unknown"), text: m.state || "?" })),
+          el("td", { class: "n", text: m.hlb == null ? "\u2014" : String(m.hlb) }),
+          el("td", { class: "n", text: m.density == null ? "\u2014" : String(m.density) }),
+          el("td", { class: "n", text: m.tc_c == null ? "\u2014" : String(m.tc_c) }),
+          el("td", { class: "n", text: m.mp_c == null ? "\u2014" : String(m.mp_c) }),
+          el("td", { class: "muted", text: (m.aliases || []).join(", ") })]));
+      });
+  };
+  inp.addEventListener("input", paint); paint();
+}
+
+function renderChemistry() {
+  const b = $("#chemBody"); b.innerHTML = "";
+  const D = (CFG.drugs && CFG.drugs.drugs) || {};
+  const keys = Object.keys(D).sort((x, y) => D[x].alogp - D[y].alogp);
+  b.appendChild(el("h3", { text: "Drug chemistry  \u00b7  " + keys.length + " drugs" }));
+  b.appendChild(el("p", { class: "chemnote",
+    text: "Molecular properties from ChEMBL, with the ChEMBL identifier on every row so any value can be checked at source. Lipophilicity is the one that changes a verdict: the drug has to partition into the carrier, and a drug that prefers water will not do that however good the composition is. A drug that is not listed can still be checked by entering its logP and molecular weight by hand." }));
+  const t = el("table", { class: "browse" });
+  t.appendChild(el("thead", {}, el("tr", {}, [
+    el("th", { text: "Drug" }), el("th", { class: "n", text: "logP" }),
+    el("th", { class: "n", text: "MW" }), el("th", { class: "n", text: "TPSA" }),
+    el("th", { class: "n", text: "HBD" }), el("th", { class: "n", text: "HBA" }),
+    el("th", { class: "n", text: "Ro5" }), el("th", { text: "Notes" })])));
+  const tb = el("tbody");
+  keys.forEach(k => {
+    const d = D[k];
+    const id = el("span", { class: "doi", text: d.chembl });
+    id.addEventListener("click", () => window.api.openExternal("https://www.ebi.ac.uk/chembl/compound_report_card/" + d.chembl + "/"));
+    tb.appendChild(el("tr", {}, [
+      el("td", {}, el("b", { text: k })),
+      el("td", { class: "n", text: String(d.alogp) }),
+      el("td", { class: "n", text: String(d.mw) }),
+      el("td", { class: "n", text: String(d.psa) }),
+      el("td", { class: "n", text: String(d.hbd) }),
+      el("td", { class: "n", text: String(d.hba) }),
+      el("td", { class: "n", text: String(d.ro5_violations) }),
+      el("td", {}, [el("span", { class: "muted", text: (d.class_note || "") + "  " }), id])]));
+  });
+  t.appendChild(tb); b.appendChild(t);
+}
+
+function renderMethods() {
+  const b = $("#methBody"); b.innerHTML = "";
+  const total = CFG.classes.reduce((a, c) => a + ((c.methods || []).length), 0);
+  b.appendChild(el("h3", { text: "Preparation methods  \u00b7  " + total + " across " + CFG.classes.length + " carrier classes" }));
+  b.appendChild(el("p", { class: "chemnote",
+    text: "The method is not a label. It decides which checks apply: a route that removes the organic solvent before hydration is not judged on residual solvent, and a route built for hydrophilic drugs is not judged by the same lipophilicity window as one that is not." }));
+  CFG.classes.forEach(c => {
+    if (!(c.methods || []).length) return;
+    b.appendChild(el("h3", { text: c.label }));
+    c.methods.forEach(m => {
+      const card = el("div", { class: "methcard" });
+      card.appendChild(el("b", { text: m.label }));
+      card.appendChild(el("p", { text: m.note || "" }));
+      const bits = [];
+      if ((m.requires || []).length) bits.push("needs: " + m.requires.join(", "));
+      if ((m.skip_checks || []).length) bits.push("skips: " + m.skip_checks.join(", "));
+      if (bits.length) card.appendChild(el("div", { class: "req", text: bits.join("   \u00b7   ") }));
+      b.appendChild(card);
+    });
+  });
+}
+
+function renderData() {
+  const b = $("#dataBody"); b.innerHTML = "";
+  const cls = CFG.classes;
+  const papers = new Set();
+  let checks = 0, filled = 0;
+  cls.forEach(c => {
+    (c.sources || []).forEach(s => papers.add(typeof s === "string" ? s : s.doi));
+    [...(c.derived || []), ...(c.process_checks || [])].forEach(d => { checks++; if (d.envelope) filled++; });
+  });
+  b.appendChild(el("h3", { text: "What is behind the verdicts" }));
+  const g = el("div", { class: "bigstat" });
+  [[String(papers.size), "source papers"],
+   [String(cls.length), "carrier classes"],
+   [filled + " / " + checks, "checks with reference data"],
+   [String(((CFG.rules || {}).rules || []).length), "composition rules"],
+   [String(Object.keys(CFG.materials || {}).length), "materials"],
+   [String(Object.keys((CFG.drugs && CFG.drugs.drugs) || {}).length), "drugs with chemistry"]
+  ].forEach(([n, l]) => g.appendChild(el("div", {}, [el("b", { text: n }), el("span", { text: l })])));
+  b.appendChild(g);
+
+  b.appendChild(el("h3", { text: "Evidence behind each class" }));
+  const t = el("table", { class: "browse" });
+  t.appendChild(el("thead", {}, el("tr", {}, [
+    el("th", { text: "Class" }), el("th", { text: "Status" }),
+    el("th", { class: "n", text: "Papers" }), el("th", { class: "n", text: "Checks" }),
+    el("th", { text: "Held-out validation" })])));
+  const tb = el("tbody");
+  cls.forEach(c => {
+    const V = c.validation || {};
+    const n = [...(c.derived || []), ...(c.process_checks || [])];
+    tb.appendChild(el("tr", {}, [
+      el("td", {}, el("b", { text: c.label })),
+      el("td", {}, el("span", { class: "st st" + String(c.status).replace(/-/g, ""), text: String(c.status).replace(/-/g, " ") })),
+      el("td", { class: "n", text: String((c.sources || []).length) }),
+      el("td", { class: "n", text: n.filter(d => d.envelope).length + " / " + n.length }),
+      el("td", { class: "muted", text: V.specificity_lopo != null
+        ? Math.round(V.specificity_lopo * 100) + "% specificity, leave-one-paper-out"
+        : "none yet" })]));
+  });
+  t.appendChild(tb); b.appendChild(t);
+
+  b.appendChild(el("h3", { text: "Known problems in the source data" }));
+  b.appendChild(el("p", { class: "chemnote", text: "Recorded rather than quietly smoothed over, because a reader should be able to judge the data for themselves." }));
+  cls.forEach(c => {
+    (c.data_quality_notes || []).forEach(n => {
+      b.appendChild(el("div", { class: "methcard" }, [
+        el("b", { text: c.label }), el("p", { text: n })]));
+    });
+  });
+}
 
 /* ---------- the PDF report ----------
    Written as a document, not a screenshot of the app: a plain-language
@@ -377,7 +531,7 @@ const TIER_LABEL = {
 function run() {
   if (!CLS) return;
   const recipe = readRecipe();
-  const r = check(recipe, CLS, CFG.materials, CFG.rules);
+  const r = check(recipe, CLS, CFG.materials, CFG.rules, CFG.drugs);
   lastResult = { recipe, result: r };
 
   $("#errors").innerHTML = "";
@@ -434,6 +588,32 @@ function run() {
     });
   }
 
+  // the drug's chemistry, which several checks and rules depend on
+  const ch = $("#chem"); ch.innerHTML = "";
+  if (r.drugInfo) {
+    const d = r.drugInfo;
+    ch.appendChild(el("div", { class: "chemhd", text: "Drug chemistry  \u00b7  " + d.name }));
+    const g = el("div", { class: "chemgrid" });
+    [["logP", d.alogp, "lipophilicity, decides whether the drug partitions into the carrier"],
+     ["MW", d.mw + " g/mol", "size, decides how well it packs into an ordered matrix"],
+     ["TPSA", d.psa + " \u00c5\u00b2", "polar surface area"],
+     ["H-bond donors", d.hbd, ""], ["H-bond acceptors", d.hba, ""],
+     ["Rotatable bonds", d.rtb, ""], ["Rule of 5 violations", d.ro5_violations, ""]
+    ].forEach(([k, v, why]) => {
+      g.append(el("div", { class: "ck", text: k }),
+               el("div", { class: "cv", text: String(v) }));
+    });
+    ch.appendChild(g);
+    if (d.class_note) ch.appendChild(el("div", { class: "chemnote", text: d.class_note }));
+    const link = el("span", { class: "doi", text: d.chembl + " on ChEMBL" });
+    link.addEventListener("click", () => window.api.openExternal("https://www.ebi.ac.uk/chembl/compound_report_card/" + d.chembl + "/"));
+    ch.appendChild(link);
+  } else {
+    const nm = (r.normalised || []).find(c => c.role === "drug" && c.name);
+    if (nm) ch.appendChild(el("div", { class: "chemnote",
+      text: nm.name + " is not in the bundled chemistry database, so the lipophilicity check is not run. Enter its logP and molecular weight in the process fields to switch that check on." }));
+  }
+
   // blocked conversions, explained rather than fatal
   const eb = $("#errors"); eb.innerHTML = "";
   (r.blocked || []).forEach(b => {
@@ -447,7 +627,7 @@ function run() {
   const fx = $("#fixes"); fx.innerHTML = "";
   if (r.verdict === "FAIL" || r.verdict === "CAUTION" || (r.blocked || []).length) {
     let sg = null;
-    try { sg = suggest(recipe, CLS, CFG.materials, CFG.rules); } catch (e) { sg = null; }
+    try { sg = suggest(recipe, CLS, CFG.materials, CFG.rules, CFG.drugs); } catch (e) { sg = null; }
     lastResult.sg = sg;
     if (sg && sg.needed && sg.steps.length) {
       fx.appendChild(el("div", { class: "fixhd", text: "What to change so it forms" }));
@@ -632,7 +812,24 @@ function loadDemo() {
 
 /* ---------- boot ---------- */
 (async function boot() {
+  const sp = $("#splash");
+  const tick = k => { const li = sp && sp.querySelector(`[data-k="${k}"]`); if (li) li.dataset.done = "1"; };
   CFG = await window.api.loadConfig();
+  if (sp) {
+    const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const counts = {
+      classes: (CFG.classes || []).length,
+      materials: Object.keys(CFG.materials || {}).length,
+      drugs: Object.keys((CFG.drugs && CFG.drugs.drugs) || {}).length,
+      rules: ((CFG.rules || {}).rules || []).length
+    };
+    ["classes", "materials", "drugs", "rules"].forEach((k, i) => {
+      const li = sp.querySelector(`[data-k="${k}"]`);
+      if (li) li.textContent = counts[k] + " " + li.textContent;
+      setTimeout(() => tick(k), reduced ? 0 : 170 * (i + 1));
+    });
+    setTimeout(() => { sp.dataset.done = "1"; }, reduced ? 120 : 1050);
+  }
   LIB = await window.api.libraryRead();
   $("#ver").textContent = "v" + CFG.version;
   const sel = $("#classSel");

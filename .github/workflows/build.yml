@@ -33,6 +33,7 @@ jobs:
           const {check}=require('./app/engine.js');
           const mats=JSON.parse(fs.readFileSync('data/materials.json')).materials;
           const rules=JSON.parse(fs.readFileSync('data/rules.json'));
+          const drugs=JSON.parse(fs.readFileSync("data/drugs.json"));
           let failures=0;
           for (const f of fs.readdirSync('classes').filter(x=>x.endsWith('.json'))) {
             const c=JSON.parse(fs.readFileSync('classes/'+f));
@@ -40,7 +41,7 @@ jobs:
               name:(x.options&&x.options.find(o=>o!=='none'))||'Isradipine',amount:50,unit:'mg'}));
             const proc={}; (c.process||[]).forEach(p=>{proc[p.id]=p.type==='bool'?true:10;});
             proc.aqueous_ml=10; proc.process_temp_c=70; proc.ethanol_pct=30;
-            try { const r=check({components:comps,process:proc},c,mats,rules);
+            try { const r=check({components:comps,process:proc},c,mats,rules,drugs);
                   console.log(c.id.padEnd(14)+' ok, '+r.results.length+' checks, '+r.rules.length+' rules'); }
             catch(e) { failures++; console.error(c.id+' THREW: '+e.message); }
           }
@@ -55,19 +56,20 @@ jobs:
           const {check}=require('./app/engine.js');
           const mats=JSON.parse(fs.readFileSync('data/materials.json')).materials;
           const rules=JSON.parse(fs.readFileSync('data/rules.json'));
+          const drugs=JSON.parse(fs.readFileSync("data/drugs.json"));
           const span=JSON.parse(fs.readFileSync('classes/spanlastic.json'));
           const bad=check({components:[
             {role:'drug',name:'Isradipine',amount:10,unit:'mg'},
             {role:'bilayer_former',name:'Span 60',amount:8,unit:'mg'},
             {role:'edge_activator',name:'Tween 80',amount:0.2,unit:'mL'}],
             process:{organic_ml:10,aqueous_ml:10,solvent_removed:false,process_temp_c:60,sonication_min:5}},
-            span,mats,rules);
+            span,mats,rules,drugs);
           const good=check({components:[
             {role:'drug',name:'Isradipine',amount:10,unit:'mg'},
             {role:'bilayer_former',name:'Span 60',amount:150,unit:'mg'},
             {role:'edge_activator',name:'Tween 80',amount:38,unit:'mg'}],
             process:{organic_ml:5,aqueous_ml:10,solvent_removed:true,process_temp_c:60,sonication_min:5}},
-            span,mats,rules);
+            span,mats,rules,drugs);
           console.log('known-bad  ->', bad.verdict, JSON.stringify(bad.counts));
           console.log('corrected  ->', good.verdict, JSON.stringify(good.counts));
           if (bad.verdict !== 'FAIL')  { console.error('regression: the known-bad protocol no longer fails'); process.exit(1); }
@@ -82,6 +84,7 @@ jobs:
           const {check}=require('./app/engine.js');
           const mats=JSON.parse(fs.readFileSync('data/materials.json')).materials;
           const rules=JSON.parse(fs.readFileSync('data/rules.json'));
+          const drugs=JSON.parse(fs.readFileSync("data/drugs.json"));
           const span=JSON.parse(fs.readFileSync('classes/spanlastic.json'));
           let errs=0;
           for (const name of Object.keys(mats)) {
@@ -89,7 +92,7 @@ jobs:
               {role:'drug',name:'Isradipine',amount:10,unit:'mg'},
               {role:'bilayer_former',name:'Span 60',amount:100,unit:'mg'},
               {role:'edge_activator',name,amount:0.5,unit:'mL'}],
-              process:{method:'thin_film',aqueous_ml:10,process_temp_c:60}},span,mats,rules);
+              process:{method:'thin_film',aqueous_ml:10,process_temp_c:60}},span,mats,rules,drugs);
             if (r.errors.length) { errs++; console.error('hard error on '+name+': '+r.errors.join('; ')); }
           }
           console.log('materials checked: '+Object.keys(mats).length+', hard errors: '+errs);
@@ -104,6 +107,7 @@ jobs:
           const {check,suggest}=require('./app/engine.js');
           const mats=JSON.parse(fs.readFileSync('data/materials.json')).materials;
           const rules=JSON.parse(fs.readFileSync('data/rules.json'));
+          const drugs=JSON.parse(fs.readFileSync("data/drugs.json"));
           let bad=0;
           for (const f of fs.readdirSync('classes').filter(x=>x.endsWith('.json'))) {
             const c=JSON.parse(fs.readFileSync('classes/'+f));
@@ -113,8 +117,8 @@ jobs:
               const proc={method:m.id};
               (c.process||[]).forEach(p=>{ if(p.type==='bool') proc[p.id]=true; else if(p.type!=='method') proc[p.id]=10; });
               proc.aqueous_ml=10; proc.process_temp_c=70; proc.ethanol_pct=30;
-              try { check({components:comps,process:proc},c,mats,rules);
-                    suggest({components:comps,process:proc},c,mats,rules); }
+              try { check({components:comps,process:proc},c,mats,rules,drugs);
+                    suggest({components:comps,process:proc},c,mats,rules,drugs); }
               catch(e) { bad++; console.error(c.id+' / '+m.id+' THREW: '+e.message); }
             }
           }

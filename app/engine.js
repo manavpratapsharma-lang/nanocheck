@@ -240,6 +240,11 @@ function evalRules(rulesDoc, carrierClass, ctx, derivedByIndex) {
         if (!Number.isFinite(v) || v >= lim) { fires = false; break; }
       }
     }
+    if (fires && w.process_equals) {
+      for (const [k, want] of Object.entries(w.process_equals)) {
+        if (ctx.process[k] !== want) { fires = false; break; }
+      }
+    }
     if (fires && w.derived_below) {
       for (const [k, lim] of Object.entries(w.derived_below)) {
         const v = derivedByIndex[k];
@@ -258,7 +263,7 @@ function evalRules(rulesDoc, carrierClass, ctx, derivedByIndex) {
 
 /* Main entry point.
    recipe = { components:[{role,name,amount,unit}], process:{...} } */
-function check(recipe, carrierClass, materials, rulesDoc) {
+function check(recipe, carrierClass, materials, rulesDoc, drugs) {
   const notes = [], errors = [], blocked = [];
   const norm = (recipe.components || []).map(c => {
     if (!c.name || c.name === "none" || c.amount === "" || c.amount == null)
@@ -276,6 +281,19 @@ function check(recipe, carrierClass, materials, rulesDoc) {
   const finalVolume = p.solvent_removed
     ? (Number(p.aqueous_ml) || 0)
     : (Number(p.organic_ml) || 0) + (Number(p.aqueous_ml) || 0);
+  // Resolve the drug's chemistry. A value the user typed always wins over the
+  // bundled database, because they may have measured it or be using a salt.
+  const drugComp = norm.find(c => c.role === "drug" && c.name);
+  let drugInfo = null;
+  if (drugComp && drugs && drugs.drugs) {
+    const key = Object.keys(drugs.drugs).find(k => k.toLowerCase() === String(drugComp.name).trim().toLowerCase());
+    if (key) drugInfo = { name: key, ...drugs.drugs[key] };
+  }
+  if (drugInfo) {
+    if (p.drug_logp == null || p.drug_logp === "") p.drug_logp = drugInfo.alogp;
+    if (p.drug_mw == null || p.drug_mw === "") p.drug_mw = drugInfo.mw;
+  }
+
   const ctx = { norm, process: p, materials, finalVolume };
 
   const method = (carrierClass.methods || []).find(m => m.id === p.method) || null;
@@ -325,7 +343,7 @@ function check(recipe, carrierClass, materials, rulesDoc) {
   else if (counts.PASS) verdict = "PASS";
   else verdict = "NO ENVELOPE";
 
-  return { results, rules, counts, verdict, notes, errors, blocked, method, finalVolume, normalised: norm };
+  return { results, rules, counts, verdict, notes, errors, blocked, method, drugInfo, finalVolume, normalised: norm };
 }
 
 
@@ -402,8 +420,8 @@ function trialsFor(recipe, carrierClass) {
   return t;
 }
 
-function suggest(recipe, carrierClass, materials, rulesDoc, maxChanges = 3) {
-  const base = check(recipe, carrierClass, materials, rulesDoc);
+function suggest(recipe, carrierClass, materials, rulesDoc, drugs, maxChanges = 3) {
+  const base = check(recipe, carrierClass, materials, rulesDoc, drugs);
   if (!nFail(base) && !base.blocked.length && !base.errors.length) {
     return { needed: false, base, steps: [], final: base };
   }
@@ -418,7 +436,7 @@ function suggest(recipe, carrierClass, materials, rulesDoc, maxChanges = 3) {
       const cand = cloneRecipe(working);
       tr.apply(cand);
       let r;
-      try { r = check(cand, carrierClass, materials, rulesDoc); } catch (e) { continue; }
+      try { r = check(cand, carrierClass, materials, rulesDoc, drugs); } catch (e) { continue; }
       const sc = scoreOf(r);
       if (!best || sc > best.sc || (sc === best.sc && nFail(r) < nFail(best.r))) {
         best = { sc, r, tr, cand };

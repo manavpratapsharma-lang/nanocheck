@@ -96,6 +96,20 @@
       "label": "Extrusion passes",
       "required": false,
       "unit": "passes"
+    },
+    {
+      "id": "drug_logp",
+      "label": "Drug logP",
+      "unit": "",
+      "required": false,
+      "auto": "drug"
+    },
+    {
+      "id": "drug_mw",
+      "label": "Drug molecular weight",
+      "unit": "g/mol",
+      "required": false,
+      "auto": "drug"
     }
   ],
   "derived": [
@@ -184,6 +198,26 @@
         "10.3390/ph16081169",
         "PMC10520944",
         "10.1016/j.msec.2016.11.009"
+      ]
+    },
+    {
+      "id": "drug_logp",
+      "formula": "passthrough:drug_logp",
+      "label": "Drug lipophilicity (logP)",
+      "unit": "",
+      "dp": 2,
+      "envelope": {
+        "p5": 2.0,
+        "p95": 5.0,
+        "lo": 1.0,
+        "hi": 6.0,
+        "n": 4
+      },
+      "tier": "indicative",
+      "n_papers": 4,
+      "why": "Same bilayer partitioning as a spanlastic. Cholesterol tightens the bilayer, which helps retain a lipophilic drug but gives even less room for a hydrophilic one.",
+      "sources": [
+        "ChEMBL calculated properties for the drugs in the reference set"
       ]
     }
   ],

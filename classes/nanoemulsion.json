@@ -78,6 +78,20 @@
       "label": "Self-emulsifying (no high-energy input)",
       "type": "bool",
       "required": false
+    },
+    {
+      "id": "drug_logp",
+      "label": "Drug logP",
+      "unit": "",
+      "required": false,
+      "auto": "drug"
+    },
+    {
+      "id": "drug_mw",
+      "label": "Drug molecular weight",
+      "unit": "g/mol",
+      "required": false,
+      "auto": "drug"
     }
   ],
   "derived": [
@@ -140,6 +154,26 @@
       "why": "The three stable batches sat at surfactant-plus-cosurfactant to oil ratios of 1.0, 0.43 and 0.25. Every batch above 1.5 failed. Counter-intuitively, more surfactant was worse here, not better.",
       "sources": [
         "10.1038/s41598-024-73760-7"
+      ]
+    },
+    {
+      "id": "drug_logp",
+      "formula": "passthrough:drug_logp",
+      "label": "Drug lipophilicity (logP)",
+      "unit": "",
+      "dp": 2,
+      "envelope": {
+        "p5": 2.0,
+        "p95": 6.0,
+        "lo": 1.0,
+        "hi": 8.0,
+        "n": 2
+      },
+      "tier": "indicative",
+      "n_papers": 2,
+      "why": "The drug must dissolve in the oil phase at the dose you need. This is the usual reason a self-emulsifying system fails in practice even when the phase diagram looks right: the blend emulsifies but the drug will not stay dissolved in it.",
+      "sources": [
+        "ChEMBL calculated properties for the drugs in the reference set"
       ]
     }
   ],

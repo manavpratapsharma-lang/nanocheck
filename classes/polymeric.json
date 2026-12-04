@@ -77,6 +77,20 @@
       "label": "Sonication time",
       "unit": "min",
       "required": false
+    },
+    {
+      "id": "drug_logp",
+      "label": "Drug logP",
+      "unit": "",
+      "required": false,
+      "auto": "drug"
+    },
+    {
+      "id": "drug_mw",
+      "label": "Drug molecular weight",
+      "unit": "g/mol",
+      "required": false,
+      "auto": "drug"
     }
   ],
   "derived": [
@@ -161,6 +175,26 @@
       "why": "Every polymeric paper found removes the organic solvent to completion, by rotary evaporation under reduced pressure or by overnight stirring. Solvent left in the dispersion keeps the polymer swollen, so the particle never hardens and the drug leaks back out. This is a process requirement rather than a fitted range.",
       "sources": [
         "10.1186/2008-2231-21-68"
+      ]
+    },
+    {
+      "id": "drug_logp",
+      "formula": "passthrough:drug_logp",
+      "label": "Drug lipophilicity (logP)",
+      "unit": "",
+      "dp": 2,
+      "envelope": {
+        "p5": 1.0,
+        "p95": 5.0,
+        "lo": -2.0,
+        "hi": 7.0,
+        "n": 2
+      },
+      "tier": "indicative",
+      "n_papers": 2,
+      "why": "The widest tolerance of any class here, because the method can be matched to the drug. Nanoprecipitation and single emulsion need a lipophilic drug or it partitions into the water and is lost; a double emulsion is built specifically to carry a hydrophilic one.",
+      "sources": [
+        "ChEMBL calculated properties for the drugs in the reference set"
       ]
     }
   ],

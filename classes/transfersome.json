@@ -84,6 +84,20 @@
       "label": "Extrusion passes",
       "unit": "passes",
       "required": false
+    },
+    {
+      "id": "drug_logp",
+      "label": "Drug logP",
+      "unit": "",
+      "required": false,
+      "auto": "drug"
+    },
+    {
+      "id": "drug_mw",
+      "label": "Drug molecular weight",
+      "unit": "g/mol",
+      "required": false,
+      "auto": "drug"
     }
   ],
   "derived": [
@@ -120,6 +134,26 @@
       "n_papers": 0,
       "why": "Not populated. The transfersome papers found state the phospholipid amount and the active's percentage but not against a common basis, so no honest ratio can be computed.",
       "sources": []
+    },
+    {
+      "id": "drug_logp",
+      "formula": "passthrough:drug_logp",
+      "label": "Drug lipophilicity (logP)",
+      "unit": "",
+      "dp": 2,
+      "envelope": {
+        "p5": 1.5,
+        "p95": 5.0,
+        "lo": 0.0,
+        "hi": 6.0,
+        "n": 3
+      },
+      "tier": "indicative",
+      "n_papers": 3,
+      "why": "Phospholipid bilayers entrap lipophilic drug in the membrane. A hydrophilic drug can sit in the aqueous core instead, which is why the lower bound is softer here than for a spanlastic, but core loading is far less efficient.",
+      "sources": [
+        "ChEMBL calculated properties for the drugs in the reference set"
+      ]
     }
   ],
   "process_checks": [
