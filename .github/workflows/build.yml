@@ -1,0 +1,94 @@
+name: Build Windows app
+
+# Builds on a real Windows runner, which is the only place the NSIS installer
+# will build. Pushing a tag like v0.2.0 produces a release with both the
+# portable exe and the installer attached.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check the engine loads and every class evaluates
+        shell: bash
+        run: |
+          node -e "
+          const fs=require('fs');
+          const {check}=require('./app/engine.js');
+          const mats=JSON.parse(fs.readFileSync('data/materials.json')).materials;
+          const rules=JSON.parse(fs.readFileSync('data/rules.json'));
+          let failures=0;
+          for (const f of fs.readdirSync('classes').filter(x=>x.endsWith('.json'))) {
+            const c=JSON.parse(fs.readFileSync('classes/'+f));
+            const comps=(c.components||[]).map(x=>({role:x.role,
+              name:(x.options&&x.options.find(o=>o!=='none'))||'Isradipine',amount:50,unit:'mg'}));
+            const proc={}; (c.process||[]).forEach(p=>{proc[p.id]=p.type==='bool'?true:10;});
+            proc.aqueous_ml=10; proc.process_temp_c=70; proc.ethanol_pct=30;
+            try { const r=check({components:comps,process:proc},c,mats,rules);
+                  console.log(c.id.padEnd(14)+' ok, '+r.results.length+' checks, '+r.rules.length+' rules'); }
+            catch(e) { failures++; console.error(c.id+' THREW: '+e.message); }
+          }
+          process.exit(failures ? 1 : 0);
+          "
+
+      - name: Verify the known-bad protocol still fails and the corrected one passes
+        shell: bash
+        run: |
+          node -e "
+          const fs=require('fs');
+          const {check}=require('./app/engine.js');
+          const mats=JSON.parse(fs.readFileSync('data/materials.json')).materials;
+          const rules=JSON.parse(fs.readFileSync('data/rules.json'));
+          const span=JSON.parse(fs.readFileSync('classes/spanlastic.json'));
+          const bad=check({components:[
+            {role:'drug',name:'Isradipine',amount:10,unit:'mg'},
+            {role:'bilayer_former',name:'Span 60',amount:8,unit:'mg'},
+            {role:'edge_activator',name:'Tween 80',amount:0.2,unit:'mL'}],
+            process:{organic_ml:10,aqueous_ml:10,solvent_removed:false,process_temp_c:60,sonication_min:5}},
+            span,mats,rules);
+          const good=check({components:[
+            {role:'drug',name:'Isradipine',amount:10,unit:'mg'},
+            {role:'bilayer_former',name:'Span 60',amount:150,unit:'mg'},
+            {role:'edge_activator',name:'Tween 80',amount:38,unit:'mg'}],
+            process:{organic_ml:5,aqueous_ml:10,solvent_removed:true,process_temp_c:60,sonication_min:5}},
+            span,mats,rules);
+          console.log('known-bad  ->', bad.verdict, JSON.stringify(bad.counts));
+          console.log('corrected  ->', good.verdict, JSON.stringify(good.counts));
+          if (bad.verdict !== 'FAIL')  { console.error('regression: the known-bad protocol no longer fails'); process.exit(1); }
+          if (good.verdict !== 'PASS') { console.error('regression: the corrected protocol no longer passes'); process.exit(1); }
+          "
+
+      - name: Build portable exe and NSIS installer
+        run: npm run build:win
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nanocheck-windows
+          path: |
+            dist/*.exe
+          if-no-files-found: error
+
+      - name: Attach to the release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.exe
+          generate_release_notes: true
