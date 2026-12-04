@@ -40,13 +40,9 @@ function buildForm() {
       c.options.forEach(o => nameEl.appendChild(el("option", { text: o })));
     } else {
       nameEl = el("input", { "data-k": "name", "data-i": i, type: "text",
-        placeholder: "material name", value: "", list: c.role === "drug" ? "druglist" : undefined });
-      if (c.role === "drug" && !$("#druglist")) {
-        const dl = el("datalist", { id: "druglist" });
-        Object.keys((CFG.drugs && CFG.drugs.drugs) || {}).sort()
-          .forEach(n => dl.appendChild(el("option", { value: n })));
-        document.body.appendChild(dl);
-      }
+        placeholder: c.role === "drug" ? "start typing a drug name" : "material name",
+        value: "", autocomplete: "off" });
+      if (c.role === "drug") attachDrugSearch(nameEl);
     }
     const amt = el("input", { "data-k": "amount", "data-i": i, type: "number", step: "any", placeholder: "0" });
     const unit = el("select", { "data-k": "unit", "data-i": i });
@@ -122,6 +118,68 @@ function readRecipe() {
 
 
 
+
+/* ---------- drug typeahead ----------
+   5,300 options is far too many for a datalist, so match as the person types
+   and show only the closest few. Names that begin with what was typed come
+   first, because that is almost always what was meant. */
+function drugMatches(q, limit) {
+  const D = (CFG.drugs && CFG.drugs.drugs) || {};
+  const s = String(q || "").toLowerCase().trim();
+  if (s.length < 2) return [];
+  const SYN = (CFG.drugs && CFG.drugs.synonyms) || {};
+  const starts = [], contains = [];
+  for (const k of Object.keys(SYN)) {
+    const l = k.toLowerCase();
+    if (l.startsWith(s) || l.includes(s)) starts.push({ key: SYN[k], via: k });
+  }
+  for (const k of Object.keys(D)) {
+    const l = k.toLowerCase();
+    if (l.startsWith(s)) starts.push({ key: k });
+    else if (l.includes(s)) contains.push({ key: k });
+    if (starts.length >= limit) break;
+  }
+  const seen = new Set();
+  return [...starts, ...contains].filter(h => !seen.has(h.key + (h.via || "")) && seen.add(h.key + (h.via || ""))).slice(0, limit);
+}
+
+function attachDrugSearch(input) {
+  const box = el("div", { class: "ta" });
+  input.insertAdjacentElement("afterend", box);
+  let active = -1;
+  const close = () => { box.innerHTML = ""; box.removeAttribute("data-on"); active = -1; };
+  const paint = () => {
+    const hits = drugMatches(input.value, 10);
+    box.innerHTML = "";
+    if (!hits.length) { close(); return; }
+    box.dataset.on = "1";
+    const D = CFG.drugs.drugs;
+    hits.forEach((h, i) => {
+      const d = D[h.key];
+      if (!d) return;
+      const row = el("div", { class: "ta-row" + (i === active ? " on" : "") }, [
+        el("span", { class: "ta-n", text: h.via ? h.via + "  \u2192  " + h.key : h.key }),
+        el("span", { class: "ta-p", text: "logP " + d.alogp + "  \u00b7  " + Math.round(d.mw) + " g/mol" +
+          (d.phase === 4 ? "  \u00b7  approved" : "") })]);
+      row.addEventListener("mousedown", e => { e.preventDefault(); input.value = h.key; close(); run(); });
+      box.appendChild(row);
+    });
+  };
+  input.addEventListener("input", paint);
+  input.addEventListener("blur", () => setTimeout(close, 130));
+  input.addEventListener("keydown", e => {
+    const rows = [...box.children];
+    if (!rows.length) return;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      active = (active + (e.key === "ArrowDown" ? 1 : -1) + rows.length) % rows.length;
+      rows.forEach((r, i) => r.classList.toggle("on", i === active));
+    } else if (e.key === "Enter" && active >= 0) {
+      e.preventDefault(); const t = rows[active].firstChild.textContent; input.value = t.includes('\u2192') ? t.split('\u2192')[1].trim() : t; close(); run();
+    } else if (e.key === "Escape") close();
+  });
+}
+
 /* ---------- browse sections ---------- */
 function renderMaterials() {
   const b = $("#matBody"); b.innerHTML = "";
@@ -162,32 +220,51 @@ function renderMaterials() {
 function renderChemistry() {
   const b = $("#chemBody"); b.innerHTML = "";
   const D = (CFG.drugs && CFG.drugs.drugs) || {};
-  const keys = Object.keys(D).sort((x, y) => D[x].alogp - D[y].alogp);
-  b.appendChild(el("h3", { text: "Drug chemistry  \u00b7  " + keys.length + " drugs" }));
+  const keys = Object.keys(D).sort();
+  b.appendChild(el("h3", { text: "Drug chemistry  \u00b7  " + keys.length.toLocaleString() + " drugs" }));
   b.appendChild(el("p", { class: "chemnote",
     text: "Molecular properties from ChEMBL, with the ChEMBL identifier on every row so any value can be checked at source. Lipophilicity is the one that changes a verdict: the drug has to partition into the carrier, and a drug that prefers water will not do that however good the composition is. A drug that is not listed can still be checked by entering its logP and molecular weight by hand." }));
+  const inp = el("input", { type: "text", class: "srch", placeholder: "Filter drugs by name" });
+  const count = el("div", { class: "chemnote" });
+  b.append(inp, count);
   const t = el("table", { class: "browse" });
   t.appendChild(el("thead", {}, el("tr", {}, [
     el("th", { text: "Drug" }), el("th", { class: "n", text: "logP" }),
     el("th", { class: "n", text: "MW" }), el("th", { class: "n", text: "TPSA" }),
     el("th", { class: "n", text: "HBD" }), el("th", { class: "n", text: "HBA" }),
-    el("th", { class: "n", text: "Ro5" }), el("th", { text: "Notes" })])));
-  const tb = el("tbody");
-  keys.forEach(k => {
-    const d = D[k];
-    const id = el("span", { class: "doi", text: d.chembl });
-    id.addEventListener("click", () => window.api.openExternal("https://www.ebi.ac.uk/chembl/compound_report_card/" + d.chembl + "/"));
-    tb.appendChild(el("tr", {}, [
-      el("td", {}, el("b", { text: k })),
-      el("td", { class: "n", text: String(d.alogp) }),
-      el("td", { class: "n", text: String(d.mw) }),
-      el("td", { class: "n", text: String(d.psa) }),
-      el("td", { class: "n", text: String(d.hbd) }),
-      el("td", { class: "n", text: String(d.hba) }),
-      el("td", { class: "n", text: String(d.ro5_violations) }),
-      el("td", {}, [el("span", { class: "muted", text: (d.class_note || "") + "  " }), id])]));
-  });
-  t.appendChild(tb); b.appendChild(t);
+    el("th", { class: "n", text: "Ro5" }), el("th", { text: "Phase" }), el("th", { text: "" })])));
+  const tb = el("tbody"); t.appendChild(tb); b.appendChild(t);
+  const PAGE = 200;
+  const paint = () => {
+    const q = inp.value.toLowerCase().trim();
+    const hits = q ? keys.filter(k => k.toLowerCase().includes(q)) : keys;
+    tb.innerHTML = "";
+    count.textContent = hits.length.toLocaleString() + " matching" +
+      (hits.length > PAGE ? ", showing the first " + PAGE + ". Type to narrow." : "");
+    hits.slice(0, PAGE).forEach(k => {
+      const d = D[k];
+      const last = el("td");
+      if (d.chembl) {
+        const id = el("span", { class: "doi", text: d.chembl });
+        id.addEventListener("click", () => window.api.openExternal("https://www.ebi.ac.uk/chembl/compound_report_card/" + d.chembl + "/"));
+        last.appendChild(id);
+      }
+      if (d.salt) last.appendChild(el("span", { class: "inh", text: "SALT, PARENT USED" }));
+      if (d.withdrawn) last.appendChild(el("span", { class: "inh tier-none", text: "WITHDRAWN" }));
+      tb.appendChild(el("tr", {}, [
+        el("td", {}, [el("b", { text: k }),
+          d.class_note ? el("span", { class: "why", text: d.class_note }) : el("span")]),
+        el("td", { class: "n", text: String(d.alogp) }),
+        el("td", { class: "n", text: String(d.mw) }),
+        el("td", { class: "n", text: String(d.psa) }),
+        el("td", { class: "n", text: String(d.hbd) }),
+        el("td", { class: "n", text: String(d.hba) }),
+        el("td", { class: "n", text: String(d.ro5_violations) }),
+        el("td", { class: "muted", text: d.phase === 4 ? "approved" : (d.phase ? "phase " + d.phase : "\u2014") }),
+        last]));
+    });
+  };
+  inp.addEventListener("input", paint); paint();
 }
 
 function renderMethods() {
@@ -592,7 +669,9 @@ function run() {
   const ch = $("#chem"); ch.innerHTML = "";
   if (r.drugInfo) {
     const d = r.drugInfo;
-    ch.appendChild(el("div", { class: "chemhd", text: "Drug chemistry  \u00b7  " + d.name }));
+    ch.appendChild(el("div", { class: "chemhd",
+      text: "Drug chemistry  \u00b7  " + d.name + (d.alias ? "   (matched from " + d.alias + ")" :
+            d.matchedFrom ? "   (matched from " + d.matchedFrom + ")" : "") }));
     const g = el("div", { class: "chemgrid" });
     [["logP", d.alogp, "lipophilicity, decides whether the drug partitions into the carrier"],
      ["MW", d.mw + " g/mol", "size, decides how well it packs into an ordered matrix"],

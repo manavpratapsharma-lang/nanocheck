@@ -261,6 +261,52 @@ function evalRules(rulesDoc, carrierClass, ctx, derivedByIndex) {
   return out;
 }
 
+
+/* Resolve a typed drug name against the bundled database. People write
+   "valproic acid" for what the database calls "Valproate Sodium", or add a
+   salt the database already reduced away, so an exact match alone would miss
+   far too often. Never guesses across different molecules: a prefix match has
+   to be unambiguous. */
+const SALT_WORDS = /\b(hydrochloride|hcl|sodium|potassium|calcium|magnesium|sulfate|sulphate|phosphate|maleate|tartrate|citrate|acetate|besylate|mesylate|succinate|fumarate|nitrate|bromide|chloride|oxalate|lactate|dihydrate|monohydrate|hydrate|anhydrous|salt|base|free)\b/g;
+
+function normDrug(s) {
+  return String(s || "").toLowerCase()
+    .replace(/[^a-z0-9 ]+/g, " ")
+    .replace(SALT_WORDS, " ")
+    .replace(/\s+/g, " ").trim();
+}
+
+function resolveDrug(name, drugs) {
+  if (!name || !drugs || !drugs.drugs) return null;
+  const D = drugs.drugs;
+  const SYN = drugs.synonyms || {};
+  const raw = String(name).trim();
+  if (D[raw]) return { name: raw, ...D[raw] };
+
+  // names used outside the United States: paracetamol, salbutamol, rifampicin
+  const sk = Object.keys(SYN).find(k => k.toLowerCase() === raw.toLowerCase());
+  if (sk && D[SYN[sk]]) return { name: SYN[sk], alias: sk, ...D[SYN[sk]] };
+
+  const keys = Object.keys(D);
+  const lower = raw.toLowerCase();
+  let k = keys.find(x => x.toLowerCase() === lower);
+  if (k) return { name: k, ...D[k] };
+
+  const want = normDrug(raw);
+  if (!want) return null;
+  k = keys.find(x => normDrug(x) === want);
+  if (k) return { name: k, ...D[k] };
+
+  // unambiguous prefix only: "valproic" must point at exactly one molecule
+  const pre = keys.filter(x => normDrug(x).startsWith(want) || want.startsWith(normDrug(x)));
+  if (pre.length === 1) return { name: pre[0], ...D[pre[0]] };
+  if (pre.length > 1) {
+    const ids = new Set(pre.map(x => D[x].chembl || x));
+    if (ids.size === 1) return { name: pre[0], ...D[pre[0]] };
+  }
+  return null;
+}
+
 /* Main entry point.
    recipe = { components:[{role,name,amount,unit}], process:{...} } */
 function check(recipe, carrierClass, materials, rulesDoc, drugs) {
@@ -284,10 +330,9 @@ function check(recipe, carrierClass, materials, rulesDoc, drugs) {
   // Resolve the drug's chemistry. A value the user typed always wins over the
   // bundled database, because they may have measured it or be using a salt.
   const drugComp = norm.find(c => c.role === "drug" && c.name);
-  let drugInfo = null;
-  if (drugComp && drugs && drugs.drugs) {
-    const key = Object.keys(drugs.drugs).find(k => k.toLowerCase() === String(drugComp.name).trim().toLowerCase());
-    if (key) drugInfo = { name: key, ...drugs.drugs[key] };
+  const drugInfo = drugComp ? resolveDrug(drugComp.name, drugs) : null;
+  if (drugInfo && normDrug(drugInfo.name) !== normDrug(drugComp.name)) {
+    drugInfo.matchedFrom = drugComp.name;
   }
   if (drugInfo) {
     if (p.drug_logp == null || p.drug_logp === "") p.drug_logp = drugInfo.alogp;
@@ -470,4 +515,4 @@ function suggest(recipe, carrierClass, materials, rulesDoc, drugs, maxChanges = 
   return { needed: true, base, steps, final: current, fixedAll: nFail(current) === 0 };
 }
 
-if (typeof module !== "undefined") module.exports = { check, suggest, toMg, lookup, FORMULAS, flagFor };
+if (typeof module !== "undefined") module.exports = { check, suggest, resolveDrug, toMg, lookup, FORMULAS, flagFor };

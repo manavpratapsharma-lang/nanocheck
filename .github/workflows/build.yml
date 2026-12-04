@@ -125,6 +125,38 @@ jobs:
           process.exit(bad ? 1 : 0);
           "
 
+      - name: Verify the drug database resolves common names
+        shell: bash
+        run: |
+          node -e "
+          const fs=require('fs');
+          const {resolveDrug}=require('./app/engine.js');
+          const drugs=JSON.parse(fs.readFileSync('data/drugs.json'));
+          const n=Object.keys(drugs.drugs).length;
+          console.log('drugs bundled: '+n);
+          if (n < 4000) { console.error('drug database shrank to '+n); process.exit(1); }
+          let bad=0;
+          const probes={'paracetamol':'Acetaminophen','salbutamol':'Albuterol','rifampicin':'Rifampin',
+                        'metformin hcl':'Metformin Hydrochloride','Isradipine':'Isradipine',
+                        'valproic acid':'Valproic Acid','atorvastatin calcium':'Atorvastatin Calcium'};
+          for (const [q,want] of Object.entries(probes)) {
+            const r=resolveDrug(q,drugs);
+            if (!r || r.name!==want) { bad++; console.error('resolve(\"'+q+'\") gave '+(r?r.name:'nothing')+', wanted '+want); }
+          }
+          // every synonym must point at a drug that exists
+          for (const [a,t] of Object.entries(drugs.synonyms||{})) {
+            if (!drugs.drugs[t]) { bad++; console.error('synonym '+a+' points at missing '+t); }
+          }
+          // no property may be missing or non-numeric
+          for (const [k,v] of Object.entries(drugs.drugs)) {
+            for (const f of ['alogp','mw','psa','hbd','hba','rtb','ro5_violations']) {
+              if (typeof v[f] !== 'number' || !isFinite(v[f])) { bad++; console.error(k+' has a bad '+f); break; }
+            }
+          }
+          console.log('synonyms: '+Object.keys(drugs.synonyms||{}).length);
+          process.exit(bad ? 1 : 0);
+          "
+
       - name: Build portable exe and NSIS installer
         run: npm run build:win:all
         env:
