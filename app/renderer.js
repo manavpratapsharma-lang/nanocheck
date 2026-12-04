@@ -34,7 +34,7 @@ function buildForm() {
       nameEl = el("select", { "data-k": "name", "data-i": i });
       c.options.forEach(o => nameEl.appendChild(el("option", { text: o })));
     } else {
-      nameEl = el("input", { "data-k": "name", "data-i": i, placeholder: "name", value: "" });
+      nameEl = el("input", { "data-k": "name", "data-i": i, type: "text", placeholder: "material name", value: "" });
     }
     const amt = el("input", { "data-k": "amount", "data-i": i, type: "number", step: "any", placeholder: "0" });
     const unit = el("select", { "data-k": "unit", "data-i": i });
