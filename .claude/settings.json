@@ -1,0 +1,26 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/check-edit.js\"", "timeout": 180 }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "Bash(npm test)",
+      "Bash(npm run lint)",
+      "Bash(npm run security)",
+      "Bash(npm run e2e)",
+      "Bash(xvfb-run -a npm run e2e)",
+      "Bash(npm run vendor)"
+    ],
+    "deny": [
+      "Bash(git push --force:*)",
+      "Read(./.env)"
+    ]
+  }
+}

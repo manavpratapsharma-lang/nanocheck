@@ -8,16 +8,21 @@
     "start": "electron .",
     "build:win": "electron-builder --win portable --publish never",
     "build:win:installer": "electron-builder --win nsis --publish never",
-    "build:win:all": "electron-builder --win portable nsis --publish never"
+    "build:win:all": "electron-builder --win portable nsis --publish never",
+    "test": "vitest run",
+    "lint": "eslint .",
+    "vendor": "node scripts/vendor-assets.js",
+    "e2e": "node e2e/app.e2e.mjs",
+    "security": "node scripts/security-scan.js"
   },
   "author": "",
-  "license": "MIT",
+  "license": "GPL-3.0-or-later",
   "build": {
     "appId": "org.nanocheck.app",
     "files": [
       "app/**/*",
       "classes/**/*",
-      "data/**/*",
+      "data/*.json",
       "package.json"
     ],
     "win": {
@@ -31,13 +36,32 @@
       "oneClick": false,
       "allowToChangeInstallationDirectory": true
     },
-    "forceCodeSigning": false
+    "forceCodeSigning": false,
+    "electronFuses": {
+      "runAsNode": false,
+      "enableCookieEncryption": true,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "onlyLoadAppFromAsar": true
+    },
+    "asar": true,
+    "linux": {
+      "target": [
+        "dir"
+      ]
+    }
   },
   "devDependencies": {
-    "electron": "^33.4.11",
-    "electron-builder": "^25.1.8"
-  },
-  "dependencies": {
-    "jsdom": "^31.0.1"
+    "@eslint/js": "^9.39.5",
+    "@fontsource/atkinson-hyperlegible-mono": "^5.3.1",
+    "@fontsource/atkinson-hyperlegible-next": "^5.3.1",
+    "axe-core": "^4.14.1",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.0",
+    "lucide-static": "^1.89.0",
+    "playwright": "^1.65.2",
+    "vitest": "^3.2.7"
   }
 }

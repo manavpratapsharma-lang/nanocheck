@@ -1,0 +1,21 @@
+/* Bundled fonts and icons. Atkinson Hyperlegible was designed by the Braille
+   Institute to keep similar characters (1 l I, 0 O, rn m) distinct, which
+   matters when the screen is full of doses and percentages. */
+@font-face { font-family: "Atkinson Next"; font-style: normal; font-weight: 400; font-display: block; src: url("fonts/atkinson-hyperlegible-next-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Next"; font-style: normal; font-weight: 600; font-display: block; src: url("fonts/atkinson-hyperlegible-next-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Next"; font-style: normal; font-weight: 700; font-display: block; src: url("fonts/atkinson-hyperlegible-next-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Mono"; font-style: normal; font-weight: 400; font-display: block; src: url("fonts/atkinson-hyperlegible-mono-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Mono"; font-style: normal; font-weight: 600; font-display: block; src: url("fonts/atkinson-hyperlegible-mono-latin-600-normal.woff2") format("woff2"); }
+
+.btn[data-icon] { display: inline-flex; align-items: center; gap: 7px; }
+.btn[data-icon]::before { content: ""; width: 16px; height: 16px; flex: none; background: currentColor; -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }
+[data-icon="play"] { --ico: url("icons/play.svg"); }
+[data-icon="bookmark-plus"] { --ico: url("icons/bookmark-plus.svg"); }
+[data-icon="flask-conical"] { --ico: url("icons/flask-conical.svg"); }
+[data-icon="file-down"] { --ico: url("icons/file-down.svg"); }
+[data-icon="save"] { --ico: url("icons/save.svg"); }
+[data-icon="folder-open"] { --ico: url("icons/folder-open.svg"); }
+[data-icon="eraser"] { --ico: url("icons/eraser.svg"); }
+[data-icon="sparkles"] { --ico: url("icons/sparkles.svg"); }
+[data-icon="settings"] { --ico: url("icons/settings.svg"); }
+[data-icon="lock"] { --ico: url("icons/lock.svg"); }

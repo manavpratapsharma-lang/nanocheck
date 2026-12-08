@@ -1,4 +1,6 @@
-const { app, BrowserWindow, ipcMain, dialog, shell } = require("electron");
+const { app, BrowserWindow, ipcMain, dialog, shell, session, safeStorage } = require("electron");
+const projectCrypto = require("./project-crypto.js");
+const claude = require("./claude.js");
 const path = require("path");
 const fs = require("fs");
 
@@ -23,14 +25,48 @@ function createWindow() {
     width: 1240, height: 880, minWidth: 940, minHeight: 640,
     backgroundColor: "#f6f5f1",
     title: "NanoCheck",
-    webPreferences: { preload: path.join(__dirname, "preload.js"), contextIsolation: true, nodeIntegration: false }
+    webPreferences: {
+      preload: path.join(__dirname, "preload.js"),
+      contextIsolation: true,
+      nodeIntegration: false,
+      sandbox: true,
+      webSecurity: true,
+      disableBlinkFeatures: "Auxclick",
+      spellcheck: false
+    }
   });
+  lockDown(win.webContents);
   win.setMenuBarVisibility(false);
   win.loadFile(path.join(__dirname, "index.html"));
   return win;
 }
 
+// Security: the app only ever shows its own bundled pages. Any attempt to
+// navigate away, open a new window, attach a webview or ask for a browser
+// permission (camera, location, notifications) is refused.
+function lockDown(contents) {
+  contents.on("will-navigate", (e, url) => { if (!url.startsWith("file://")) e.preventDefault(); });
+  contents.on("will-redirect", (e) => e.preventDefault());
+  contents.on("will-attach-webview", (e) => e.preventDefault());
+  contents.setWindowOpenHandler(({ url }) => { openSafe(url); return { action: "deny" }; });
+}
+
+// Only web links to known reference sites are handed to the system browser.
+const EXTERNAL_HOSTS = new Set(["doi.org", "www.ebi.ac.uk", "github.com", "pubmed.ncbi.nlm.nih.gov",
+  "console.anthropic.com", "www.anthropic.com", "docs.claude.com"]);
+function isSafeExternal(url) {
+  try {
+    const u = new URL(url);
+    return u.protocol === "https:" && EXTERNAL_HOSTS.has(u.hostname) && !u.username && !u.password;
+  } catch { return false; }
+}
+function openSafe(url) { if (isSafeExternal(url)) shell.openExternal(url); }
+
+app.on("web-contents-created", (_e, contents) => lockDown(contents));
+
 app.whenReady().then(() => {
+  session.defaultSession.setPermissionRequestHandler((_wc, _perm, cb) => cb(false));
+  session.defaultSession.setPermissionCheckHandler(() => false);
   createWindow();
   app.on("activate", () => { if (BrowserWindow.getAllWindows().length === 0) createWindow(); });
 });
@@ -61,7 +97,10 @@ ipcMain.handle("export-pdf", async (_e, { html, suggested }) => {
 
   // Render in a hidden window so the report is laid out for paper rather than
   // being a screenshot of the app.
-  const win = new BrowserWindow({ show: false, webPreferences: { offscreen: true, javascript: false } });
+  const win = new BrowserWindow({ show: false, webPreferences: {
+    offscreen: true, javascript: false, contextIsolation: true, nodeIntegration: false,
+    sandbox: true, disableBlinkFeatures: "Auxclick"
+  } });
   try {
     await win.loadURL("data:text/html;charset=utf-8," + encodeURIComponent(html));
     const pdf = await win.webContents.printToPDF({
@@ -119,4 +158,59 @@ ipcMain.handle("import", async () => {
   return { ok: true, records: Array.isArray(d) ? d : (d.records || []) };
 });
 
-ipcMain.handle("open-external", (_e, url) => shell.openExternal(url));
+ipcMain.handle("open-external", (_e, url) => {
+  if (!isSafeExternal(url)) return { ok: false, error: "Blocked a link to an unrecognised site." };
+  shell.openExternal(url);
+  return { ok: true };
+});
+
+/* ---------- project files (.nanocheck), optionally password protected ---------- */
+const PROJECT_FILTERS = [{ name: "NanoCheck project", extensions: ["nanocheck"] }];
+
+ipcMain.handle("project-save", async (_e, { project, password, suggested }) => {
+  const { canceled, filePath } = await dialog.showSaveDialog({
+    title: "Save project", defaultPath: suggested || "recipe.nanocheck", filters: PROJECT_FILTERS
+  });
+  if (canceled || !filePath) return { ok: false, cancelled: true };
+  try {
+    const text = await projectCrypto.seal({ ...project, app_version: app.getVersion() }, password || null);
+    fs.writeFileSync(filePath, text, { mode: 0o600 });
+    return { ok: true, filePath, locked: !!password };
+  } catch (err) {
+    return { ok: false, error: "Could not save the project: " + String(err && err.message || err) };
+  }
+});
+
+// Opening is two steps so the password is only asked for when the file needs one.
+let pendingProject = null;
+ipcMain.handle("project-pick", async () => {
+  const { canceled, filePaths } = await dialog.showOpenDialog({ properties: ["openFile"], filters: PROJECT_FILTERS });
+  if (canceled || !filePaths[0]) return { ok: false, cancelled: true };
+  try {
+    const stat = fs.statSync(filePaths[0]);
+    if (stat.size > 5 * 1024 * 1024) return { ok: false, error: "That file is too large to be a NanoCheck project." };
+    const text = fs.readFileSync(filePaths[0], "utf8");
+    const locked = projectCrypto.isLocked(text);
+    pendingProject = { text, name: path.basename(filePaths[0]) };
+    return { ok: true, locked, name: pendingProject.name };
+  } catch (err) {
+    return { ok: false, error: err.message };
+  }
+});
+
+ipcMain.handle("project-open", async (_e, { password }) => {
+  if (!pendingProject) return { ok: false, error: "Choose a project file first." };
+  try {
+    const project = await projectCrypto.open(pendingProject.text, password || null);
+    const name = pendingProject.name;
+    pendingProject = null;
+    return { ok: true, project, name };
+  } catch (err) {
+    return { ok: false, wrongPassword: err.code === "WRONG_PASSWORD", error: err.message };
+  }
+});
+
+/* ---------- optional Ask Claude ---------- */
+ipcMain.handle("claude-status", () => claude.status(app, safeStorage));
+ipcMain.handle("claude-save", (_e, opts) => claude.save(app, safeStorage, opts || {}));
+ipcMain.handle("claude-ask", (_e, { ctx, question }) => claude.ask(app, safeStorage, ctx, question));

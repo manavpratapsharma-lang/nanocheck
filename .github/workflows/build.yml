@@ -1,25 +1,66 @@
-name: Build Windows app
+name: Check and build
 
-# Builds on a real Windows runner, which is the only place the NSIS installer
-# will build. Pushing a tag like v0.2.0 produces a release with both the
-# portable exe and the installer attached.
+# Every push and pull request runs the checks. Pushing a tag like v0.6.0 also
+# builds the Windows app on a real Windows runner (the only place the NSIS
+# installer will build) and publishes a release with both the portable exe and
+# the installer, their SHA-256 checksums and a build attestation.
 on:
   push:
+    branches: [main]
     tags: ["v*"]
+  pull_request:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  windows:
-    runs-on: windows-latest
+  checks:
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Electron security scan
+        run: npm run security
+
+      - name: End-to-end test of the real app, with accessibility checks
+        run: xvfb-run -a npm run e2e
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e2e-screenshots
+          path: e2e/screenshots/
+          if-no-files-found: ignore
+
+  windows:
+    needs: checks
+    if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
+    runs-on: windows-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
           cache: npm
 
       - name: Check package-lock.json tracks package.json
@@ -36,137 +77,8 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Check the engine loads and every class evaluates
-        shell: bash
-        run: |
-          node -e "
-          const fs=require('fs');
-          const {check}=require('./app/engine.js');
-          const mats=JSON.parse(fs.readFileSync('data/materials.json')).materials;
-          const rules=JSON.parse(fs.readFileSync('data/rules.json'));
-          const drugs=JSON.parse(fs.readFileSync('data/drugs.json'));
-          let failures=0;
-          for (const f of fs.readdirSync('classes').filter(x=>x.endsWith('.json'))) {
-            const c=JSON.parse(fs.readFileSync('classes/'+f));
-            const comps=(c.components||[]).map(x=>({role:x.role,
-              name:(x.options&&x.options.find(o=>o!=='none'))||'Isradipine',amount:50,unit:'mg'}));
-            const proc={}; (c.process||[]).forEach(p=>{proc[p.id]=p.type==='bool'?true:10;});
-            proc.aqueous_ml=10; proc.process_temp_c=70; proc.ethanol_pct=30;
-            try { const r=check({components:comps,process:proc},c,mats,rules,drugs);
-                  console.log(c.id.padEnd(14)+' ok, '+r.results.length+' checks, '+r.rules.length+' rules'); }
-            catch(e) { failures++; console.error(c.id+' THREW: '+e.message); }
-          }
-          process.exit(failures ? 1 : 0);
-          "
-
-      - name: Verify the known-bad protocol still fails and the corrected one passes
-        shell: bash
-        run: |
-          node -e "
-          const fs=require('fs');
-          const {check}=require('./app/engine.js');
-          const mats=JSON.parse(fs.readFileSync('data/materials.json')).materials;
-          const rules=JSON.parse(fs.readFileSync('data/rules.json'));
-          const drugs=JSON.parse(fs.readFileSync('data/drugs.json'));
-          const span=JSON.parse(fs.readFileSync('classes/spanlastic.json'));
-          const bad=check({components:[
-            {role:'drug',name:'Isradipine',amount:10,unit:'mg'},
-            {role:'bilayer_former',name:'Span 60',amount:8,unit:'mg'},
-            {role:'edge_activator',name:'Tween 80',amount:0.2,unit:'mL'}],
-            process:{organic_ml:10,aqueous_ml:10,solvent_removed:false,process_temp_c:60,sonication_min:5}},
-            span,mats,rules,drugs);
-          const good=check({components:[
-            {role:'drug',name:'Isradipine',amount:10,unit:'mg'},
-            {role:'bilayer_former',name:'Span 60',amount:150,unit:'mg'},
-            {role:'edge_activator',name:'Tween 80',amount:38,unit:'mg'}],
-            process:{organic_ml:5,aqueous_ml:10,solvent_removed:true,process_temp_c:60,sonication_min:5}},
-            span,mats,rules,drugs);
-          console.log('known-bad  ->', bad.verdict, JSON.stringify(bad.counts));
-          console.log('corrected  ->', good.verdict, JSON.stringify(good.counts));
-          if (bad.verdict !== 'FAIL')  { console.error('regression: the known-bad protocol no longer fails'); process.exit(1); }
-          if (good.verdict !== 'PASS') { console.error('regression: the corrected protocol no longer passes'); process.exit(1); }
-          "
-
-      - name: Verify no material raises a hard error when entered by volume
-        shell: bash
-        run: |
-          node -e "
-          const fs=require('fs');
-          const {check}=require('./app/engine.js');
-          const mats=JSON.parse(fs.readFileSync('data/materials.json')).materials;
-          const rules=JSON.parse(fs.readFileSync('data/rules.json'));
-          const drugs=JSON.parse(fs.readFileSync('data/drugs.json'));
-          const span=JSON.parse(fs.readFileSync('classes/spanlastic.json'));
-          let errs=0;
-          for (const name of Object.keys(mats)) {
-            const r=check({components:[
-              {role:'drug',name:'Isradipine',amount:10,unit:'mg'},
-              {role:'bilayer_former',name:'Span 60',amount:100,unit:'mg'},
-              {role:'edge_activator',name,amount:0.5,unit:'mL'}],
-              process:{method:'thin_film',aqueous_ml:10,process_temp_c:60}},span,mats,rules,drugs);
-            if (r.errors.length) { errs++; console.error('hard error on '+name+': '+r.errors.join('; ')); }
-          }
-          console.log('materials checked: '+Object.keys(mats).length+', hard errors: '+errs);
-          process.exit(errs ? 1 : 0);
-          "
-
-      - name: Verify every class and every method runs clean
-        shell: bash
-        run: |
-          node -e "
-          const fs=require('fs');
-          const {check,suggest}=require('./app/engine.js');
-          const mats=JSON.parse(fs.readFileSync('data/materials.json')).materials;
-          const rules=JSON.parse(fs.readFileSync('data/rules.json'));
-          const drugs=JSON.parse(fs.readFileSync('data/drugs.json'));
-          let bad=0;
-          for (const f of fs.readdirSync('classes').filter(x=>x.endsWith('.json'))) {
-            const c=JSON.parse(fs.readFileSync('classes/'+f));
-            for (const m of (c.methods||[{id:null}])) {
-              const comps=(c.components||[]).map(x=>({role:x.role,label:x.label,
-                name:(x.options&&x.options.find(o=>o!=='none'))||'Isradipine',amount:50,unit:'mg'}));
-              const proc={method:m.id};
-              (c.process||[]).forEach(p=>{ if(p.type==='bool') proc[p.id]=true; else if(p.type!=='method') proc[p.id]=10; });
-              proc.aqueous_ml=10; proc.process_temp_c=70; proc.ethanol_pct=30;
-              try { check({components:comps,process:proc},c,mats,rules,drugs);
-                    suggest({components:comps,process:proc},c,mats,rules,drugs); }
-              catch(e) { bad++; console.error(c.id+' / '+m.id+' THREW: '+e.message); }
-            }
-          }
-          process.exit(bad ? 1 : 0);
-          "
-
-      - name: Verify the drug database resolves common names
-        shell: bash
-        run: |
-          node -e "
-          const fs=require('fs');
-          const {resolveDrug}=require('./app/engine.js');
-          const drugs=JSON.parse(fs.readFileSync('data/drugs.json'));
-          const n=Object.keys(drugs.drugs).length;
-          console.log('drugs bundled: '+n);
-          if (n < 4000) { console.error('drug database shrank to '+n); process.exit(1); }
-          let bad=0;
-          const probes={'paracetamol':'Acetaminophen','salbutamol':'Albuterol','rifampicin':'Rifampin',
-                        'metformin hcl':'Metformin Hydrochloride','Isradipine':'Isradipine',
-                        'valproic acid':'Valproic Acid','atorvastatin calcium':'Atorvastatin Calcium'};
-          for (const [q,want] of Object.entries(probes)) {
-            const r=resolveDrug(q,drugs);
-            if (!r || r.name!==want) { bad++; console.error('resolve(\"'+q+'\") gave '+(r?r.name:'nothing')+', wanted '+want); }
-          }
-          // every synonym must point at a drug that exists
-          for (const [a,t] of Object.entries(drugs.synonyms||{})) {
-            if (!drugs.drugs[t]) { bad++; console.error('synonym '+a+' points at missing '+t); }
-          }
-          // no property may be missing or non-numeric
-          for (const [k,v] of Object.entries(drugs.drugs)) {
-            for (const f of ['alogp','mw','psa','hbd','hba','rtb','ro5_violations']) {
-              if (typeof v[f] !== 'number' || !isFinite(v[f])) { bad++; console.error(k+' has a bad '+f); break; }
-            }
-          }
-          console.log('synonyms: '+Object.keys(drugs.synonyms||{}).length);
-          process.exit(bad ? 1 : 0);
-          "
+      - name: Unit tests
+        run: npm test
 
       - name: Build portable exe and NSIS installer
         run: npm run build:win:all
@@ -183,16 +95,31 @@ jobs:
           if [ "$portable" -lt 1 ]; then echo "no portable exe was produced"; exit 1; fi
           if [ "$setup" -lt 1 ]; then echo "no NSIS installer was produced"; exit 1; fi
 
+      - name: Write SHA-256 checksums
+        shell: bash
+        run: |
+          cd dist
+          sha256sum *.exe | sed 's/ \*/  /' > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Attest where the binaries came from
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: dist/*.exe
+
       - uses: actions/upload-artifact@v4
         with:
           name: nanocheck-windows
           path: |
             dist/*.exe
+            dist/SHA256SUMS.txt
           if-no-files-found: error
 
       - name: Attach to the release
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          files: dist/*.exe
+          files: |
+            dist/*.exe
+            dist/SHA256SUMS.txt
           generate_release_notes: true

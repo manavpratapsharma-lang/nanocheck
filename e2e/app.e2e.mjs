@@ -1,0 +1,214 @@
+// End-to-end test of the real Electron app.
+//
+// Starts NanoCheck, clicks through it like a person would, checks the
+// important behaviour, runs axe-core accessibility checks on every page and
+// saves a screenshot of each screen to e2e/screenshots/.
+//
+// Run with: npm run e2e   (on Linux without a display: xvfb-run -a npm run e2e)
+
+import { _electron as electron } from "playwright";
+import { createRequire } from "node:module";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const AXE_SRC = fs.readFileSync(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
+const SHOTS = path.join(ROOT, "e2e", "screenshots");
+const TMP = fs.mkdtempSync(path.join(os.tmpdir(), "nanocheck-e2e-"));
+fs.mkdirSync(SHOTS, { recursive: true });
+
+const results = [];
+const a11y = [];
+async function step(name, fn) {
+  const t = Date.now();
+  try { await fn(); results.push({ name, ok: true, ms: Date.now() - t }); console.log("  ok    " + name); }
+  catch (e) { results.push({ name, ok: false, error: e.message }); console.log("  FAIL  " + name + "\n        " + e.message.split("\n")[0]); }
+}
+
+const args = [ROOT];
+if (process.getuid && process.getuid() === 0) args.push("--no-sandbox"); // CI containers run as root
+
+const app = await electron.launch({
+  args,
+  env: { ...process.env, XDG_CONFIG_HOME: TMP, APPDATA: TMP, ELECTRON_DISABLE_SECURITY_WARNINGS: "1" }
+});
+const page = await app.firstWindow();
+const errors = [];
+page.on("pageerror", e => errors.push(e.message));
+page.on("console", m => { if (m.type() === "error") errors.push(m.text()); });
+
+const go = async name => { await page.click(`nav button[data-go="${name}"]`); await page.waitForTimeout(250); };
+const shot = name => page.screenshot({ path: path.join(SHOTS, name + ".png") });
+async function axe(label) {
+  // axe is injected through the debugger protocol, which the app's strict
+  // content security policy does not block, so the policy stays as shipped.
+  if (!(await page.evaluate(() => typeof window.axe))) await page.evaluate(AXE_SRC);
+  if ((await page.evaluate(() => typeof window.axe)) !== "object") await page.evaluate(AXE_SRC);
+  const r = await page.evaluate(() => window.axe.run(document, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21aa"] } }));
+  for (const v of r.violations) a11y.push({ page: label, id: v.id, impact: v.impact, help: v.help, nodes: v.nodes.length,
+    detail: v.nodes.slice(0, 40).map(n => (n.target || []).join(" ") + " :: " + String(n.failureSummary || "").replace(/\s+/g, " ").slice(0, 160)) });
+}
+
+// Native file dialogs cannot be clicked by a test, so answer them from here.
+async function answerSaveDialog(filePath) {
+  await app.evaluate(({ dialog }, fp) => { dialog.showSaveDialog = async () => ({ canceled: false, filePath: fp }); }, filePath);
+}
+async function answerOpenDialog(filePath) {
+  await app.evaluate(({ dialog }, fp) => { dialog.showOpenDialog = async () => ({ canceled: false, filePaths: [fp] }); }, filePath);
+}
+
+console.log("NanoCheck end-to-end");
+
+await step("starts and shows the check screen", async () => {
+  await page.waitForSelector("#classSel option", { state: "attached", timeout: 20000 });
+  await page.waitForFunction(() => document.querySelector("#splash")?.dataset.done === "1", null, { timeout: 10000 });
+  assert.match(await page.textContent("#ver"), /^v\d+\.\d+\.\d+/);
+});
+
+await step("uses the bundled fonts, not a system fallback", async () => {
+  const ok = await page.evaluate(async () => { await document.fonts.ready; return document.fonts.check('16px "Atkinson Next"'); });
+  assert.equal(ok, true);
+});
+
+await step("the worked example (the real failed protocol) fails", async () => {
+  await page.click("#demoBtn");
+  await page.waitForFunction(() => /FAIL/.test(document.querySelector("#verdict").className), null, { timeout: 10000 });
+  await page.waitForTimeout(1500);
+  await shot("01-check-fail");
+});
+
+await step("shows what to change so it forms", async () => {
+  const txt = await page.textContent("#fixes");
+  assert.match(txt, /What to change so it forms/);
+});
+
+await step("accessibility: check screen", () => axe("check"));
+
+await step("downloads a PDF report", async () => {
+  const fp = path.join(TMP, "report.pdf");
+  await answerSaveDialog(fp);
+  await page.click("#pdfBtn");
+  await page.waitForFunction(() => document.querySelector("#pdfBtn").textContent.includes("Saved"), null, { timeout: 20000 });
+  const head = fs.readFileSync(fp).subarray(0, 5).toString();
+  assert.equal(head, "%PDF-");
+});
+
+await step("saves a password-protected project", async () => {
+  const fp = path.join(TMP, "locked.nanocheck");
+  await answerSaveDialog(fp);
+  await page.click("#projSaveBtn");
+  await page.waitForSelector("#pwDlg[open]");
+  await page.fill("#pw1", "short");
+  await page.fill("#pw2", "short");
+  await page.click("#pwOk");
+  assert.match(await page.textContent("#pwErr"), /at least 8/);
+  await page.fill("#pw1", "lab-secret-42");
+  await page.fill("#pw2", "lab-secret-42");
+  await shot("02-password-dialog");
+  await page.click("#pwOk");
+  await page.waitForFunction(() => document.querySelector("#projSaveBtn").textContent.includes("password"), null, { timeout: 15000 });
+  const raw = fs.readFileSync(fp, "utf8");
+  assert.ok(raw.includes('"encrypted": true'));
+  assert.ok(!raw.includes("Span 60"), "recipe must not be readable in the file");
+});
+
+await step("refuses the wrong password, opens with the right one", async () => {
+  await page.click("#clearBtn");
+  await answerOpenDialog(path.join(TMP, "locked.nanocheck"));
+  await page.click("#projOpenBtn");
+  await page.waitForSelector("#pwDlg[open]");
+  await page.fill("#pw1", "not-the-password");
+  await page.click("#pwOk");
+  await page.waitForSelector("#pwDlg[open]", { timeout: 15000 });
+  assert.match(await page.textContent("#errors"), /password does not open/);
+  await page.fill("#pw1", "lab-secret-42");
+  await page.click("#pwOk");
+  await page.waitForFunction(() => /FAIL/.test(document.querySelector("#verdict").className), null, { timeout: 15000 });
+  const span = await page.inputValue('[data-k="amount"][data-i="1"]');
+  assert.equal(span, "8");
+});
+
+await step("Ask Claude is hidden until turned on", async () => {
+  assert.equal(await page.isVisible("#ask"), false);
+});
+
+await step("settings page saves a key without showing it again", async () => {
+  await go("settings");
+  await page.check("#clEnabled");
+  await page.fill("#clKey", "sk-ant-api03-" + "x".repeat(40));
+  await page.click("#clSave");
+  await page.waitForSelector("#clMsg .okline");
+  assert.equal(await page.inputValue("#clKey"), "");
+  await shot("03-settings");
+  await axe("settings");
+  const stored = fs.readFileSync(path.join(TMP, "NanoCheck", "claude.json"), "utf8");
+  assert.ok(!stored.includes("sk-ant-api03"), "key must not be stored in plain text");
+});
+
+await step("Ask Claude explains the result (network answered by the test)", async () => {
+  await app.evaluate(() => {
+    globalThis.fetch = async (url, init) => {
+      const body = JSON.parse(init.body);
+      globalThis.__lastClaude = body;
+      return { ok: true, status: 200, json: async () => ({ model: body.model,
+        content: [{ type: "text", text: "Your edge activator is far above the range that formed.\n\nCut the Tween 80 first." }] }) };
+    };
+  });
+  await go("check");
+  await page.waitForSelector("#ask:not([hidden])");
+  await page.fill("#askQ", "Why did it fail?");
+  await page.click("#askBtn");
+  await page.waitForSelector("#askOut p");
+  assert.match(await page.textContent("#askOut"), /edge activator/);
+  const sent = await app.evaluate(() => globalThis.__lastClaude);
+  assert.match(sent.messages[0].content, /NanoCheck verdict: FAIL/);
+  assert.ok(!JSON.stringify(sent).includes("sk-ant"), "the key belongs in a header, never the body");
+  await page.locator("#ask").scrollIntoViewIfNeeded();
+  await shot("04-ask-claude");
+});
+
+for (const name of ["materials", "chemistry", "methods", "data", "library", "reference"]) {
+  await step(`page: ${name}`, async () => {
+    await go(name);
+    await page.waitForTimeout(400);
+    await shot("10-" + name);
+    await axe(name);
+  });
+}
+
+await step("security: cannot navigate away from the app", async () => {
+  await go("check");
+  const before = page.url();
+  await page.evaluate(() => { window.location.href = "https://example.com/"; });
+  await page.waitForTimeout(800);
+  assert.equal(page.url(), before);
+});
+
+await step("security: cannot open new windows", async () => {
+  await page.evaluate(() => window.open("https://example.com/"));
+  await page.waitForTimeout(600);
+  assert.equal((await app.windows()).length, 1);
+});
+
+await step("security: renderer has no Node access", async () => {
+  const t = await page.evaluate(() => [typeof require, typeof module, typeof (globalThis.process && globalThis.process.versions && globalThis.process.versions.node)].join("/"));
+  assert.equal(t, "undefined/undefined/undefined");
+});
+
+await step("no JavaScript errors were thrown", async () => {
+  assert.deepEqual(errors, []);
+});
+
+await app.close();
+
+const serious = a11y.filter(v => v.impact === "serious" || v.impact === "critical");
+console.log(`\naccessibility: ${a11y.length} issue types found, ${serious.length} serious or critical`);
+for (const v of a11y) console.log(`  [${v.impact}] ${v.page}: ${v.id} (${v.nodes}) ${v.help}`);
+
+const failed = results.filter(r => !r.ok);
+console.log(`\n${results.length - failed.length} of ${results.length} steps passed. Screenshots in e2e/screenshots/`);
+fs.writeFileSync(path.join(SHOTS, "report.json"), JSON.stringify({ results, a11y }, null, 1));
+process.exit(failed.length || serious.length ? 1 : 0);

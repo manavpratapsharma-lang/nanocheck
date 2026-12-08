@@ -86,3 +86,17 @@ npm run build:win:installer  # NSIS installer, must be run on Windows
 No dependencies in `app/engine.js`. The Content Security Policy forbids inline
 styles and inline scripts, so put styles in `app/styles.css` as classes. Run the
 application after any change and check the console is clean.
+
+## Changing the code
+
+Run these before opening a pull request. CI runs the same checks and will refuse
+the change if any fail.
+
+1. `npm run lint`
+2. `npm test` (the known-bad spanlastic protocol must still FAIL and the corrected
+   one must still PASS; never edit that test to make a change pass)
+3. `npm run security`
+4. `npm run e2e`, then look at the screenshots in `e2e/screenshots/`
+
+Interface text should be plain language, say what happens, and never put text from
+outside the app into `innerHTML`.

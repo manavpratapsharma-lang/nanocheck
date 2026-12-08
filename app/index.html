@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>NanoCheck</title>
+<link rel="stylesheet" href="assets.css">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -30,6 +31,7 @@
     <button data-go="data">Data</button>
     <button data-go="library">Library</button>
     <button data-go="reference">Reference</button>
+    <button data-go="settings">Settings</button>
   </nav>
   <div id="ver"></div>
 </div>
@@ -40,18 +42,20 @@
   <div class="cols">
     <div class="panel">
       <h2>Recipe</h2>
-      <label class="f">Carrier class</label>
+      <label class="f" for="classSel">Carrier class</label>
       <select id="classSel" class="mb4"></select>
       <div id="classNote" class="note"></div>
       <div id="components"></div>
       <div class="sect">Process</div>
       <div id="process"></div>
       <div class="btnrow">
-        <button class="btn run" id="runBtn">Run check</button>
-        <button class="btn" id="saveBtn">Save to library</button>
-        <button class="btn" id="demoBtn">Load worked example</button>
-        <button class="btn" id="pdfBtn">Download PDF report</button>
-        <button class="btn" id="clearBtn">Clear</button>
+        <button class="btn run" id="runBtn" data-icon="play">Run check</button>
+        <button class="btn" id="saveBtn" data-icon="bookmark-plus">Save to library</button>
+        <button class="btn" id="demoBtn" data-icon="flask-conical">Load worked example</button>
+        <button class="btn" id="pdfBtn" data-icon="file-down">Download PDF report</button>
+        <button class="btn" id="projSaveBtn" data-icon="save">Save project</button>
+        <button class="btn" id="projOpenBtn" data-icon="folder-open">Open project</button>
+        <button class="btn" id="clearBtn" data-icon="eraser">Clear</button>
       </div>
     </div>
 
@@ -71,6 +75,14 @@
         </table>
         <div id="rules"></div>
         <div id="fixes"></div>
+        <div id="ask" hidden>
+          <div class="askhd">Ask Claude about this result</div>
+          <p class="asksub">Sends this recipe and its result to Anthropic. The verdict above does not change.</p>
+          <label class="f" for="askQ">Your question (optional)</label>
+          <textarea id="askQ" rows="2" maxlength="1000" placeholder="For example: why does the edge activator matter so much?"></textarea>
+          <div class="btnrow"><button class="btn" id="askBtn" data-icon="sparkles">Explain this result</button></div>
+          <div id="askOut" aria-live="polite"></div>
+        </div>
         <div class="foot" id="conv"></div>
       </div>
     </div>
@@ -89,6 +101,43 @@
 <section class="page" data-page="reference">
   <div class="ref" id="refBody"></div>
 </section>
+
+<section class="page" data-page="settings">
+  <div class="panel setpanel">
+    <h2>Ask Claude</h2>
+    <p class="setlead">NanoCheck runs fully offline. If you turn this on, a button under each result asks Claude to explain it in plain language. Nothing is sent until you press that button, and then only the recipe and its result. You need your own Anthropic API key, and Anthropic charges that key for each answer.</p>
+    <label class="chk"><input type="checkbox" id="clEnabled"> Turn on Ask Claude</label>
+    <label class="f" for="clModel">Model</label>
+    <select id="clModel"></select>
+    <label class="f" for="clKey">Anthropic API key</label>
+    <input type="password" id="clKey" autocomplete="off" spellcheck="false" placeholder="sk-ant-...">
+    <div id="clKeyState" class="note"></div>
+    <div class="btnrow">
+      <button class="btn run" id="clSave" data-icon="save">Save</button>
+      <button class="btn" id="clRemove">Remove key</button>
+      <button class="btn" id="clGetKey">Get a key</button>
+    </div>
+    <div id="clMsg" aria-live="polite"></div>
+  </div>
+</section>
+
+<dialog id="pwDlg" aria-labelledby="pwTitle">
+  <form method="dialog" id="pwForm">
+    <h3 id="pwTitle">Protect this project</h3>
+    <p id="pwText">Leave both boxes empty to save without a password.</p>
+    <label class="f" for="pw1">Password</label>
+    <input type="password" id="pw1" autocomplete="new-password">
+    <div id="pw2wrap">
+      <label class="f" for="pw2">Type it again</label>
+      <input type="password" id="pw2" autocomplete="new-password">
+    </div>
+    <div id="pwErr" class="err" hidden></div>
+    <div class="btnrow">
+      <button class="btn run" value="ok" id="pwOk">Save</button>
+      <button class="btn" value="cancel" id="pwCancel" formnovalidate>Cancel</button>
+    </div>
+  </form>
+</dialog>
 
 </main>
 </div>

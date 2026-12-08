@@ -22,6 +22,7 @@ document.querySelectorAll("nav button").forEach(b => b.addEventListener("click",
   if (go === "chemistry") renderChemistry();
   if (go === "methods") renderMethods();
   if (go === "data") renderData();
+  if (go === "settings") renderSettings();
 }));
 
 /* ---------- form building ---------- */
@@ -36,16 +37,16 @@ function buildForm() {
     const row = el("div", { class: "trio" });
     let nameEl;
     if (c.options && c.options.length) {
-      nameEl = el("select", { "data-k": "name", "data-i": i });
+      nameEl = el("select", { "data-k": "name", "data-i": i, "aria-label": c.label + " material" });
       c.options.forEach(o => nameEl.appendChild(el("option", { text: o })));
     } else {
-      nameEl = el("input", { "data-k": "name", "data-i": i, type: "text",
+      nameEl = el("input", { "data-k": "name", "data-i": i, type: "text", "aria-label": c.label + " name",
         placeholder: c.role === "drug" ? "start typing a drug name" : "material name",
         value: "", autocomplete: "off" });
       if (c.role === "drug") attachDrugSearch(nameEl);
     }
-    const amt = el("input", { "data-k": "amount", "data-i": i, type: "number", step: "any", placeholder: "0" });
-    const unit = el("select", { "data-k": "unit", "data-i": i });
+    const amt = el("input", { "data-k": "amount", "data-i": i, type: "number", step: "any", placeholder: "0", "aria-label": c.label + " amount" });
+    const unit = el("select", { "data-k": "unit", "data-i": i, "aria-label": c.label + " unit" });
     UNITS.forEach(u => unit.appendChild(el("option", { text: u })));
     row.append(nameEl, amt, unit); cbox.appendChild(row);
   });
@@ -56,7 +57,7 @@ function buildForm() {
   const mdef = (CLS.process || []).find(p => p.type === "method");
   if (mdef && (CLS.methods || []).length) {
     pbox0.appendChild(el("label", { class: "f", text: mdef.label }));
-    const msel = el("select", { "data-p": "method", class: "methodbox" });
+    const msel = el("select", { "data-p": "method", class: "methodbox", "aria-label": "Method of preparation" });
     CLS.methods.forEach(m => msel.appendChild(el("option", { value: m.id, text: m.label })));
     pbox0.appendChild(msel);
     const mnote = el("div", { class: "methodnote" });
@@ -84,7 +85,7 @@ function buildForm() {
     nums.slice(i, i + 2).forEach(p => {
       const w = el("div");
       w.appendChild(el("label", { class: "f", text: p.label + (p.unit ? ` (${p.unit})` : "") }));
-      w.appendChild(el("input", { "data-p": p.id, type: "number", step: "any", placeholder: p.required ? "required" : "optional" }));
+      w.appendChild(el("input", { "data-p": p.id, type: "number", step: "any", placeholder: p.required ? "required" : "optional", "aria-label": p.label + (p.unit ? " (" + p.unit + ")" : "") }));
       duo.appendChild(w);
     });
     pbox.appendChild(duo);
@@ -630,7 +631,6 @@ function run() {
 
   const tb = $("#rows"); tb.innerHTML = "";
   r.results.forEach(x => {
-    const e = x.envelope || {};
     const tdName = el("td");
     tdName.appendChild(el("span", { class: "lab", text: x.label }));
     if (x.inherited) tdName.appendChild(el("span", { class: "inh", text: "INHERITED" }));
@@ -889,6 +889,177 @@ function loadDemo() {
   }, 30);
 }
 
+
+/* ---------- projects (.nanocheck files) ---------- */
+// Put a saved recipe back into the form, whatever class it belongs to.
+function applyRecipe(classId, recipe) {
+  const sel = $("#classSel");
+  if (!CFG.classes.find(c => c.id === classId)) return "This project uses a carrier class this version does not have.";
+  if (CLS.id !== classId) { sel.value = classId; CLS = CFG.classes.find(c => c.id === classId); $("#classNote").textContent = CLS.notes || ""; buildForm(); }
+  const used = new Set();
+  (recipe.components || []).forEach(rc => {
+    const i = (CLS.components || []).findIndex((c, k) => !used.has(k) && c.role === rc.role);
+    if (i < 0) return;
+    used.add(i);
+    const n = $(`[data-k="name"][data-i="${i}"]`); if (n) n.value = rc.name ?? "";
+    const a = $(`[data-k="amount"][data-i="${i}"]`); if (a) a.value = rc.amount ?? "";
+    const u = $(`[data-k="unit"][data-i="${i}"]`); if (u && rc.unit) u.value = rc.unit;
+  });
+  Object.entries(recipe.process || {}).forEach(([k, v]) => {
+    const n = $(`[data-p="${k}"]`); if (!n) return;
+    if (n.type === "checkbox") n.checked = !!v; else n.value = v ?? "";
+    if (n.tagName === "SELECT") n.dispatchEvent(new Event("change"));
+  });
+  run();
+  return null;
+}
+
+// One small dialog serves both saving (two boxes) and opening (one box).
+function askPassword(mode) {
+  const dlg = $("#pwDlg"), p1 = $("#pw1"), p2 = $("#pw2"), err = $("#pwErr");
+  const saving = mode === "save";
+  $("#pwTitle").textContent = saving ? "Protect this project" : "This project is locked";
+  $("#pwText").textContent = saving
+    ? "Leave both boxes empty to save without a password. If you set one and forget it, the project cannot be recovered."
+    : "Type the password that was used when it was saved.";
+  $("#pw2wrap").hidden = !saving;
+  $("#pwOk").textContent = saving ? "Save" : "Open";
+  p1.value = ""; p2.value = ""; err.hidden = true;
+  return new Promise(resolve => {
+    const onOk = e => {
+      if (saving && p1.value !== p2.value) {
+        e.preventDefault(); err.textContent = "The two passwords do not match."; err.hidden = false; p2.focus(); return;
+      }
+      if (saving && p1.value && p1.value.length < 8) {
+        e.preventDefault(); err.textContent = "Use at least 8 characters, or leave both boxes empty."; err.hidden = false; p1.focus(); return;
+      }
+      if (!saving && !p1.value) { e.preventDefault(); err.textContent = "Type the password."; err.hidden = false; return; }
+    };
+    $("#pwOk").addEventListener("click", onOk);
+    dlg.addEventListener("close", () => {
+      $("#pwOk").removeEventListener("click", onOk);
+      const v = p1.value; p1.value = ""; p2.value = "";
+      resolve(dlg.returnValue === "ok" ? v : null);
+    }, { once: true });
+    dlg.returnValue = "";
+    dlg.showModal(); p1.focus();
+  });
+}
+
+function showError(text) {
+  const n = el("div", { class: "err", role: "alert", text });
+  $("#errors").appendChild(n);
+  setTimeout(() => n.remove(), 7000);
+}
+
+function flash(btn, text, ms = 2400) {
+  const was = btn.dataset.label || btn.textContent;
+  btn.dataset.label = was; btn.textContent = text;
+  setTimeout(() => { btn.textContent = was; }, ms);
+}
+
+async function saveProject() {
+  const btn = $("#projSaveBtn");
+  const password = await askPassword("save");
+  if (password === null) return;
+  const recipe = readRecipe();
+  const stamp = new Date().toISOString().slice(0, 10);
+  const res = await window.api.projectSave({
+    project: { class_id: CLS.id, recipe, saved_at: new Date().toISOString(),
+               verdict_when_saved: lastResult && lastResult.r ? lastResult.r.verdict : null },
+    password: password || null,
+    suggested: `${CLS.id}-${stamp}.nanocheck`
+  });
+  if (res.ok) flash(btn, res.locked ? "Saved with password" : "Saved");
+  else if (!res.cancelled) flash(btn, "Could not save", 3200);
+}
+
+async function openProject() {
+  const btn = $("#projOpenBtn");
+  const pick = await window.api.projectPick();
+  if (!pick.ok) { if (!pick.cancelled) showError(pick.error); return; }
+  let res, password = null;
+  for (let attempt = 0; attempt < 5; attempt++) {
+    if (pick.locked) {
+      password = await askPassword("open");
+      if (password === null) return;
+    }
+    res = await window.api.projectOpen({ password });
+    if (res.ok || !res.wrongPassword) break;
+    showError("That password does not open this project. Try again.");
+  }
+  if (!res || !res.ok) { if (res) showError(res.error); return; }
+  const problem = applyRecipe(res.project.class_id, res.project.recipe || {});
+  if (problem) showError(problem); else flash(btn, "Opened " + res.name);
+}
+
+/* ---------- Ask Claude (optional, off by default) ---------- */
+let CLAUDE = { enabled: false };
+
+async function refreshClaude() {
+  try { CLAUDE = await window.api.claudeStatus(); } catch { CLAUDE = { enabled: false }; }
+  $("#ask").hidden = !(CLAUDE.enabled && CLAUDE.hasKey);
+}
+
+function claudeContext() {
+  const { r, recipe, sg } = lastResult;
+  const round = (v, dp) => (Number.isFinite(v) ? Number(v.toFixed(dp ?? 2)) : null);
+  const method = (CLS.methods || []).find(m => m.id === (recipe.process || {}).method);
+  return {
+    classLabel: CLS.label,
+    method: method ? method.label : null,
+    components: recipe.components,
+    process: Object.fromEntries(Object.entries(recipe.process || {}).filter(([k]) => k !== "method")),
+    drug: r.drugInfo ? { alogp: r.drugInfo.alogp, mw: r.drugInfo.mw } : null,
+    verdict: r.verdict,
+    results: r.results.map(x => ({
+      label: x.label, unit: x.unit, flag: x.flag, tier: x.tier, n_papers: x.n_papers,
+      value: round(x.value, x.dp), p5: (x.envelope || {}).p5, p95: (x.envelope || {}).p95
+    })),
+    rules: (r.rules || []).map(x => ({ flag: x.flag, message: x.label })),
+    steps: sg && sg.steps ? sg.steps.map(s => ({ label: s.label, name: s.name, from: s.from, to: s.to })) : []
+  };
+}
+
+async function askClaude() {
+  if (!lastResult || !lastResult.r) return;
+  const out = $("#askOut"), btn = $("#askBtn");
+  btn.disabled = true; btn.textContent = "Asking Claude…";
+  out.innerHTML = "";
+  try {
+    const res = await window.api.claudeAsk({ ctx: claudeContext(), question: $("#askQ").value });
+    if (!res.ok) { out.appendChild(el("div", { class: "err", text: res.error })); return; }
+    // Plain text only: the answer is never treated as HTML.
+    res.text.split(/\n{2,}/).forEach(par => out.appendChild(el("p", { text: par.trim() })));
+    out.appendChild(el("div", { class: "askfoot",
+      text: "Written by " + ((CLAUDE.models || {})[res.model] || res.model).replace(/ \(.*\)$/, "") + ". It explains NanoCheck's result and can be wrong. The verdict comes from the published data, not from Claude." }));
+  } finally {
+    btn.disabled = false; btn.textContent = "Explain this result";
+  }
+}
+
+async function renderSettings() {
+  await refreshClaude();
+  const sel = $("#clModel");
+  if (!sel.options.length) Object.entries(CLAUDE.models || {}).forEach(([id, label]) => sel.appendChild(el("option", { value: id, text: label })));
+  sel.value = CLAUDE.model;
+  $("#clEnabled").checked = !!CLAUDE.enabled;
+  $("#clKey").value = "";
+  $("#clKeyState").textContent = CLAUDE.hasKey
+    ? (CLAUDE.keyStoredSecurely ? "A key is saved, encrypted by Windows for your user account." : "A key is held for this session only. It will be forgotten when NanoCheck closes.")
+    : (CLAUDE.secureStorage ? "No key saved yet." : "No key saved. This computer cannot encrypt it, so a key you add is kept only until NanoCheck closes.");
+  $("#clMsg").innerHTML = "";
+}
+
+async function saveClaude(removeKey) {
+  const res = await window.api.claudeSave({
+    enabled: $("#clEnabled").checked, model: $("#clModel").value,
+    key: removeKey ? null : $("#clKey").value || null, removeKey: !!removeKey
+  });
+  await renderSettings();
+  $("#clMsg").appendChild(el("div", { class: res.ok ? "okline" : "err", text: res.ok ? (removeKey ? "Key removed." : "Saved.") : res.error }));
+}
+
 /* ---------- boot ---------- */
 (async function boot() {
   const sp = $("#splash");
@@ -941,4 +1112,11 @@ function loadDemo() {
   });
   $("#demoBtn").addEventListener("click", loadDemo);
   $("#clearBtn").addEventListener("click", () => { buildForm(); run(); });
+  $("#projSaveBtn").addEventListener("click", saveProject);
+  $("#projOpenBtn").addEventListener("click", openProject);
+  $("#askBtn").addEventListener("click", askClaude);
+  $("#clSave").addEventListener("click", () => saveClaude(false));
+  $("#clRemove").addEventListener("click", () => saveClaude(true));
+  $("#clGetKey").addEventListener("click", () => window.api.openExternal("https://console.anthropic.com/settings/keys"));
+  refreshClaude();
 })();

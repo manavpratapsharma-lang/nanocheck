@@ -99,10 +99,61 @@ classes/*.json    one file per carrier class: components, process inputs,
                   derived parameters, envelopes, tiers, sources
 data/materials.json   HLB, density, melting point, phase transition temperature
 app/engine.js     pure JavaScript, no dependencies, no network
+app/main.js       window, files and security settings
+app/renderer.js   the interface
 ```
 
 Adding a carrier class means writing a JSON file. It does not mean writing code.
 The schema is documented in `classes/_README.md`.
+
+## Privacy and security
+
+NanoCheck makes no network connections. Your recipes stay on your computer.
+
+Saved projects (`.nanocheck` files) can be locked with a password. Locked files use
+AES-256-GCM with a key derived from the password by scrypt, so the recipe cannot be
+read without the password and a damaged or edited file is detected. There is no
+password recovery: a forgotten password means the project cannot be opened.
+
+The app runs with Electron's security settings on: sandboxed pages, context
+isolation, no Node.js in the interface, a strict content security policy, no
+navigation away from the app and links only to a fixed list of reference sites.
+Every change is checked by unit tests, an end-to-end test of the real app with
+accessibility checks, the Electronegativity scanner and GitHub CodeQL.
+
+### Ask Claude (optional, off by default)
+
+Settings has an optional Ask Claude feature that explains a result in plain
+language. It needs your own Anthropic API key, which is stored encrypted by Windows
+for your user account. Nothing is sent until you press "Explain this result", and
+then only the recipe and its result go to Anthropic. Claude explains the verdict;
+it does not change it.
+
+### Checking your download
+
+Each release lists SHA-256 checksums in `SHA256SUMS.txt` and carries a GitHub build
+attestation showing which commit built each file. On Windows, in PowerShell:
+
+```
+Get-FileHash ".\NanoCheck Setup 0.6.0.exe" -Algorithm SHA256
+```
+
+The result must match the line for that file in `SHA256SUMS.txt`. With the GitHub
+CLI you can also run `gh attestation verify <file> --repo manavpratapsharma-lang/nanocheck`.
+
+The binaries are not code signed, so Windows SmartScreen may warn on first run.
+Choose "More info" and then "Run anyway" once you have checked the checksum.
+
+## Development
+
+```
+npm install
+npm start               run the app
+npm test                unit tests
+npm run lint            lint
+npm run security        Electron security scan
+npm run e2e             end-to-end test with screenshots and accessibility checks
+```
 
 ## Contributing data
 

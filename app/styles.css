@@ -2,9 +2,10 @@
    Visual direction: a lab instrument readout on ruled notebook paper.
    The product is "where does your value sit against the band of what has
    worked", so the horizontal band with a marker on it is the hero and
-   everything else stays quiet. Type is Corbel, which ships on every Windows
-   machine, is humanist enough to read as friendly, and is not the Segoe UI
-   default. Numeric readouts are Consolas so columns of figures align. */
+   everything else stays quiet. Type is Atkinson Hyperlegible Next, bundled in
+   app/fonts so it looks the same offline on any machine, chosen because it
+   keeps look-alike characters apart in a screen full of numbers. Numeric
+   readouts use its mono sibling so columns of figures align. */
 
 :root {
   --paper:   #F4F6F5;
@@ -13,16 +14,16 @@
   --rule:    #CFD8D3;
   --ink:     #1B2A24;
   --ink-soft:#5A6B63;
-  --ink-faint:#8A978F;
+  --ink-faint:#636C66;
 
-  --pass:    #0E7C66;  --pass-bg:  #E3F0EC;  --pass-band: #AFD8CC;
-  --note:    #5B6E86;  --note-bg:  #E9EDF2;  --note-band: #C2CEDB;
-  --caut:    #A8700C;  --caut-bg:  #F7EEDC;  --caut-band: #E4CB9B;
+  --pass:    #0D7761;  --pass-bg:  #E3F0EC;  --pass-band: #AFD8CC;
+  --note:    #596B83;  --note-bg:  #E9EDF2;  --note-band: #C2CEDB;
+  --caut:    #90600A;  --caut-bg:  #F7EEDC;  --caut-band: #E4CB9B;
   --fail:    #9C2B1B;  --fail-bg:  #F7E6E3;  --fail-band: #E2B3AB;
-  --none:    #7D8A83;  --none-bg:  #ECEFED;  --none-band: #D5DBD8;
+  --none:    #616B66;  --none-bg:  #ECEFED;  --none-band: #D5DBD8;
 
-  --sans: Corbel, "Segoe UI", system-ui, sans-serif;
-  --mono: Consolas, "Cascadia Mono", ui-monospace, monospace;
+  --sans: "Atkinson Next", Corbel, "Segoe UI", system-ui, sans-serif;
+  --mono: "Atkinson Mono", Consolas, "Cascadia Mono", ui-monospace, monospace;
 
   --step: 190ms;
 }
@@ -30,7 +31,7 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --paper:#141917; --paper-2:#1A211E; --grid:#222A27; --rule:#2E3833;
-    --ink:#E4EAE7; --ink-soft:#9AA8A1; --ink-faint:#6C7A73;
+    --ink:#E4EAE7; --ink-soft:#9AA8A1; --ink-faint:#86918C;
     --pass:#5FC2A6; --pass-bg:#14271F; --pass-band:#2E5A4B;
     --note:#92A8C2; --note-bg:#1A2029; --note-band:#39485A;
     --caut-band:#5A4620;
@@ -452,3 +453,27 @@ table.browse tr:hover td { background: var(--paper); }
 .ta-row:hover, .ta-row.on { background: var(--pass-bg); }
 .ta-n { display: block; font-size: 13.5px; }
 .ta-p { display: block; font: 11px var(--mono); color: var(--ink-faint); }
+
+/* ---------- projects, settings, Ask Claude ---------- */
+#ask { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--rule); }
+.askhd { font-weight: 700; font-size: 15px; }
+.asksub, .setlead { color: var(--ink-soft); font-size: 13.5px; line-height: 1.5; margin: 4px 0 10px; max-width: 70ch; }
+#ask textarea, .setpanel input[type="password"], .setpanel select {
+  width: 100%; box-sizing: border-box; font: inherit; font-size: 14px; color: var(--ink);
+  background: var(--paper-2); border: 1px solid var(--rule); border-radius: 6px; padding: 8px 10px;
+}
+#ask textarea { resize: vertical; min-height: 54px; }
+#askOut p { line-height: 1.6; margin: 10px 0; max-width: 72ch; }
+.askfoot { color: var(--ink-faint); font-size: 12.5px; margin-top: 8px; }
+.setpanel { max-width: 640px; }
+.setpanel .f { margin-top: 14px; display: block; }
+.chk { display: flex; gap: 8px; align-items: center; margin-top: 10px; font-weight: 600; }
+.okline { color: var(--pass); margin-top: 10px; font-weight: 600; }
+#pwDlg { border: 1px solid var(--rule); border-radius: 10px; padding: 22px 24px; background: var(--paper-2); color: var(--ink); width: min(420px, 90vw); }
+#pwDlg::backdrop { background: rgba(10, 20, 16, .45); }
+#pwDlg h3 { margin: 0 0 6px; }
+#pwDlg p { color: var(--ink-soft); font-size: 13.5px; line-height: 1.5; margin: 0 0 10px; }
+#pwDlg input { width: 100%; box-sizing: border-box; font: inherit; padding: 8px 10px; border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); color: var(--ink); }
+#pwDlg .f { display: block; margin-top: 10px; }
+#pwDlg .err { margin-top: 10px; }
+:focus-visible { outline: 2px solid var(--pass); outline-offset: 2px; }

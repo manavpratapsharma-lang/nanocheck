@@ -6,5 +6,11 @@ contextBridge.exposeInMainWorld("api", {
   exportRecords: a   => ipcRenderer.invoke("export", a),
   exportPdf:     p   => ipcRenderer.invoke("export-pdf", p),
   importRecords: ()  => ipcRenderer.invoke("import"),
-  openExternal:  u   => ipcRenderer.invoke("open-external", u)
+  openExternal:  u   => ipcRenderer.invoke("open-external", u),
+  projectSave:   a   => ipcRenderer.invoke("project-save", a),
+  projectPick:   ()  => ipcRenderer.invoke("project-pick"),
+  projectOpen:   a   => ipcRenderer.invoke("project-open", a),
+  claudeStatus:  ()  => ipcRenderer.invoke("claude-status"),
+  claudeSave:    o   => ipcRenderer.invoke("claude-save", o),
+  claudeAsk:     a   => ipcRenderer.invoke("claude-ask", a)
 });
