@@ -161,7 +161,7 @@ function attachDrugSearch(input) {
       const row = el("div", { class: "ta-row" + (i === active ? " on" : "") }, [
         el("span", { class: "ta-n", text: h.via ? h.via + "  \u2192  " + h.key : h.key }),
         el("span", { class: "ta-p", text: "logP " + d.alogp + "  \u00b7  " + Math.round(d.mw) + " g/mol" +
-          (d.phase === 4 ? "  \u00b7  approved" : "") })]);
+          "  \u00b7  " + drugStatus(d) })]);
       row.addEventListener("mousedown", e => { e.preventDefault(); input.value = h.key; close(); run(); });
       box.appendChild(row);
     });
@@ -261,7 +261,7 @@ function renderChemistry() {
         el("td", { class: "n", text: String(d.hbd) }),
         el("td", { class: "n", text: String(d.hba) }),
         el("td", { class: "n", text: String(d.ro5_violations) }),
-        el("td", { class: "muted", text: d.phase === 4 ? "approved" : (d.phase ? "phase " + d.phase : "\u2014") }),
+        el("td", { class: "muted", title: d.atc ? "WHO ATC " + d.atc : "", text: drugStatus(d) }),
         last]));
     });
   };
@@ -889,6 +889,18 @@ function loadDemo() {
   }, 30);
 }
 
+
+// How to describe a drug's status. ChEMBL's clinical phase mostly tracks US and
+// EU approvals, so drugs licensed only in India, Japan, China or Korea sit at
+// phase 2 or 3 there even though they are sold in pharmacies. A WHO ATC code is
+// assigned to substances with medicinal products on the market, so it is a
+// better signal for those drugs than the phase alone. It is not proof of
+// approval in any one country, and the wording says so.
+function drugStatus(d) {
+  if (d.phase === 4) return "approved";
+  if (d.atc) return "marketed outside the US";
+  return d.phase ? "phase " + d.phase : "\u2014";
+}
 
 /* ---------- projects (.nanocheck files) ---------- */
 // Put a saved recipe back into the form, whatever class it belongs to.

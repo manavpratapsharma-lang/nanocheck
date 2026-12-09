@@ -13,7 +13,8 @@
     "lint": "eslint .",
     "vendor": "node scripts/vendor-assets.js",
     "e2e": "node e2e/app.e2e.mjs",
-    "security": "node scripts/security-scan.js"
+    "security": "node scripts/security-scan.js",
+    "add-drugs": "python3 scripts/add-drugs.py"
   },
   "author": "",
   "license": "GPL-3.0-or-later",

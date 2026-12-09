@@ -109,6 +109,30 @@ describe("drug database", () => {
     it(`resolves "${q}" to ${want}`, () => expect(resolveDrug(q, h.drugs)?.name).toBe(want));
   }
 
+  it("covers drugs approved outside the United States", () => {
+    // The base list came from an FDA-approved library, which silently dropped
+    // drugs licensed only in India, Japan, China or Korea. An Indian researcher
+    // checking a cilnidipine recipe used to get nothing back.
+    const missing = ["Cilnidipine", "Azelnidipine", "Efonidipine", "Benidipine", "Aranidipine",
+      "Teneligliptin", "Fimasartan", "Itopride", "Doxofylline", "Eperisone", "Ormeloxifene"]
+      .filter(n => !resolveDrug(n, h.drugs));
+    expect(missing).toEqual([]);
+  });
+
+  it("resolves brand and local names for them", () => {
+    expect(resolveDrug("Atelec", h.drugs)?.name).toBe("Cilnidipine");
+    expect(resolveDrug("Coniel", h.drugs)?.name).toBe("Benidipine");
+    expect(resolveDrug("Centchroman", h.drugs)?.name).toBe("Ormeloxifene");
+  });
+
+  it("carries no stray development codes in drug names", () => {
+    // ChEMBL's preferred name for manidipine is "Manidipine 6300".
+    const stray = Object.keys(h.drugs.drugs).filter(k => /^[A-Z][a-z]+ \d{3,}$/.test(k));
+    expect(stray).toEqual([]);
+    expect(resolveDrug("Manidipine", h.drugs)).toBeTruthy();
+    expect(resolveDrug("Manidipine 6300", h.drugs)?.name).toBe("Manidipine");
+  });
+
   it("every synonym points at a drug that exists", () => {
     const broken = Object.entries(h.drugs.synonyms || {}).filter(([, t]) => !h.drugs.drugs[t]);
     expect(broken).toEqual([]);
