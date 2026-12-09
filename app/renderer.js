@@ -35,20 +35,27 @@ function buildForm() {
   (CLS.components || []).forEach((c, i) => {
     cbox.appendChild(el("label", { class: "f", text: c.required || /optional/i.test(c.label) ? c.label : c.label + " (optional)" }));
     const row = el("div", { class: "trio" });
-    let nameEl;
-    if (c.options && c.options.length) {
-      nameEl = el("select", { "data-k": "name", "data-i": i, "aria-label": c.label + " material" });
-      c.options.forEach(o => nameEl.appendChild(el("option", { text: o })));
-    } else {
-      nameEl = el("input", { "data-k": "name", "data-i": i, type: "text", "aria-label": c.label + " name",
-        placeholder: c.role === "drug" ? "start typing a drug name" : "material name",
-        value: "", autocomplete: "off" });
-      if (c.role === "drug") attachDrugSearch(nameEl);
-    }
+    // Every material field searches. A dropdown of the class's own options hid
+    // the other 70-odd materials and could not offer anything the user added.
+    const nameEl = el("input", { "data-k": "name", "data-i": i, type: "text",
+      "aria-label": c.label + (c.role === "drug" ? " name" : " material"),
+      placeholder: c.role === "drug" ? "start typing a drug name" : "start typing a material",
+      value: "", autocomplete: "off" });
+    if (c.options && c.options.length) nameEl.dataset.suggest = c.options.join(" | ");
     const amt = el("input", { "data-k": "amount", "data-i": i, type: "number", step: "any", placeholder: "0", "aria-label": c.label + " amount" });
     const unit = el("select", { "data-k": "unit", "data-i": i, "aria-label": c.label + " unit" });
     UNITS.forEach(u => unit.appendChild(el("option", { text: u })));
-    row.append(nameEl, amt, unit); cbox.appendChild(row);
+    // The suggestion list and the "add it" line are positioned against this
+    // wrapper, so they sit under the field instead of landing in the grid as
+    // columns of their own.
+    const nameWrap = el("div", { class: "namewrap" }, nameEl);
+    row.append(nameWrap, amt, unit); cbox.appendChild(row);
+    // Attach only once the field is in the page. The suggestion list is
+    // inserted next to the field with insertAdjacentElement, which silently
+    // does nothing while the field still has no parent, so attaching earlier
+    // left the drug field with no suggestions at all.
+    if (c.role === "drug") attachDrugSearch(nameEl);
+    else attachMaterialSearch(nameEl);
   });
 
   const pbox = $("#process"); pbox.innerHTML = "";
@@ -120,53 +127,81 @@ function readRecipe() {
 
 
 
-/* ---------- drug typeahead ----------
-   5,300 options is far too many for a datalist, so match as the person types
-   and show only the closest few. Names that begin with what was typed come
-   first, because that is almost always what was meant. */
-function drugMatches(q, limit) {
-  const D = (CFG.drugs && CFG.drugs.drugs) || {};
+/* ---------- typeahead ----------
+   Thousands of options are far too many for a dropdown, so match as the person
+   types and show only the closest few. Names that begin with what was typed
+   come first, because that is almost always what was meant. The same widget
+   serves drugs and materials; only the matching and the second line differ. */
+function rankMatches(names, synonyms, q, limit) {
   const s = String(q || "").toLowerCase().trim();
   if (s.length < 2) return [];
-  const SYN = (CFG.drugs && CFG.drugs.synonyms) || {};
   const starts = [], contains = [];
-  for (const k of Object.keys(SYN)) {
-    const l = k.toLowerCase();
-    if (l.startsWith(s) || l.includes(s)) starts.push({ key: SYN[k], via: k });
+  for (const [alias, target] of Object.entries(synonyms || {})) {
+    const l = alias.toLowerCase();
+    if (l.startsWith(s) || l.includes(s)) starts.push({ key: target, via: alias });
   }
-  for (const k of Object.keys(D)) {
+  for (const k of names) {
     const l = k.toLowerCase();
     if (l.startsWith(s)) starts.push({ key: k });
     else if (l.includes(s)) contains.push({ key: k });
     if (starts.length >= limit) break;
   }
   const seen = new Set();
-  return [...starts, ...contains].filter(h => !seen.has(h.key + (h.via || "")) && seen.add(h.key + (h.via || ""))).slice(0, limit);
+  return [...starts, ...contains]
+    .filter(h => !seen.has(h.key + (h.via || "")) && seen.add(h.key + (h.via || "")))
+    .slice(0, limit);
 }
 
-function attachDrugSearch(input) {
+function drugMatches(q, limit) {
+  const D = (CFG.drugs && CFG.drugs.drugs) || {};
+  return rankMatches(Object.keys(D), (CFG.drugs && CFG.drugs.synonyms) || {}, q, limit);
+}
+
+function materialMatches(q, limit) {
+  const M = CFG.materials || {};
+  const syn = {};
+  for (const [name, m] of Object.entries(M)) for (const a of m.aliases || []) syn[a] = name;
+  return rankMatches(Object.keys(M), syn, q, limit);
+}
+
+// What the second line of a suggestion says. For a material it is the numbers
+// the engine will actually use, so a wrong pick is visible before running.
+function materialLine(m) {
+  const bits = [];
+  bits.push(m.hlb == null ? "HLB not on file" : "HLB " + m.hlb);
+  bits.push(m.density == null ? "no density" : m.density + " g/mL");
+  if (m.tc_c != null) bits.push("Tc " + m.tc_c + " °C");
+  else if (m.mp_c != null) bits.push("mp " + m.mp_c + " °C");
+  if (m.state) bits.push(m.state);
+  if (m.user) bits.push("yours");
+  return bits.join("  ·  ");
+}
+
+function attachSearch(input, opts) {
   const box = el("div", { class: "ta" });
   input.insertAdjacentElement("afterend", box);
   let active = -1;
   const close = () => { box.innerHTML = ""; box.removeAttribute("data-on"); active = -1; };
+  const pick = name => { input.value = name; close(); if (opts.onPick) opts.onPick(name); run(); };
   const paint = () => {
-    const hits = drugMatches(input.value, 10);
+    const hits = opts.matches(input.value, 10);
     box.innerHTML = "";
-    if (!hits.length) { close(); return; }
+    if (!hits.length) { close(); if (opts.onMiss) opts.onMiss(input.value, 0); return; }
     box.dataset.on = "1";
-    const D = CFG.drugs.drugs;
     hits.forEach((h, i) => {
-      const d = D[h.key];
-      if (!d) return;
-      const row = el("div", { class: "ta-row" + (i === active ? " on" : "") }, [
-        el("span", { class: "ta-n", text: h.via ? h.via + "  \u2192  " + h.key : h.key }),
-        el("span", { class: "ta-p", text: "logP " + d.alogp + "  \u00b7  " + Math.round(d.mw) + " g/mol" +
-          "  \u00b7  " + drugStatus(d) })]);
-      row.addEventListener("mousedown", e => { e.preventDefault(); input.value = h.key; close(); run(); });
+      const line = opts.line(h.key);
+      if (line == null) return;
+      const row = el("div", { class: "ta-row" + (i === active ? " on" : "") + (h.suggested ? " sug" : "") }, [
+        el("span", { class: "ta-n", text: h.via ? h.via + "  →  " + h.key : h.key }),
+        el("span", { class: "ta-p", text: line })]);
+      row.dataset.key = h.key;
+      row.addEventListener("mousedown", e => { e.preventDefault(); pick(h.key); });
       box.appendChild(row);
     });
+    if (opts.onMiss) opts.onMiss(input.value, hits.length);
   };
   input.addEventListener("input", paint);
+  input.addEventListener("focus", paint);
   input.addEventListener("blur", () => setTimeout(close, 130));
   input.addEventListener("keydown", e => {
     const rows = [...box.children];
@@ -176,9 +211,96 @@ function attachDrugSearch(input) {
       active = (active + (e.key === "ArrowDown" ? 1 : -1) + rows.length) % rows.length;
       rows.forEach((r, i) => r.classList.toggle("on", i === active));
     } else if (e.key === "Enter" && active >= 0) {
-      e.preventDefault(); const t = rows[active].firstChild.textContent; input.value = t.includes('\u2192') ? t.split('\u2192')[1].trim() : t; close(); run();
+      e.preventDefault(); pick(rows[active].dataset.key);
     } else if (e.key === "Escape") close();
   });
+  return { paint, close };
+}
+
+function attachDrugSearch(input) {
+  const D = () => CFG.drugs.drugs;
+  return attachSearch(input, {
+    matches: drugMatches,
+    line: k => {
+      const d = D()[k];
+      return d ? "logP " + d.alogp + "  ·  " + Math.round(d.mw) + " g/mol  ·  " + drugStatus(d) : null;
+    }
+  });
+}
+
+/* A material the app has never heard of must not stop the work. When what has
+   been typed matches nothing, an "add it" line appears under the field; the
+   person enters the HLB and density from the supplier's data sheet and the
+   check runs on their numbers. */
+function attachMaterialSearch(input) {
+  const miss = el("div", { class: "addmat", hidden: true });
+  input.insertAdjacentElement("afterend", miss);
+  const api = attachSearch(input, {
+    // With nothing typed yet, offer the materials this carrier class is
+    // normally built from. They used to be the whole dropdown; now they are a
+    // starting point rather than a limit.
+    matches: (q, limit) => {
+      const typed = String(q || "").trim();
+      if (typed.length < 2 && input.dataset.suggest) {
+        return input.dataset.suggest.split(" | ").filter(n => lookupMaterialName(n))
+          .slice(0, limit).map(n => ({ key: lookupMaterialName(n), suggested: true }));
+      }
+      return materialMatches(q, limit);
+    },
+    line: k => materialLine((CFG.materials || {})[k] || {}),
+    onPick: () => { miss.hidden = true; },
+    // Offer to add a material only when nothing at all matches. While there
+    // are suggestions on screen the right move is to pick one, and an "add it"
+    // line beside them invites a duplicate under a slightly different name.
+    onMiss: (q, hitCount) => {
+      const name = String(q || "").trim();
+      miss.hidden = !name || name.length < 2 || hitCount > 0 || !!lookupMaterialName(name);
+      if (miss.hidden) { miss.innerHTML = ""; return; }
+      if (miss.dataset.for === name) return;
+      miss.dataset.for = name;
+      miss.innerHTML = "";
+      miss.appendChild(el("span", { text: "“" + name + "” is not on the list. " }));
+      const b = el("button", { type: "button", class: "linkbtn", text: "Add it" });
+      b.addEventListener("mousedown", e => { e.preventDefault(); openAddMaterial(name, input); });
+      miss.appendChild(b);
+    }
+  });
+  return api;
+}
+
+// Same matching the engine uses, so the form agrees with the check.
+function lookupMaterialName(name) {
+  const M = CFG.materials || {};
+  if (M[name]) return name;
+  const want = String(name).trim().toLowerCase();
+  for (const [k, v] of Object.entries(M)) {
+    if (k.toLowerCase() === want) return k;
+    if ((v.aliases || []).some(a => a.toLowerCase() === want)) return k;
+  }
+  return null;
+}
+
+async function openAddMaterial(name, input) {
+  const dlg = $("#matDlg");
+  $("#matName").textContent = name;
+  ["matHlb", "matDens", "matTc", "matMp", "matSrc"].forEach(id => { $("#" + id).value = ""; });
+  $("#matState").value = "solid";
+  $("#matErr").hidden = true;
+  dlg.returnValue = "";
+  dlg.showModal();
+  $("#matHlb").focus();
+  await new Promise(res => dlg.addEventListener("close", res, { once: true }));
+  if (dlg.returnValue !== "ok") return;
+  const num = id => { const v = $("#" + id).value.trim(); return v === "" ? null : Number(v); };
+  const res = await window.api.materialsSave({ name, material: {
+    hlb: num("matHlb"), density: num("matDens"), tc_c: num("matTc"), mp_c: num("matMp"),
+    state: $("#matState").value, source: $("#matSrc").value.trim(), aliases: []
+  } });
+  if (!res.ok) { showError(res.error); return; }
+  // Put the new material in front of the engine without a restart.
+  Object.assign(CFG.materials, res.materials);
+  input.value = name;
+  run();
 }
 
 /* ---------- browse sections ---------- */

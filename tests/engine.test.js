@@ -95,6 +95,49 @@ describe("unit conversion", () => {
   });
 });
 
+describe("materials the user adds", () => {
+  // The shipped table will never hold every excipient on sale, so a material
+  // the user supplies has to work exactly like one of ours.
+  const withCustom = extra => ({ ...h.materials, ...extra });
+
+  it("converts a volume using a density the user supplied", () => {
+    const mats = withCustom({ "Lab surfactant X": { hlb: 14, density: 1.05, state: "liquid", aliases: [] } });
+    const r = toMg(mats, "Lab surfactant X", 0.5, "mL");
+    expect(r.mg).toBeCloseTo(525, 6);
+    expect(r.error).toBeUndefined();
+  });
+
+  it("blocks a volume when the user left the density blank, and says why", () => {
+    const mats = withCustom({ "Lab solid Y": { hlb: 5, density: null, state: "solid", aliases: [] } });
+    const r = toMg(mats, "Lab solid Y", 0.5, "mL");
+    expect(r.mg).toBe(null);
+    expect(r.blocked).toMatch(/solid/i);
+    expect(r.blocked).not.toMatch(/materials\.json/);
+  });
+
+  it("uses a user HLB in the blend calculation", () => {
+    const mats = withCustom({ "Lab surfactant X": { hlb: 14, density: null, state: "solid", aliases: ["LSX"] } });
+    const recipe = {
+      components: [
+        { role: "drug", name: "Isradipine", amount: 10, unit: "mg" },
+        { role: "bilayer_former", name: "Span 60", amount: 150, unit: "mg" },
+        { role: "edge_activator", name: "Lab surfactant X", amount: 38, unit: "mg" }],
+      process: { method: "thin_film", organic_ml: 5, aqueous_ml: 10, solvent_removed: true, process_temp_c: 60 }
+    };
+    const r = check(h.clone(recipe), h.loadClass("spanlastic"), mats, h.rules, h.drugs);
+    const hlb = r.results.find(x => /hlb/i.test(x.id + " " + x.label));
+    expect(hlb).toBeTruthy();
+    expect(hlb.value).toBeGreaterThan(4.7);
+    expect(hlb.value).toBeLessThan(14);
+    expect(r.errors).toEqual([]);
+  });
+
+  it("matches a user material by its alias too", () => {
+    const mats = withCustom({ "Lab surfactant X": { hlb: 14, density: 1.05, state: "liquid", aliases: ["LSX"] } });
+    expect(toMg(mats, "LSX", 1, "mL").mg).toBeCloseTo(1050, 6);
+  });
+});
+
 describe("drug database", () => {
   it("bundles at least 4,000 drugs", () => {
     expect(Object.keys(h.drugs.drugs).length).toBeGreaterThanOrEqual(4000);

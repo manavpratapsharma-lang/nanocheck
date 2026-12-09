@@ -80,7 +80,11 @@ ipcMain.handle("load-config", () => ({
     const d = (rank[a.status] ?? 9) - (rank[b.status] ?? 9);
     return d !== 0 ? d : String(a.label).localeCompare(String(b.label));
   }),
-  materials: readJson(path.join(ROOT, "data", "materials.json"), { materials: {} }).materials,
+  // Materials the user added themselves sit on top of the shipped table, so a
+  // recipe is never blocked just because an excipient is not one of ours.
+  // They are marked user:true so the app can show where a value came from.
+  materials: { ...readJson(path.join(ROOT, "data", "materials.json"), { materials: {} }).materials,
+               ...readUserMaterials() },
   rules: readJson(path.join(ROOT, "data", "rules.json"), { rules: [] }),
   drugs: readJson(path.join(ROOT, "data", "drugs.json"), { drugs: {} }),
   version: readJson(path.join(ROOT, "package.json"), {}).version || "0.0.0"
@@ -115,6 +119,54 @@ ipcMain.handle("export-pdf", async (_e, { html, suggested }) => {
   } finally {
     win.destroy();
   }
+});
+
+/* ---------- materials the user adds ---------- */
+function userMaterialsFile() { return path.join(app.getPath("userData"), "materials.json"); }
+
+function readUserMaterials() {
+  const raw = readJson(userMaterialsFile(), {});
+  const out = {};
+  for (const [name, m] of Object.entries(raw)) {
+    if (!name || typeof m !== "object" || m === null) continue;
+    out[name] = {
+      hlb: Number.isFinite(m.hlb) ? m.hlb : null,
+      density: Number.isFinite(m.density) && m.density > 0 ? m.density : null,
+      tc_c: Number.isFinite(m.tc_c) ? m.tc_c : null,
+      mp_c: Number.isFinite(m.mp_c) ? m.mp_c : null,
+      state: ["solid", "liquid", "semisolid"].includes(m.state) ? m.state : "solid",
+      aliases: Array.isArray(m.aliases) ? m.aliases.filter(x => typeof x === "string").slice(0, 8) : [],
+      source: typeof m.source === "string" ? m.source.slice(0, 300) : "",
+      user: true
+    };
+  }
+  return out;
+}
+
+ipcMain.handle("materials-read", () => readUserMaterials());
+
+ipcMain.handle("materials-save", (_e, { name, material }) => {
+  const clean = String(name || "").trim();
+  if (clean.length < 2 || clean.length > 80) {
+    return { ok: false, error: "Give the material a name between 2 and 80 characters." };
+  }
+  const shipped = readJson(path.join(ROOT, "data", "materials.json"), { materials: {} }).materials;
+  if (shipped[clean]) {
+    return { ok: false, error: clean + " is already on the built-in list, so it cannot be redefined here." };
+  }
+  const all = readUserMaterials();
+  all[clean] = material;
+  fs.mkdirSync(path.dirname(userMaterialsFile()), { recursive: true });
+  fs.writeFileSync(userMaterialsFile(), JSON.stringify(all, null, 1));
+  return { ok: true, materials: readUserMaterials() };
+});
+
+ipcMain.handle("materials-remove", (_e, { name }) => {
+  const all = readUserMaterials();
+  if (!(name in all)) return { ok: false, error: "That material was not one you added." };
+  delete all[name];
+  fs.writeFileSync(userMaterialsFile(), JSON.stringify(all, null, 1));
+  return { ok: true, materials: readUserMaterials() };
 });
 
 ipcMain.handle("library-read", () => readJson(userFile(), []));

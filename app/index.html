@@ -121,6 +121,32 @@
   </div>
 </section>
 
+<dialog id="matDlg" aria-labelledby="matTitle">
+  <form method="dialog" id="matForm">
+    <h3 id="matTitle">Add a material</h3>
+    <p>Adding <strong id="matName"></strong>. Take the numbers from the supplier's data sheet or a published paper. Leave anything you do not have blank. A blank value means NanoCheck will say it has no data, which is better than a guess.</p>
+    <div class="mg">
+      <div><label class="f" for="matHlb">HLB</label><input type="number" step="any" id="matHlb" placeholder="e.g. 15"></div>
+      <div><label class="f" for="matDens">Density (g/mL)</label><input type="number" step="any" min="0" id="matDens" placeholder="e.g. 1.07"></div>
+      <div><label class="f" for="matTc">Transition temp (&deg;C)</label><input type="number" step="any" id="matTc" placeholder="optional"></div>
+      <div><label class="f" for="matMp">Melting point (&deg;C)</label><input type="number" step="any" id="matMp" placeholder="optional"></div>
+    </div>
+    <label class="f" for="matState">At room temperature it is</label>
+    <select id="matState">
+      <option value="solid">solid</option>
+      <option value="liquid">liquid</option>
+      <option value="semisolid">semisolid</option>
+    </select>
+    <label class="f" for="matSrc">Where the numbers came from</label>
+    <input type="text" id="matSrc" maxlength="300" placeholder="supplier data sheet, DOI, or paper">
+    <div id="matErr" class="err" hidden></div>
+    <div class="btnrow">
+      <button class="btn run" value="ok" data-icon="save">Add material</button>
+      <button class="btn" value="cancel" formnovalidate>Cancel</button>
+    </div>
+  </form>
+</dialog>
+
 <dialog id="pwDlg" aria-labelledby="pwTitle">
   <form method="dialog" id="pwForm">
     <h3 id="pwTitle">Protect this project</h3>

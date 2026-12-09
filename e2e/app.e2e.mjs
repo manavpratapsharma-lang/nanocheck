@@ -85,6 +85,43 @@ await step("shows what to change so it forms", async () => {
   assert.match(txt, /What to change so it forms/);
 });
 
+await step("material fields search instead of dropping down", async () => {
+  const field = page.locator('[data-k="name"][data-i="1"]');
+  assert.equal(await field.evaluate(n => n.tagName), "INPUT");
+  await field.fill("");
+  await field.click();
+  await page.waitForSelector(".ta[data-on] .ta-row.sug", { timeout: 5000 });
+  const suggested = await page.locator(".ta[data-on] .ta-row").count();
+  assert.ok(suggested > 0, "an empty field offers the class's usual materials");
+  await field.fill("sorbitan mono");
+  await page.waitForSelector(".ta[data-on] .ta-row", { timeout: 5000 });
+  const txt = await page.locator(".ta[data-on]").first().textContent();
+  assert.match(txt, /Span/, "an alias finds the material");
+  assert.match(txt, /HLB/, "the suggestion shows the numbers the engine will use");
+  await shot("05-material-search");
+});
+
+await step("a material not on the list can be added and is then used", async () => {
+  const field = page.locator('[data-k="name"][data-i="2"]');
+  await field.fill("Kolliphor P 188 lab stock");
+  await page.waitForSelector(".addmat:not([hidden]) .linkbtn", { timeout: 5000 });
+  await page.click(".addmat:not([hidden]) .linkbtn");
+  await page.waitForSelector("#matDlg[open]");
+  await page.fill("#matHlb", "29");
+  await page.fill("#matDens", "1.06");
+  await page.selectOption("#matState", "solid");
+  await page.fill("#matSrc", "supplier data sheet");
+  await shot("06-add-material");
+  await page.click('#matDlg button[value="ok"]');
+  await page.waitForFunction(() => !document.querySelector("#matDlg").open, null, { timeout: 10000 });
+  const stored = JSON.parse(fs.readFileSync(path.join(TMP, "NanoCheck", "materials.json"), "utf8"));
+  assert.equal(stored["Kolliphor P 188 lab stock"].hlb, 29);
+  await field.fill("");
+  await field.fill("Kolliphor P 188");
+  await page.waitForSelector(".ta[data-on] .ta-row", { timeout: 5000 });
+  assert.match(await page.locator(".ta[data-on]").first().textContent(), /HLB 29/);
+});
+
 await step("accessibility: check screen", () => axe("check"));
 
 await step("downloads a PDF report", async () => {

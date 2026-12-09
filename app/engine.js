@@ -33,7 +33,7 @@ function toMg(materials, name, amount, unit) {
       const state = m && m.state;
       const msg = (state === "solid" || state === "semisolid")
         ? `${name} is a ${state} at room temperature, so a volume cannot be converted. Weigh it and enter the amount in mg.`
-        : `No density on file for ${name}, so mL cannot be converted to mass. Enter it in mg, or add a density to materials.json.`;
+        : `No density on file for ${name}, so mL cannot be converted to mass. Enter the amount in mg, or add the material with its density.`;
       return { mg: null, blocked: msg };
     }
     const mg = ml * 1000 * m.density;

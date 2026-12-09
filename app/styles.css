@@ -133,11 +133,14 @@ select:focus-visible, input:focus-visible, button:focus-visible {
 #stages[data-on] { display: block; }
 #stages li {
   display: flex; align-items: flex-start; gap: 10px;
-  font-size: 13px; color: var(--ink-faint);
-  padding: 3px 0; opacity: 0.35;
-  transition: opacity var(--step) ease, color var(--step) ease;
+  font-size: 13px; color: var(--ink-soft);
+  /* A step that has not run yet is marked by its empty dot, not by fading the
+     words. Dimming text with opacity is what put this list below the contrast
+     a reader needs, and people do read it while it runs. */
+  padding: 3px 0;
+  transition: color var(--step) ease;
 }
-#stages li[data-done] { opacity: 1; color: var(--ink-soft); }
+#stages li[data-done] { opacity: 1; color: var(--ink); }
 #stages li::before {
   content: ""; flex: none; width: 7px; height: 7px; margin-top: 6px;
   border: 1px solid currentColor; border-radius: 50%;
@@ -444,7 +447,7 @@ table.browse tr:hover td { background: var(--paper); }
 .ta[data-on] { display: block; }
 .ta > * { position: relative; }
 .ta {
-  position: absolute; z-index: 20; width: 300px; max-width: 92vw;
+  position: absolute; top: 100%; left: 0; z-index: 20; width: 300px; max-width: 92vw;
   background: var(--paper-2); border: 1px solid var(--ink-soft);
   box-shadow: 0 6px 18px rgba(0,0,0,.18); max-height: 290px; overflow-y: auto;
 }
@@ -477,3 +480,18 @@ table.browse tr:hover td { background: var(--paper); }
 #pwDlg .f { display: block; margin-top: 10px; }
 #pwDlg .err { margin-top: 10px; }
 :focus-visible { outline: 2px solid var(--pass); outline-offset: 2px; }
+
+/* ---------- material search and adding one ---------- */
+.ta-row.sug .ta-n::after { content: "suggested"; margin-left: 8px; font-size: 11px; letter-spacing: .04em; color: var(--ink-faint); font-weight: 600; }
+.namewrap { position: relative; min-width: 0; }
+.addmat { margin: 4px 0 2px; font-size: 13px; color: var(--ink-soft); }
+.linkbtn { background: none; border: 0; padding: 0; font: inherit; font-weight: 700; color: var(--pass); cursor: pointer; text-decoration: underline; }
+.linkbtn:hover { text-decoration: none; }
+#matDlg { border: 1px solid var(--rule); border-radius: 10px; padding: 22px 24px; background: var(--paper-2); color: var(--ink); width: min(520px, 92vw); }
+#matDlg::backdrop { background: rgba(10, 20, 16, .45); }
+#matDlg h3 { margin: 0 0 6px; }
+#matDlg p { color: var(--ink-soft); font-size: 13.5px; line-height: 1.5; margin: 0 0 12px; }
+#matDlg input, #matDlg select { width: 100%; box-sizing: border-box; font: inherit; padding: 8px 10px; border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); color: var(--ink); }
+#matDlg .f { display: block; margin-top: 12px; }
+#matDlg .mg { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+#matDlg .mg .f { margin-top: 10px; }
