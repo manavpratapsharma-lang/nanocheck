@@ -1,0 +1,57 @@
+﻿Rank,Group,Primary_Carrier_Class,Segregated_Comparator,Baseline_Repo_Research,Merged_Primary_Research_OA,Merged_Reviews_OA,Total_Merged_Unique_OA,Combined_Research_Incl_Baseline,Tier_Eligibility,Remaining_OA_Research_to_100
+1,Core,Transfersomes,No,4,88,22,110,92,Validated-Eligible (>=8),12
+2,Core,Ethosomes,No,5,80,17,97,85,Validated-Eligible (>=8),20
+3,Core,Spanlastics,No,10,67,12,79,77,Validated-Eligible (>=8),33
+4,Core,Polymeric NPs,No,8,65,10,75,73,Validated-Eligible (>=8),35
+5,Core,Liquid SNEDDS,No,6,63,11,74,69,Validated-Eligible (>=8),37
+6,Core,Niosomes,No,8,28,8,36,36,Validated-Eligible (>=8),72
+7,Core,Nanoemulsions,No,3,28,7,35,31,Validated-Eligible (>=8),72
+8,Core,Transethosomes,No,2,28,1,29,30,Validated-Eligible (>=8),72
+9,Newly Added,"Ag, ZnO & Se NPs",No,0,19,3,22,19,Validated-Eligible (>=8),81
+10,Newly Added,"Zein, Gelatin, Silk & Casein NPs",No,0,17,5,22,17,Validated-Eligible (>=8),83
+11,Newly Added,"CaP/HAp, LDH & Halloysite",No,0,12,8,20,12,Validated-Eligible (>=8),88
+12,Newly Added,Carbon/Quantum Dots & UCNPs,No,0,17,3,20,17,Validated-Eligible (>=8),83
+13,Core,NLC,No,6,15,5,20,21,Validated-Eligible (>=8),85
+14,Tier-1 Expansion,Ionizable LNPs,No,4,13,5,18,17,Validated-Eligible (>=8),87
+15,Newly Added,"Polyplexes, Lipoplexes & Dendriplexes",No,0,16,2,18,16,Validated-Eligible (>=8),84
+16,Tier-1 Expansion,Cubosomes,No,3,15,2,17,18,Validated-Eligible (>=8),85
+17,Newly Added,Pharmaceutical MOFs,No,0,14,2,16,14,Validated-Eligible (>=8),86
+18,Newly Added,Solid-SNEDDS & SMEDDS,No,2,15,1,16,17,Validated-Eligible (>=8),85
+19,Newly Added,Polymer-Drug Conjugates & ADCs,No,0,1,14,15,1,Indicative (1-2),99
+20,Tier-1 Expansion,Liposomes,No,3,10,4,14,13,Validated-Eligible (>=8),90
+21,Tier-1 Expansion,Nanocrystals / NS,No,2,13,1,14,15,Validated-Eligible (>=8),87
+22,Newly Added,Peptide & DNA Nanostructures,No,0,4,10,14,4,Provisional (3-7),96
+23,Tier-1 Expansion,Polymeric Micelles,No,3,12,2,14,15,Validated-Eligible (>=8),88
+24,Newly Added,Bilosomes,No,2,11,1,12,13,Validated-Eligible (>=8),89
+25,Newly Added,Electrospun Nanofibers,No,0,5,7,12,5,Provisional (3-7),95
+26,Core,SLN,No,7,10,2,12,17,Validated-Eligible (>=8),90
+27,Newly Added,Chitosan-TPP NPs,No,0,9,2,11,9,Validated-Eligible (>=8),91
+28,Tier-1 Expansion,Exosomes / EVs,No,3,6,5,11,9,Validated-Eligible (>=8),94
+29,Newly Added,Lipid-Polymer Hybrid NPs,No,2,7,4,11,9,Validated-Eligible (>=8),93
+30,Tier-1 Expansion,Albumin NPs,No,3,7,3,10,10,Validated-Eligible (>=8),93
+31,Tier-1 Expansion,Carbon / Graphene Oxide,No,1,8,1,9,9,Validated-Eligible (>=8),92
+32,Tier-1 Expansion,Dendrimers,No,3,7,2,9,10,Validated-Eligible (>=8),93
+33,Tier-1 Expansion,Nanogels,No,3,6,3,9,9,Validated-Eligible (>=8),94
+34,Tier-1 Expansion,Cell Membrane-Coated NPs,No,1,3,5,8,4,Provisional (3-7),97
+35,Tier-1 Expansion,Gold NPs,No,0,8,0,8,8,Validated-Eligible (>=8),92
+36,Newly Added,Hexosomes & Non-Cubic LLCs,No,0,2,6,8,2,Indicative (1-2),98
+37,Newly Added,Microemulsions & Nanoemulgels,No,0,7,1,8,7,Provisional (3-7),93
+38,Tier-1 Expansion,Phytosomes,No,2,5,3,8,7,Provisional (3-7),95
+39,Tier-1 Expansion,Cyclodextrin Nanosponges,No,1,5,2,7,6,Provisional (3-7),95
+40,Newly Added,Invasomes,No,0,7,0,7,7,Provisional (3-7),93
+41,Tier-1 Expansion,Polymersomes,No,1,5,2,7,6,Provisional (3-7),95
+42,Tier-1 Expansion,Mesoporous Silica NPs,No,2,4,2,6,6,Provisional (3-7),96
+43,Newly Added,Novasomes & LNCs,No,0,6,0,6,6,Provisional (3-7),94
+44,Tier-1 Expansion,SPIONs,No,2,6,0,6,8,Validated-Eligible (>=8),94
+45,Tier-1 Expansion,Virus-Like Particles,No,2,3,3,6,5,Provisional (3-7),97
+46,Newly Added,Glycerosomes,No,0,5,0,5,5,Provisional (3-7),95
+47,Newly Added,Pharmacosomes & Ufasomes,No,0,4,0,4,4,Provisional (3-7),96
+48,Newly Added,Proniosomes & Proliposomes,No,0,4,0,4,4,Provisional (3-7),96
+49,Newly Added,Mucus-Penetrating Particles,No,0,1,2,3,1,Indicative (1-2),99
+50,Expanded / Specialized,FDA Regulatory & Cross-Class,No,0,0,2,2,0,Indicative (1-2),100
+51,Segregated Comparator,Solid-SNEDDS (Segregated),Yes,0,22,0,22,22,Validated-Eligible (>=8),78
+52,Segregated Comparator,Nanoemulgels / ME (Segregated),Yes,0,16,1,17,16,Validated-Eligible (>=8),84
+53,Segregated Comparator,Adjacent Vesicles (Segregated),Yes,0,9,0,9,9,Validated-Eligible (>=8),91
+54,Segregated Comparator,SMEDDS / SDEDDS (Segregated),Yes,0,6,0,6,6,Provisional (3-7),94
+55,Segregated Comparator,Polymer-Hybrid NPs (Segregated),Yes,0,3,0,3,3,Provisional (3-7),97
+56,Segregated Comparator,Transethosomes (Segregated),Yes,0,1,0,1,1,Indicative (1-2),99

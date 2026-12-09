@@ -95,6 +95,116 @@ describe("unit conversion", () => {
   });
 });
 
+describe("the merged corpus", () => {
+  it("every class records how many papers stand behind it", () => {
+    for (const id of h.classIds) {
+      const c = h.loadClass(id);
+      if (!c.evidence) continue;
+      expect(typeof c.evidence.papers, id).toBe("number");
+      expect(typeof c.evidence.lopo_tested, id).toBe("boolean");
+    }
+  });
+
+  it("never calls a class validated without leave-one-paper-out testing", () => {
+    // Having eight papers makes a class eligible. It is not the same as having
+    // shown the envelopes predict, and the two must not be conflated.
+    const wrong = h.classIds.filter(id => {
+      const c = h.loadClass(id);
+      return c.status === "validated" && c.evidence && !c.evidence.lopo_tested;
+    });
+    expect(wrong).toEqual([]);
+  });
+
+  it("keeps the extraction detail already recorded per paper", () => {
+    const t = h.loadClass("transfersome");
+    expect(t.sources.some(s => typeof s === "object" && s.doi)).toBe(true);
+  });
+
+  it("gives the new classes real envelopes, not placeholders", () => {
+    for (const id of ["ethosome", "transethosome", "snedds"]) {
+      const c = h.loadClass(id);
+      const real = c.derived.filter(d => d.envelope && d.envelope.p95 != null);
+      expect(real.length, id).toBeGreaterThanOrEqual(3);
+      for (const d of c.derived) expect(d.why, id + "." + d.id).toBeTruthy();
+    }
+  });
+
+  it("fails a transethosome at 45 percent ethanol, as reported", () => {
+    const r = check({
+      components: [
+        { role: "drug", name: "Isradipine", amount: 10, unit: "mg" },
+        { role: "bilayer_former", name: "Phospholipon 90G", amount: 200, unit: "mg" },
+        { role: "edge_activator", name: "Sodium deoxycholate", amount: 30, unit: "mg" }],
+      process: { method: "cold", aqueous_ml: 10, ethanol_pct: 45, process_temp_c: 25 }
+    }, h.loadClass("transethosome"), h.materials, h.rules, h.drugs);
+    expect(r.verdict).toBe("FAIL");
+  });
+
+  it("fails a SNEDDS preconcentrate with no surfactant at all", () => {
+    const r = check({
+      components: [
+        { role: "drug", name: "Isradipine", amount: 20, unit: "mg" },
+        { role: "oil", name: "Capryol 90", amount: 900, unit: "mg" }],
+      process: { method: "simple_mixing", water_pct: 0 }
+    }, h.loadClass("snedds"), h.materials, h.rules, h.drugs);
+    expect(r.verdict).toBe("FAIL");
+  });
+});
+
+describe("failure rules from published batches", () => {
+  const at = t => { const r = h.clone(h.CORRECTED); r.process.process_temp_c = t; r.process.method = "thin_film"; return r; };
+
+  it("fails a hydration below the bilayer transition temperature", () => {
+    const r = run(at(40), "spanlastic");
+    const tc = (r.rules || []).find(x => x.id === "hydration-below-tc");
+    expect(tc).toBeTruthy();
+    expect(tc.flag).toBe("FAIL");
+    expect(tc.label).toMatch(/40 C is below the 53 C/);
+  });
+
+  it("says nothing about transition temperature when the process is hot enough", () => {
+    expect((run(at(60), "spanlastic").rules || []).some(x => x.id === "hydration-below-tc")).toBe(false);
+  });
+
+  it("reads the limit from the materials table, not from the rule", () => {
+    // Span 40 melts lower than Span 60, so the same temperature is fine for one
+    // and not the other. A rule with a number baked in could not do this.
+    const swap = n => { const r = at(48); r.components[1].name = n; return r; };
+    expect((run(swap("Span 60"), "spanlastic").rules || []).some(x => x.id === "hydration-below-tc")).toBe(true);
+    expect((run(swap("Span 40"), "spanlastic").rules || []).some(x => x.id === "hydration-below-tc")).toBe(false);
+  });
+
+  it("every rule names its sources and a paper count", () => {
+    for (const r of h.rules.rules) {
+      expect(Array.isArray(r.sources), r.id).toBe(true);
+      expect(r.sources.length, r.id).toBeGreaterThan(0);
+      expect(typeof r.n_papers, r.id).toBe("number");
+    }
+  });
+});
+
+describe("the failure reference store", () => {
+  const fail = require("../data/failures.json");
+
+  it("keeps every row from the source table", () => {
+    expect(fail.failures.length).toBe(91);
+  });
+
+  it("gives all but a handful a source reference", () => {
+    expect(fail.failures.filter(f => !f.sources.length).length).toBeLessThanOrEqual(1);
+  });
+
+  it("maps most of them onto a carrier class", () => {
+    expect(fail.failures.filter(f => f.classes.length).length).toBeGreaterThanOrEqual(80);
+  });
+
+  it("names only classes that exist, or none at all", () => {
+    const known = new Set([...h.classIds, "ethosome", "transethosome", "snedds"]);
+    const bad = fail.failures.flatMap(f => f.classes).filter(c => !known.has(c));
+    expect([...new Set(bad)]).toEqual([]);
+  });
+});
+
 describe("materials the user adds", () => {
   // The shipped table will never hold every excipient on sale, so a material
   // the user supplies has to work exactly like one of ours.

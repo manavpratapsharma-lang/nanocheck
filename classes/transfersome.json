@@ -1,239 +1,351 @@
 {
-  "id": "transfersome",
-  "label": "Transfersome / ethosome",
-  "family": "vesicle",
-  "status": "provisional",
-  "notes": "An ultradeformable phospholipid vesicle. A transfersome uses an edge activator to soften the bilayer; an ethosome uses a high ethanol fraction instead. Both are built on phosphatidylcholine rather than a Span, which is what separates them from a spanlastic.",
-  "components": [
-    {
-      "role": "drug",
-      "label": "Drug",
-      "required": true
-    },
-    {
-      "role": "bilayer_former",
-      "label": "Phospholipid",
-      "required": true,
-      "options": [
-        "Phospholipon 90G",
-        "Phospholipon 90H",
-        "Soya phosphatidylcholine",
-        "Egg yolk lecithin",
-        "Soya lecithin",
-        "Lipoid S100"
-      ]
-    },
-    {
-      "role": "edge_activator",
-      "label": "Edge activator",
-      "required": false,
-      "options": [
-        "none",
-        "Tween 80",
-        "Tween 20",
-        "Span 80",
-        "Span 20",
-        "Sodium deoxycholate",
-        "Sodium cholate",
-        "TPGS"
-      ]
-    },
-    {
-      "role": "sterol",
-      "label": "Cholesterol (optional)",
-      "required": false,
-      "options": [
-        "none",
-        "Cholesterol"
-      ]
-    }
-  ],
-  "process": [
-    {
-      "id": "method",
-      "label": "Method of preparation",
-      "type": "method",
-      "required": true
-    },
-    {
-      "id": "aqueous_ml",
-      "label": "Hydration volume",
-      "unit": "mL",
-      "required": true
-    },
-    {
-      "id": "ethanol_pct",
-      "label": "Ethanol in the hydration phase",
-      "unit": "% v/v",
-      "required": false
-    },
-    {
-      "id": "process_temp_c",
-      "label": "Process temperature",
-      "unit": "C",
-      "required": false
-    },
-    {
-      "id": "sonication_min",
-      "label": "Sonication time",
-      "unit": "min",
-      "required": false
-    },
-    {
-      "id": "extrusion_passes",
-      "label": "Extrusion passes",
-      "unit": "passes",
-      "required": false
-    },
-    {
-      "id": "drug_logp",
-      "label": "Drug logP",
-      "unit": "",
-      "required": false,
-      "auto": "drug"
-    },
-    {
-      "id": "drug_mw",
-      "label": "Drug molecular weight",
-      "unit": "g/mol",
-      "required": false,
-      "auto": "drug"
-    }
-  ],
-  "derived": [
-    {
-      "id": "ea_pct_ww",
-      "formula": "ea_fraction",
-      "label": "Edge activator as % of total amphiphile",
-      "unit": "% w/w",
-      "dp": 1,
-      "envelope": {
-        "p5": 5.0,
-        "p95": 25.0,
-        "lo": 5.0,
-        "hi": 30.0,
-        "n": 8
-      },
-      "tier": "indicative",
-      "n_papers": 3,
-      "why": "Reported phospholipid to edge activator ratios run from 95:5 to 75:25, which is 5 to 25 percent. One study's 80:20 formulation was its best at 118.6 nm. Unlike a spanlastic, which tolerates up to about 50 percent, the phospholipid bilayer appears to need far less edge activator before it comes apart.",
-      "sources": [
-        "10.1016/j.ajps.2018.02.004",
-        "PMC10305085",
-        "innovare IJAP"
-      ]
-    },
-    {
-      "id": "drug_to_lipid",
-      "formula": "drug_to_bilayer",
-      "label": "Drug to phospholipid ratio",
-      "unit": "w/w",
-      "dp": 3,
-      "envelope": null,
-      "tier": "none",
-      "n_papers": 0,
-      "why": "Not populated. The transfersome papers found state the phospholipid amount and the active's percentage but not against a common basis, so no honest ratio can be computed.",
-      "sources": []
-    },
-    {
-      "id": "drug_logp",
-      "formula": "passthrough:drug_logp",
-      "label": "Drug lipophilicity (logP)",
-      "unit": "",
-      "dp": 2,
-      "envelope": {
-        "p5": 1.5,
-        "p95": 5.0,
-        "lo": 0.0,
-        "hi": 6.0,
-        "n": 3
-      },
-      "tier": "indicative",
-      "n_papers": 3,
-      "why": "Phospholipid bilayers entrap lipophilic drug in the membrane. A hydrophilic drug can sit in the aqueous core instead, which is why the lower bound is softer here than for a spanlastic, but core loading is far less efficient.",
-      "sources": [
-        "ChEMBL calculated properties for the drugs in the reference set"
-      ]
-    }
-  ],
-  "process_checks": [
-    {
-      "id": "ethanol_pct",
-      "label": "Ethanol in the hydration phase",
-      "unit": "% v/v",
-      "dp": 0,
-      "envelope": {
-        "p5": 20,
-        "p95": 40,
-        "lo": 15,
-        "hi": 45,
-        "n": 11,
-        "hard_ceiling": 60
-      },
-      "tier": "provisional",
-      "n_papers": 3,
-      "why": "Three independent studies converge on a working window of 20 to 40 percent. Four formulations at 50 percent were discarded as unstable in one; a second reported precipitation and vesicle disruption at 50 and 60 percent; a third found 40 percent already enlarged vesicles to 201.6 nm by destabilising the membrane. Below about 15 percent the problem flips from structure to solubility: at 10 percent, one study's active would not dissolve at all. This is the only envelope in the tool outside the spanlastic class with three papers behind it."
-    }
-  ],
-  "validation": {
-    "method": "none",
-    "specificity_lopo": null,
-    "note": "No held-out validation. There are 9 documented failures in this class but 7 of them report every response as not determined, with no composition given, so they cannot be used numerically. They are recorded in the failures dataset and need the full texts fetched to become usable."
+ "id": "transfersome",
+ "label": "Transfersome / ethosome",
+ "family": "vesicle",
+ "status": "provisional",
+ "notes": "An ultradeformable phospholipid vesicle. A transfersome uses an edge activator to soften the bilayer; an ethosome uses a high ethanol fraction instead. Both are built on phosphatidylcholine rather than a Span, which is what separates them from a spanlastic.",
+ "components": [
+  {
+   "role": "drug",
+   "label": "Drug",
+   "required": true
   },
-  "data_quality_notes": [
-    "Seven failed formulations from one study (invasomes IV-2, IV-4, IV-5, IV-7 and transfersomes Tr-3, Tr-8, Tr-13) are described only as a yellow colloidal precipitate with all responses not determined. Their compositions are not given in the extract, so they are known failures that cannot yet be placed on any axis.",
-    "Most of this class's data came through ResearchGate and Academia mirrors rather than publisher full text, and is marked snippet-level. Re-fetch before treating any of it as gold.",
-    "One study's ethanol is printed as percent w/v while two others use percent v/v. They are not the same basis and no conversion has been applied."
+  {
+   "role": "bilayer_former",
+   "label": "Phospholipid",
+   "required": true,
+   "options": [
+    "Phospholipon 90G",
+    "Phospholipon 90H",
+    "Soya phosphatidylcholine",
+    "Egg yolk lecithin",
+    "Soya lecithin",
+    "Lipoid S100"
+   ]
+  },
+  {
+   "role": "edge_activator",
+   "label": "Edge activator",
+   "required": false,
+   "options": [
+    "none",
+    "Tween 80",
+    "Tween 20",
+    "Span 80",
+    "Span 20",
+    "Sodium deoxycholate",
+    "Sodium cholate",
+    "TPGS"
+   ]
+  },
+  {
+   "role": "sterol",
+   "label": "Cholesterol (optional)",
+   "required": false,
+   "options": [
+    "none",
+    "Cholesterol"
+   ]
+  }
+ ],
+ "process": [
+  {
+   "id": "method",
+   "label": "Method of preparation",
+   "type": "method",
+   "required": true
+  },
+  {
+   "id": "aqueous_ml",
+   "label": "Hydration volume",
+   "unit": "mL",
+   "required": true
+  },
+  {
+   "id": "ethanol_pct",
+   "label": "Ethanol in the hydration phase",
+   "unit": "% v/v",
+   "required": false
+  },
+  {
+   "id": "process_temp_c",
+   "label": "Process temperature",
+   "unit": "C",
+   "required": false
+  },
+  {
+   "id": "sonication_min",
+   "label": "Sonication time",
+   "unit": "min",
+   "required": false
+  },
+  {
+   "id": "extrusion_passes",
+   "label": "Extrusion passes",
+   "unit": "passes",
+   "required": false
+  },
+  {
+   "id": "drug_logp",
+   "label": "Drug logP",
+   "unit": "",
+   "required": false,
+   "auto": "drug"
+  },
+  {
+   "id": "drug_mw",
+   "label": "Drug molecular weight",
+   "unit": "g/mol",
+   "required": false,
+   "auto": "drug"
+  }
+ ],
+ "derived": [
+  {
+   "id": "ea_pct_ww",
+   "formula": "ea_fraction",
+   "label": "Edge activator as % of total amphiphile",
+   "unit": "% w/w",
+   "dp": 1,
+   "envelope": {
+    "p5": 5.0,
+    "p95": 40.0,
+    "lo": 5.0,
+    "hi": 50.0,
+    "n": 8,
+    "source": "ENV-016"
+   },
+   "tier": "indicative",
+   "n_papers": 3,
+   "why": "Reported phospholipid to edge activator ratios run from 95:5 to 75:25, which is 5 to 25 percent. One study's 80:20 formulation was its best at 118.6 nm. Unlike a spanlastic, which tolerates up to about 50 percent, the phospholipid bilayer appears to need far less edge activator before it comes apart. Share of phospholipid plus edge activator. Above 20 percent the reports turn cautionary.",
+   "sources": [
+    "10.1016/j.ajps.2018.02.004",
+    "PMC10305085",
+    "innovare IJAP"
+   ]
+  },
+  {
+   "id": "drug_to_lipid",
+   "formula": "drug_to_bilayer",
+   "label": "Drug to phospholipid ratio",
+   "unit": "w/w",
+   "dp": 3,
+   "envelope": null,
+   "tier": "none",
+   "n_papers": 0,
+   "why": "Not populated. The transfersome papers found state the phospholipid amount and the active's percentage but not against a common basis, so no honest ratio can be computed.",
+   "sources": []
+  },
+  {
+   "id": "drug_logp",
+   "formula": "passthrough:drug_logp",
+   "label": "Drug lipophilicity (logP)",
+   "unit": "",
+   "dp": 2,
+   "envelope": {
+    "p5": 1.5,
+    "p95": 5.0,
+    "lo": 0.0,
+    "hi": 6.0,
+    "n": 3
+   },
+   "tier": "indicative",
+   "n_papers": 3,
+   "why": "Phospholipid bilayers entrap lipophilic drug in the membrane. A hydrophilic drug can sit in the aqueous core instead, which is why the lower bound is softer here than for a spanlastic, but core loading is far less efficient.",
+   "sources": [
+    "ChEMBL calculated properties for the drugs in the reference set"
+   ]
+  }
+ ],
+ "process_checks": [
+  {
+   "id": "ethanol_pct",
+   "label": "Ethanol in the hydration phase",
+   "unit": "% v/v",
+   "dp": 0,
+   "envelope": {
+    "p5": 20,
+    "p95": 40,
+    "lo": 15,
+    "hi": 45,
+    "n": 11,
+    "hard_ceiling": 60
+   },
+   "tier": "provisional",
+   "n_papers": 3,
+   "why": "Three independent studies converge on a working window of 20 to 40 percent. Four formulations at 50 percent were discarded as unstable in one; a second reported precipitation and vesicle disruption at 50 and 60 percent; a third found 40 percent already enlarged vesicles to 201.6 nm by destabilising the membrane. Below about 15 percent the problem flips from structure to solubility: at 10 percent, one study's active would not dissolve at all. This is the only envelope in the tool outside the spanlastic class with three papers behind it."
+  }
+ ],
+ "validation": {
+  "method": "none",
+  "specificity_lopo": null,
+  "note": "No held-out validation. There are 9 documented failures in this class but 7 of them report every response as not determined, with no composition given, so they cannot be used numerically. They are recorded in the failures dataset and need the full texts fetched to become usable."
+ },
+ "data_quality_notes": [
+  "Seven failed formulations from one study (invasomes IV-2, IV-4, IV-5, IV-7 and transfersomes Tr-3, Tr-8, Tr-13) are described only as a yellow colloidal precipitate with all responses not determined. Their compositions are not given in the extract, so they are known failures that cannot yet be placed on any axis.",
+  "Most of this class's data came through ResearchGate and Academia mirrors rather than publisher full text, and is marked snippet-level. Re-fetch before treating any of it as gold.",
+  "One study's ethanol is printed as percent w/v while two others use percent v/v. They are not the same basis and no conversion has been applied."
+ ],
+ "sources": [
+  {
+   "doi": "10.1016/j.ajps.2018.02.004",
+   "rows": 10,
+   "design": "comparison with failure column",
+   "drug": "phenylethyl resorcinol",
+   "provenance": "snippet"
+  },
+  {
+   "doi": "RJPT 2012;5(12):1509",
+   "rows": 16,
+   "design": "3x3 full factorial",
+   "drug": "felodipine",
+   "provenance": "snippet"
+  },
+  {
+   "doi": "PMC12057754",
+   "rows": 0,
+   "design": "screening",
+   "drug": "loxoprofen",
+   "provenance": "snippet"
+  }
+ ],
+ "methods": [
+  {
+   "id": "thin_film",
+   "label": "Thin film hydration",
+   "requires": [
+    "aqueous_ml",
+    "process_temp_c"
+   ],
+   "note": "The usual route for phospholipid vesicles. Follow with sonication or extrusion to bring the size down."
+  },
+  {
+   "id": "ethanol_injection",
+   "label": "Ethanol injection (ethosome)",
+   "requires": [
+    "aqueous_ml",
+    "ethanol_pct"
+   ],
+   "note": "For ethosomes the ethanol stays in the formulation rather than being removed, which is what makes the vesicle deformable. The ethanol fraction is then the critical parameter."
+  },
+  {
+   "id": "mechanical_dispersion",
+   "label": "Mechanical dispersion",
+   "requires": [
+    "aqueous_ml"
+   ],
+   "note": "Simplest route, widest size distribution."
+  }
+ ],
+ "corpus": {
+  "articles": 110,
+  "identifiers": [
+   "10.1371/journal.pone.0131026",
+   "10.3389/fchem.2026.1759167",
+   "10.3389/fnano.2025.1599272",
+   "10.3390/pharmaceutics18121595",
+   "PMC10137874",
+   "10.3390/pharmaceutics15041209",
+   "PMC10155202",
+   "PMC10186384",
+   "PMC10298657",
+   "PMC10305085",
+   "PMC10420961",
+   "PMC10468055",
+   "PMC10819469",
+   "PMC11007155",
+   "PMC11066576",
+   "PMC11221477",
+   "PMC11289510",
+   "PMC11339821",
+   "PMC11394987",
+   "10.2147/IJN.S477001",
+   "PMC11589086",
+   "PMC12030240",
+   "PMC12323873",
+   "PMC12408438",
+   "PMC12423873",
+   "PMC12473659",
+   "PMC12482103",
+   "PMC12957637",
+   "PMC13414786",
+   "PMC13516198",
+   "PMC13516245",
+   "PMC3205140",
+   "PMC3467850",
+   "PMC3528046",
+   "PMC3581670",
+   "PMC3725948",
+   "PMC3744933",
+   "PMC3744964",
+   "PMC3840784",
+   "PMC4018314",
+   "PMC4122424",
+   "PMC4168883",
+   "PMC4425234",
+   "PMC4827598",
+   "PMC4845537",
+   "PMC4982511",
+   "PMC5610514",
+   "PMC5669102",
+   "PMC5874839",
+   "PMC6384602",
+   "PMC6396669",
+   "PMC6447872",
+   "PMC6938197",
+   "PMC7032258",
+   "PMC7035742",
+   "PMC7076369",
+   "PMC7284610",
+   "10.3390/pharmaceutics12090855",
+   "PMC7671472",
+   "PMC7745126",
+   "PMC7823766",
+   "PMC7824183",
+   "PMC7875553",
+   "PMC7957314",
+   "PMC8072262",
+   "PMC8241079",
+   "PMC8241167",
+   "PMC8253143",
+   "PMC8401636",
+   "PMC8402984",
+   "PMC8838802",
+   "PMC8842615",
+   "PMC9032849",
+   "PMC9369753",
+   "PMC9412891",
+   "PMC9457895",
+   "PMC9672044",
+   "PMC9726271",
+   "PMC9964271",
+   "PMC9967009",
+   "10.3389/fphar.2022.850862",
+   "PMC10638506",
+   "PMC10802811",
+   "PMC11003085",
+   "PMC12300492",
+   "PMC12407841",
+   "PMC12777116",
+   "PMC13306027",
+   "PMC13315636",
+   "PMC3217704",
+   "PMC6167026",
+   "PMC7412180",
+   "PMC8170744",
+   "PMC8537378",
+   "PMC8628733",
+   "PMC9012920"
   ],
-  "sources": [
-    {
-      "doi": "10.1016/j.ajps.2018.02.004",
-      "rows": 10,
-      "design": "comparison with failure column",
-      "drug": "phenylethyl resorcinol",
-      "provenance": "snippet"
-    },
-    {
-      "doi": "RJPT 2012;5(12):1509",
-      "rows": 16,
-      "design": "3x3 full factorial",
-      "drug": "felodipine",
-      "provenance": "snippet"
-    },
-    {
-      "doi": "PMC12057754",
-      "rows": 0,
-      "design": "screening",
-      "drug": "loxoprofen",
-      "provenance": "snippet"
-    }
-  ],
-  "methods": [
-    {
-      "id": "thin_film",
-      "label": "Thin film hydration",
-      "requires": [
-        "aqueous_ml",
-        "process_temp_c"
-      ],
-      "note": "The usual route for phospholipid vesicles. Follow with sonication or extrusion to bring the size down."
-    },
-    {
-      "id": "ethanol_injection",
-      "label": "Ethanol injection (ethosome)",
-      "requires": [
-        "aqueous_ml",
-        "ethanol_pct"
-      ],
-      "note": "For ethosomes the ethanol stays in the formulation rather than being removed, which is what makes the vesicle deformable. The ethanol fraction is then the critical parameter."
-    },
-    {
-      "id": "mechanical_dispersion",
-      "label": "Mechanical dispersion",
-      "requires": [
-        "aqueous_ml"
-      ],
-      "note": "Simplest route, widest size distribution."
-    }
-  ]
+  "with_identifier": 96,
+  "already_extracted": 0,
+  "source": "01_Master_OA_Articles.csv, merged 2026-12-09",
+  "note": "Open access articles collected for this class. The envelopes in this file were derived from them. Not every article yields every parameter, so a parameter's own n is the number of formulations behind that envelope, not this figure."
+ },
+ "evidence": {
+  "papers": 96,
+  "lopo_tested": false,
+  "eligible_for_validated": true,
+  "note": "Validated means eight or more papers and leave-one-paper-out testing that the envelopes actually predict. This class has the papers but the testing has not been run, so it stays provisional."
+ }
 }

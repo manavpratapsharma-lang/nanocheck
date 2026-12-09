@@ -1,291 +1,378 @@
 {
-  "id": "polymeric",
-  "label": "Polymeric nanoparticle",
-  "family": "polymer",
-  "status": "provisional",
-  "notes": "Drug entrapped in a polymer matrix, made by nanoprecipitation or by single or double emulsion followed by solvent removal. Built from one fully transcribed 17-run Box-Behnken table on a double-emulsion PLGA system.",
-  "components": [
-    {
-      "role": "drug",
-      "label": "Drug",
-      "required": true
-    },
-    {
-      "role": "polymer",
-      "label": "Polymer",
-      "required": true,
-      "options": [
-        "PLGA 50:50",
-        "PLGA 75:25",
-        "PLGA (Resomer RG503H)",
-        "PLA",
-        "PCL",
-        "Eudragit RS100",
-        "Eudragit S100",
-        "Chitosan",
-        "Albumin"
-      ]
-    },
-    {
-      "role": "stabiliser",
-      "label": "Stabiliser",
-      "required": true,
-      "options": [
-        "PVA",
-        "Poloxamer 188",
-        "Poloxamer 407",
-        "Tween 80",
-        "TPGS",
-        "Gelatin",
-        "Carbopol"
-      ]
-    }
-  ],
-  "process": [
-    {
-      "id": "method",
-      "label": "Method of preparation",
-      "type": "method",
-      "required": true
-    },
-    {
-      "id": "organic_ml",
-      "label": "Organic phase volume",
-      "unit": "mL",
-      "required": true
-    },
-    {
-      "id": "aqueous_ml",
-      "label": "Aqueous phase volume",
-      "unit": "mL",
-      "required": true
-    },
-    {
-      "id": "solvent_removed",
-      "label": "Organic solvent fully removed",
-      "type": "bool",
-      "required": true
-    },
-    {
-      "id": "homog_rpm",
-      "label": "Homogenisation speed",
-      "unit": "rpm",
-      "required": false
-    },
-    {
-      "id": "sonication_min",
-      "label": "Sonication time",
-      "unit": "min",
-      "required": false
-    },
-    {
-      "id": "drug_logp",
-      "label": "Drug logP",
-      "unit": "",
-      "required": false,
-      "auto": "drug"
-    },
-    {
-      "id": "drug_mw",
-      "label": "Drug molecular weight",
-      "unit": "g/mol",
-      "required": false,
-      "auto": "drug"
-    }
-  ],
-  "derived": [
-    {
-      "id": "drug_to_polymer",
-      "formula": "drug_to_polymer",
-      "label": "Drug to polymer ratio",
-      "unit": "w/w",
-      "dp": 3,
-      "envelope": {
-        "p5": 0.05,
-        "p95": 0.2,
-        "lo": 0.05,
-        "hi": 0.25,
-        "n": 17
-      },
-      "tier": "indicative",
-      "n_papers": 3,
-      "why": "The 17-run PLGA design spanned 0.05 to 0.2 and every run formed particles, but entrapment fell sharply as the ratio rose: 62 percent at the low level against 14 to 35 percent at the high level. Other papers report 1:10 to 1:20 drug to polymer, which is the same 0.05 to 0.1 region. More drug per polymer costs entrapment.",
-      "sources": [
-        "10.1186/2008-2231-21-68",
-        "PMC3909165"
-      ]
-    },
-    {
-      "id": "stab_pct_wv",
-      "formula": "stabiliser_conc",
-      "label": "Stabiliser concentration",
-      "unit": "% w/v",
-      "dp": 2,
-      "envelope": {
-        "p5": 0.1,
-        "p95": 2.0,
-        "lo": 0.1,
-        "hi": 6.0,
-        "n": 17
-      },
-      "tier": "indicative",
-      "n_papers": 3,
-      "why": "The PLGA design used 0.1 to 1 percent PVA. Other papers go to 2 to 4 percent and one notes formulations at 6 percent. The observed range is wide because stabiliser demand scales with how much interface the method creates, so a double emulsion needs more than a nanoprecipitation.",
-      "sources": [
-        "10.1186/2008-2231-21-68",
-        "PMC3909165"
-      ]
-    },
-    {
-      "id": "org_to_aq",
-      "formula": "organic_to_aqueous",
-      "label": "Organic to aqueous volume ratio",
-      "unit": "v/v",
-      "dp": 3,
-      "envelope": {
-        "p5": 0.2,
-        "p95": 0.5,
-        "lo": 0.1,
-        "hi": 0.6,
-        "n": 17
-      },
-      "tier": "indicative",
-      "n_papers": 2,
-      "why": "The PLGA design varied its internal-to-organic ratio from 0.25 to 0.5. A nanoprecipitation paper injected 5 mL acetone into 25 mL aqueous, a ratio of 0.2. All formed particles.",
-      "sources": [
-        "10.1186/2008-2231-21-68"
-      ]
-    },
-    {
-      "id": "residual_organic",
-      "formula": "residual_organic",
-      "label": "Residual organic solvent",
-      "unit": "% v/v",
-      "dp": 1,
-      "envelope": {
-        "p5": 0.0,
-        "p95": 0.0,
-        "lo": 0.0,
-        "hi": 5.0,
-        "n": 17,
-        "hard_ceiling": 20.0
-      },
-      "tier": "provisional",
-      "n_papers": 3,
-      "why": "Every polymeric paper found removes the organic solvent to completion, by rotary evaporation under reduced pressure or by overnight stirring. Solvent left in the dispersion keeps the polymer swollen, so the particle never hardens and the drug leaks back out. This is a process requirement rather than a fitted range.",
-      "sources": [
-        "10.1186/2008-2231-21-68"
-      ]
-    },
-    {
-      "id": "drug_logp",
-      "formula": "passthrough:drug_logp",
-      "label": "Drug lipophilicity (logP)",
-      "unit": "",
-      "dp": 2,
-      "envelope": {
-        "p5": 1.0,
-        "p95": 5.0,
-        "lo": -2.0,
-        "hi": 7.0,
-        "n": 2
-      },
-      "tier": "indicative",
-      "n_papers": 2,
-      "why": "The widest tolerance of any class here, because the method can be matched to the drug. Nanoprecipitation and single emulsion need a lipophilic drug or it partitions into the water and is lost; a double emulsion is built specifically to carry a hydrophilic one.",
-      "sources": [
-        "ChEMBL calculated properties for the drugs in the reference set"
-      ]
-    }
-  ],
-  "process_checks": [
-    {
-      "id": "homog_rpm",
-      "label": "Homogenisation speed",
-      "unit": "rpm",
-      "dp": 0,
-      "envelope": {
-        "p5": 20000,
-        "p95": 20000,
-        "lo": 8000,
-        "hi": 24000,
-        "n": 1
-      },
-      "tier": "indicative",
-      "n_papers": 1,
-      "why": "The PLGA source homogenised its secondary emulsion at 20000 rpm for 3 min after a probe sonication at 80 percent energy for 3 min."
-    }
-  ],
-  "validation": {
-    "method": "none",
-    "specificity_lopo": null,
-    "note": "No held-out validation. All 17 runs in the primary source formed particles, so this class has no documented failures at all and cannot yet be tested for sensitivity."
+ "id": "polymeric",
+ "label": "Polymeric nanoparticle",
+ "family": "polymer",
+ "status": "provisional",
+ "notes": "Drug entrapped in a polymer matrix, made by nanoprecipitation or by single or double emulsion followed by solvent removal. Built from one fully transcribed 17-run Box-Behnken table on a double-emulsion PLGA system.",
+ "components": [
+  {
+   "role": "drug",
+   "label": "Drug",
+   "required": true
   },
-  "data_quality_notes": [
-    "The sildenafil PLGA source prints its design in coded levels (-1, 0, +1). The codes are decoded here using the factor-level line given in its methods: drug/polymer 0.05/0.13/0.2, internal-to-organic 0.25/0.38/0.5, PVA 0.1/0.55/1 percent.",
-    "That source reports no zeta potential and gives PDI only as less than 0.5 for all runs, not per run.",
-    "Organic-to-aqueous ratio could not be computed for several other polymeric papers because they print the organic volume but omit the aqueous, or the reverse."
+  {
+   "role": "polymer",
+   "label": "Polymer",
+   "required": true,
+   "options": [
+    "PLGA 50:50",
+    "PLGA 75:25",
+    "PLGA (Resomer RG503H)",
+    "PLA",
+    "PCL",
+    "Eudragit RS100",
+    "Eudragit S100",
+    "Chitosan",
+    "Albumin"
+   ]
+  },
+  {
+   "role": "stabiliser",
+   "label": "Stabiliser",
+   "required": true,
+   "options": [
+    "PVA",
+    "Poloxamer 188",
+    "Poloxamer 407",
+    "Tween 80",
+    "TPGS",
+    "Gelatin",
+    "Carbopol"
+   ]
+  }
+ ],
+ "process": [
+  {
+   "id": "method",
+   "label": "Method of preparation",
+   "type": "method",
+   "required": true
+  },
+  {
+   "id": "organic_ml",
+   "label": "Organic phase volume",
+   "unit": "mL",
+   "required": true
+  },
+  {
+   "id": "aqueous_ml",
+   "label": "Aqueous phase volume",
+   "unit": "mL",
+   "required": true
+  },
+  {
+   "id": "solvent_removed",
+   "label": "Organic solvent fully removed",
+   "type": "bool",
+   "required": true
+  },
+  {
+   "id": "homog_rpm",
+   "label": "Homogenisation speed",
+   "unit": "rpm",
+   "required": false
+  },
+  {
+   "id": "sonication_min",
+   "label": "Sonication time",
+   "unit": "min",
+   "required": false
+  },
+  {
+   "id": "drug_logp",
+   "label": "Drug logP",
+   "unit": "",
+   "required": false,
+   "auto": "drug"
+  },
+  {
+   "id": "drug_mw",
+   "label": "Drug molecular weight",
+   "unit": "g/mol",
+   "required": false,
+   "auto": "drug"
+  }
+ ],
+ "derived": [
+  {
+   "id": "drug_to_polymer",
+   "formula": "drug_to_polymer",
+   "label": "Drug to polymer ratio",
+   "unit": "w/w",
+   "dp": 3,
+   "envelope": {
+    "p5": 0.05,
+    "p95": 0.2,
+    "lo": 0.05,
+    "hi": 0.25,
+    "n": 17
+   },
+   "tier": "indicative",
+   "n_papers": 3,
+   "why": "The 17-run PLGA design spanned 0.05 to 0.2 and every run formed particles, but entrapment fell sharply as the ratio rose: 62 percent at the low level against 14 to 35 percent at the high level. Other papers report 1:10 to 1:20 drug to polymer, which is the same 0.05 to 0.1 region. More drug per polymer costs entrapment.",
+   "sources": [
+    "10.1186/2008-2231-21-68",
+    "PMC3909165"
+   ]
+  },
+  {
+   "id": "stab_pct_wv",
+   "formula": "stabiliser_conc",
+   "label": "Stabiliser concentration",
+   "unit": "% w/v",
+   "dp": 2,
+   "envelope": {
+    "p5": 0.1,
+    "p95": 2.0,
+    "lo": 0.1,
+    "hi": 6.0,
+    "n": 17
+   },
+   "tier": "indicative",
+   "n_papers": 3,
+   "why": "The PLGA design used 0.1 to 1 percent PVA. Other papers go to 2 to 4 percent and one notes formulations at 6 percent. The observed range is wide because stabiliser demand scales with how much interface the method creates, so a double emulsion needs more than a nanoprecipitation.",
+   "sources": [
+    "10.1186/2008-2231-21-68",
+    "PMC3909165"
+   ]
+  },
+  {
+   "id": "org_to_aq",
+   "formula": "organic_to_aqueous",
+   "label": "Organic to aqueous volume ratio",
+   "unit": "v/v",
+   "dp": 3,
+   "envelope": {
+    "p5": 0.2,
+    "p95": 0.5,
+    "lo": 0.1,
+    "hi": 0.6,
+    "n": 17
+   },
+   "tier": "indicative",
+   "n_papers": 2,
+   "why": "The PLGA design varied its internal-to-organic ratio from 0.25 to 0.5. A nanoprecipitation paper injected 5 mL acetone into 25 mL aqueous, a ratio of 0.2. All formed particles.",
+   "sources": [
+    "10.1186/2008-2231-21-68"
+   ]
+  },
+  {
+   "id": "residual_organic",
+   "formula": "residual_organic",
+   "label": "Residual organic solvent",
+   "unit": "% v/v",
+   "dp": 1,
+   "envelope": {
+    "p5": 0.0,
+    "p95": 0.0,
+    "lo": 0.0,
+    "hi": 5.0,
+    "n": 17,
+    "hard_ceiling": 20.0
+   },
+   "tier": "provisional",
+   "n_papers": 3,
+   "why": "Every polymeric paper found removes the organic solvent to completion, by rotary evaporation under reduced pressure or by overnight stirring. Solvent left in the dispersion keeps the polymer swollen, so the particle never hardens and the drug leaks back out. This is a process requirement rather than a fitted range.",
+   "sources": [
+    "10.1186/2008-2231-21-68"
+   ]
+  },
+  {
+   "id": "drug_logp",
+   "formula": "passthrough:drug_logp",
+   "label": "Drug lipophilicity (logP)",
+   "unit": "",
+   "dp": 2,
+   "envelope": {
+    "p5": 1.0,
+    "p95": 5.0,
+    "lo": -2.0,
+    "hi": 7.0,
+    "n": 2
+   },
+   "tier": "indicative",
+   "n_papers": 2,
+   "why": "The widest tolerance of any class here, because the method can be matched to the drug. Nanoprecipitation and single emulsion need a lipophilic drug or it partitions into the water and is lost; a double emulsion is built specifically to carry a hydrophilic one.",
+   "sources": [
+    "ChEMBL calculated properties for the drugs in the reference set"
+   ]
+  }
+ ],
+ "process_checks": [
+  {
+   "id": "homog_rpm",
+   "label": "Homogenisation speed",
+   "unit": "rpm",
+   "dp": 0,
+   "envelope": {
+    "p5": 20000,
+    "p95": 20000,
+    "lo": 8000,
+    "hi": 24000,
+    "n": 1
+   },
+   "tier": "indicative",
+   "n_papers": 1,
+   "why": "The PLGA source homogenised its secondary emulsion at 20000 rpm for 3 min after a probe sonication at 80 percent energy for 3 min."
+  }
+ ],
+ "validation": {
+  "method": "none",
+  "specificity_lopo": null,
+  "note": "No held-out validation. All 17 runs in the primary source formed particles, so this class has no documented failures at all and cannot yet be tested for sensitivity."
+ },
+ "data_quality_notes": [
+  "The sildenafil PLGA source prints its design in coded levels (-1, 0, +1). The codes are decoded here using the factor-level line given in its methods: drug/polymer 0.05/0.13/0.2, internal-to-organic 0.25/0.38/0.5, PVA 0.1/0.55/1 percent.",
+  "That source reports no zeta potential and gives PDI only as less than 0.5 for all runs, not per run.",
+  "Organic-to-aqueous ratio could not be computed for several other polymeric papers because they print the organic volume but omit the aqueous, or the reverse."
+ ],
+ "sources": [
+  {
+   "doi": "10.1186/2008-2231-21-68",
+   "rows": 17,
+   "design": "Box-Behnken",
+   "drug": "sildenafil citrate",
+   "polymer": "PLGA Resomer RG503H 50:50",
+   "provenance": "full text, transcribed"
+  },
+  {
+   "doi": "PMC3909165",
+   "rows": 0,
+   "design": "3x3 factorial",
+   "drug": "nimesulide",
+   "polymer": "PLGA",
+   "provenance": "snippet"
+  }
+ ],
+ "methods": [
+  {
+   "id": "nanoprecipitation",
+   "label": "Nanoprecipitation (solvent displacement)",
+   "requires": [
+    "organic_ml",
+    "aqueous_ml",
+    "solvent_removed"
+   ],
+   "note": "A water-miscible solvent carrying the polymer is injected into water. Simplest and most reproducible, but it works well only for lipophilic drugs; a water-soluble drug will partition straight into the aqueous phase and entrapment collapses."
+  },
+  {
+   "id": "single_emulsion",
+   "label": "Single emulsion (o/w) and solvent evaporation",
+   "requires": [
+    "organic_ml",
+    "aqueous_ml",
+    "solvent_removed",
+    "homog_rpm"
+   ],
+   "note": "For lipophilic drugs. A water-immiscible solvent is emulsified into aqueous stabiliser, then removed."
+  },
+  {
+   "id": "double_emulsion",
+   "label": "Double emulsion (w/o/w)",
+   "requires": [
+    "organic_ml",
+    "aqueous_ml",
+    "solvent_removed",
+    "homog_rpm"
+   ],
+   "note": "The route for hydrophilic drugs and proteins. It creates far more interface than the other methods, so it needs more stabiliser; entrapment is usually lower and more variable."
+  },
+  {
+   "id": "salting_out",
+   "label": "Salting out",
+   "requires": [
+    "organic_ml",
+    "aqueous_ml",
+    "solvent_removed"
+   ],
+   "note": "Avoids heat and sonication, so it suits sensitive drugs, but needs extensive washing to remove the salt."
+  }
+ ],
+ "corpus": {
+  "articles": 75,
+  "identifiers": [
+   "PMC10141202",
+   "PMC10216303",
+   "PMC10223903",
+   "PMC10329752",
+   "PMC10372405",
+   "PMC10761803",
+   "PMC11049099",
+   "PMC11285313",
+   "PMC11344575",
+   "PMC11515557",
+   "PMC11859156",
+   "10.3389/fbioe.2025.1617022",
+   "PMC12372591",
+   "10.3390/pharmaceutics17101351",
+   "PMC12643545",
+   "PMC12795844",
+   "PMC12810800",
+   "PMC13086728",
+   "PMC13165678",
+   "PMC13257120",
+   "PMC13306333",
+   "PMC2519087",
+   "PMC3115851",
+   "PMC3181156",
+   "PMC3184929",
+   "PMC3215163",
+   "PMC3568117",
+   "PMC3727910",
+   "PMC4106449",
+   "PMC4247144",
+   "PMC4284797",
+   "PMC4383223",
+   "PMC4576773",
+   "PMC4839549",
+   "PMC5333474",
+   "PMC6487415",
+   "PMC6651109",
+   "PMC6722980",
+   "PMC7032215",
+   "PMC7034065",
+   "PMC7189558",
+   "PMC7310995",
+   "PMC7432955",
+   "PMC7462482",
+   "PMC7898708",
+   "PMC8431343",
+   "PMC8541650",
+   "PMC8576731",
+   "PMC8583856",
+   "PMC8676622",
+   "PMC8705938",
+   "10.3390/polym14010144",
+   "PMC8747314",
+   "PMC8772891",
+   "PMC8878443",
+   "PMC8964068",
+   "PMC9352036",
+   "PMC9689791",
+   "PMC9745979",
+   "PMC9822989",
+   "PMC9835547",
+   "PMC9906966",
+   "PMC9936887",
+   "PMC10377033",
+   "PMC11447355",
+   "PMC11845113",
+   "PMC12049359",
+   "PMC12288292",
+   "10.3389/fbioe.2026.1735885",
+   "PMC5133193",
+   "PMC6136991",
+   "PMC8248937"
   ],
-  "sources": [
-    {
-      "doi": "10.1186/2008-2231-21-68",
-      "rows": 17,
-      "design": "Box-Behnken",
-      "drug": "sildenafil citrate",
-      "polymer": "PLGA Resomer RG503H 50:50",
-      "provenance": "full text, transcribed"
-    },
-    {
-      "doi": "PMC3909165",
-      "rows": 0,
-      "design": "3x3 factorial",
-      "drug": "nimesulide",
-      "polymer": "PLGA",
-      "provenance": "snippet"
-    }
-  ],
-  "methods": [
-    {
-      "id": "nanoprecipitation",
-      "label": "Nanoprecipitation (solvent displacement)",
-      "requires": [
-        "organic_ml",
-        "aqueous_ml",
-        "solvent_removed"
-      ],
-      "note": "A water-miscible solvent carrying the polymer is injected into water. Simplest and most reproducible, but it works well only for lipophilic drugs; a water-soluble drug will partition straight into the aqueous phase and entrapment collapses."
-    },
-    {
-      "id": "single_emulsion",
-      "label": "Single emulsion (o/w) and solvent evaporation",
-      "requires": [
-        "organic_ml",
-        "aqueous_ml",
-        "solvent_removed",
-        "homog_rpm"
-      ],
-      "note": "For lipophilic drugs. A water-immiscible solvent is emulsified into aqueous stabiliser, then removed."
-    },
-    {
-      "id": "double_emulsion",
-      "label": "Double emulsion (w/o/w)",
-      "requires": [
-        "organic_ml",
-        "aqueous_ml",
-        "solvent_removed",
-        "homog_rpm"
-      ],
-      "note": "The route for hydrophilic drugs and proteins. It creates far more interface than the other methods, so it needs more stabiliser; entrapment is usually lower and more variable."
-    },
-    {
-      "id": "salting_out",
-      "label": "Salting out",
-      "requires": [
-        "organic_ml",
-        "aqueous_ml",
-        "solvent_removed"
-      ],
-      "note": "Avoids heat and sonication, so it suits sensitive drugs, but needs extensive washing to remove the salt."
-    }
-  ]
+  "with_identifier": 72,
+  "already_extracted": 0,
+  "source": "01_Master_OA_Articles.csv, merged 2026-12-09",
+  "note": "Open access articles collected for this class. The envelopes in this file were derived from them. Not every article yields every parameter, so a parameter's own n is the number of formulations behind that envelope, not this figure."
+ },
+ "evidence": {
+  "papers": 72,
+  "lopo_tested": false,
+  "eligible_for_validated": true,
+  "note": "Validated means eight or more papers and leave-one-paper-out testing that the envelopes actually predict. This class has the papers but the testing has not been run, so it stays provisional."
+ }
 }

@@ -125,6 +125,24 @@ const FORMULAS = {
     const st = roleMass(ctx.norm, "stabiliser"), cs = roleMass(ctx.norm, "cosurfactant");
     return cs > 0 ? st / cs : null;
   },
+  // A self-emulsifying preconcentrate has no water in it, so its fractions are
+  // taken over the preconcentrate itself. Using the hydrated formulas here
+  // would divide by an aqueous volume that does not exist.
+  preconcentrate_total(ctx) {
+    return roleMass(ctx.norm, "oil") + roleMass(ctx.norm, "surfactant")
+         + roleMass(ctx.norm, "stabiliser") + roleMass(ctx.norm, "cosurfactant")
+         + roleMass(ctx.norm, "drug");
+  },
+  smix_pct_anhydrous(ctx) {
+    const tot = FORMULAS.preconcentrate_total(ctx);
+    const sm = roleMass(ctx.norm, "surfactant") + roleMass(ctx.norm, "stabiliser")
+             + roleMass(ctx.norm, "cosurfactant");
+    return tot > 0 ? 100 * sm / tot : null;
+  },
+  oil_pct_anhydrous(ctx) {
+    const tot = FORMULAS.preconcentrate_total(ctx);
+    return tot > 0 ? 100 * roleMass(ctx.norm, "oil") / tot : null;
+  },
   organic_to_aqueous(ctx) {
     const aq = ctx.process.aqueous_ml || 0;
     return aq > 0 ? (ctx.process.organic_ml || 0) / aq : null;
@@ -217,6 +235,7 @@ function evalRules(rulesDoc, carrierClass, ctx, derivedByIndex) {
     if (!(rule.classes || []).includes(classId)) continue;
     const w = rule.when || {};
     let fires = true;
+    let tcInfo = null;
 
     if (w.roles_include) {
       for (const [role, names] of Object.entries(w.roles_include)) {
@@ -245,6 +264,25 @@ function evalRules(rulesDoc, carrierClass, ctx, derivedByIndex) {
         if (ctx.process[k] !== want) { fires = false; break; }
       }
     }
+    // Hydrating below the bilayer's gel-to-liquid transition temperature is a
+    // classic reason vesicles never close. The limit is not a fixed number: it
+    // is the highest Tc among the components that form the bilayer, so it is
+    // read from the materials table rather than written into the rule.
+    if (fires && w.process_below_material_tc) {
+      const roles = w.process_below_material_tc.roles || [];
+      const key = w.process_below_material_tc.process || "process_temp_c";
+      const temp = Number(ctx.process[key]);
+      let highest = null, who = null;
+      for (const c of ctx.norm) {
+        if (!roles.includes(c.role) || !(c.mg > 0)) continue;
+        const m = lookup(ctx.materials, c.name);
+        if (m && Number.isFinite(m.tc_c) && (highest === null || m.tc_c > highest)) {
+          highest = m.tc_c; who = c.name;
+        }
+      }
+      if (highest === null || !Number.isFinite(temp) || temp >= highest) fires = false;
+      else { tcInfo = { limit: highest, material: who, temp }; }
+    }
     if (fires && w.derived_below) {
       for (const [k, lim] of Object.entries(w.derived_below)) {
         const v = derivedByIndex[k];
@@ -253,7 +291,12 @@ function evalRules(rulesDoc, carrierClass, ctx, derivedByIndex) {
     }
 
     if (fires) out.push({
-      id: rule.id, flag: rule.severity, label: rule.message,
+      id: rule.id, flag: rule.severity,
+      // Fill the real numbers into the message, so the reader sees the actual
+      // temperature and material rather than a general warning.
+      label: tcInfo
+        ? rule.message.replace("{tc}", tcInfo.limit).replace("{material}", tcInfo.material).replace("{temp}", tcInfo.temp)
+        : rule.message,
       why: rule.detail, sources: rule.sources || [],
       n_papers: rule.n_papers, kind: "rule"
     });
