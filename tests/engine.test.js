@@ -326,3 +326,44 @@ describe("composition rules", () => {
     expect(r.rules.length).toBeGreaterThan(0);
   });
 });
+
+describe("the spanlastic edge activator ceiling (PMC9143367)", () => {
+  // A D-optimal mixture study runs Span to Tween 80 from 9:1 to 1:9 by parts of
+  // total surfactant. All 17 runs formed. The four runs at 1:9, which is 90% w/w
+  // edge activator, measured 146.66, 192.82, 391.51 and 647.03 nm.
+  // doi:10.3390/pharmaceutics14051024
+  //
+  // The class file carried hard_ceiling 63.1 with the reason "nothing above
+  // 63.1% w/w has been reported to form vesicles". That reason is false, and a
+  // hard bound bypasses tier capping, so the app returned FAIL for a composition
+  // a paper reports as forming. A band this far outside the central range should
+  // warn, not fail.
+  const atRatio = ea => ({
+    components: [
+      { role: "drug", name: "Isradipine", amount: 20, unit: "mg" },
+      { role: "bilayer_former", name: "Span 60", amount: 100 - ea, unit: "mg" },
+      { role: "edge_activator", name: "Tween 80", amount: ea, unit: "mg" }
+    ],
+    process: { organic_ml: 5, aqueous_ml: 10, solvent_removed: true, process_temp_c: 65, sonication_min: 5 }
+  });
+  const ea = r => r.results.find(x => x.id === "ea_pct_ww");
+
+  it("does not fail a reported-formed batch at 90% w/w", () => {
+    expect(ea(run(atRatio(90), "spanlastic")).flag).not.toBe("FAIL");
+  });
+
+  it("still cautions there, because it is far outside the central band", () => {
+    expect(ea(run(atRatio(90), "spanlastic")).flag).toBe("CAUTION");
+  });
+
+  it("keeps the central band, which 410 batches in 43 papers reproduce", () => {
+    const env = h.loadClass("spanlastic").derived.find(d => d.id === "ea_pct_ww").envelope;
+    expect([env.p5, env.p95]).toEqual([10.0, 50.0]);
+  });
+
+  it("no longer claims nothing above the ceiling has been reported", () => {
+    const d = h.loadClass("spanlastic").derived.find(x => x.id === "ea_pct_ww");
+    expect(d.envelope.hard_ceiling).toBeUndefined();
+    expect(d.why).not.toMatch(/nothing above/i);
+  });
+});

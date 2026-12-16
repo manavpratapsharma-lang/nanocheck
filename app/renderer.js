@@ -964,10 +964,19 @@ function renderReference() {
 
   b.appendChild(el("h3", { text: "Validation, spanlastic class" }));
   const s = el("div", { class: "stat" });
-  [["Specificity, leave-one-paper-out", "86%"], ["Published formulations correctly passed", "98 / 114"],
-   ["Documented failures caught", "2 / 3"], ["Papers in the reference set", "11"]]
-    .forEach(([k, v]) => { s.append(el("div", { text: k }), el("div", { text: v })); });
+  // Read these from the class file. They changed once already while this panel
+  // carried its own copy, and the page then showed figures the data did not support.
+  const sp = CFG.classes.find(c => c.id === "spanlastic") || {};
+  const V = sp.validation || {}, EV = sp.evidence || {};
+  const ratio = (a, b) => (a != null && b != null) ? `${a} / ${b}` : "not tested";
+  [["Specificity, leave-one-paper-out",
+    V.specificity_lopo != null ? Math.round(V.specificity_lopo * 100) + "%" : "not tested"],
+   ["Published formulations correctly passed", ratio(V.passed, V.total)],
+   ["Documented failures caught", ratio(V.failures_caught, V.failures_tested)],
+   ["Papers in the reference set", EV.papers != null ? String(EV.papers) : "not recorded"]]
+    .forEach(([k, val]) => { s.append(el("div", { text: k }), el("div", { text: val })); });
   b.appendChild(s);
+  if (V.measured_on) b.appendChild(el("p", { class: "muted", text: "Measured on " + V.measured_on }));
   b.appendChild(el("p", { text: "The envelope is rebuilt from scratch excluding each paper before that paper is tested, so the specificity is not circular. The missed failure was Span 80 at 50% edge activator, which sits inside the composition envelope and failed because of surfactant alkyl chain grade. A composition check cannot see that." }));
 
   b.appendChild(el("h3", { text: "Carrier classes" }));
