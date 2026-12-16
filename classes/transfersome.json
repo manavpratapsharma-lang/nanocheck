@@ -1,9 +1,9 @@
 {
  "id": "transfersome",
- "label": "Transfersome / ethosome",
+ "label": "Transfersome",
  "family": "vesicle",
  "status": "provisional",
- "notes": "An ultradeformable phospholipid vesicle. A transfersome uses an edge activator to soften the bilayer; an ethosome uses a high ethanol fraction instead. Both are built on phosphatidylcholine rather than a Span, which is what separates them from a spanlastic.",
+ "notes": "An ultradeformable phospholipid vesicle. A transfersome uses an edge activator to soften the bilayer; an ethosome uses a high ethanol fraction instead. Both are built on phosphatidylcholine rather than a Span, which is what separates them from a spanlastic. Ethosomes and transethosomes now have class files of their own, so this file covers edge activator transfersomes only, rebuilt from 679 formulations in 69 open access papers.",
  "components": [
   {
    "role": "drug",
@@ -108,16 +108,16 @@
    "unit": "% w/w",
    "dp": 1,
    "envelope": {
-    "p5": 5.0,
-    "p95": 40.0,
-    "lo": 5.0,
-    "hi": 50.0,
-    "n": 8,
-    "source": "ENV-016"
+    "p5": 4.99,
+    "p95": 50.0,
+    "lo": 1.0,
+    "hi": 80.0,
+    "n": 490,
+    "source": "ENV-016, rebuilt from the open access corpus"
    },
-   "tier": "indicative",
-   "n_papers": 3,
-   "why": "Reported phospholipid to edge activator ratios run from 95:5 to 75:25, which is 5 to 25 percent. One study's 80:20 formulation was its best at 118.6 nm. Unlike a spanlastic, which tolerates up to about 50 percent, the phospholipid bilayer appears to need far less edge activator before it comes apart. Share of phospholipid plus edge activator. Above 20 percent the reports turn cautionary.",
+   "tier": "provisional",
+   "n_papers": 51,
+   "why": "Rebuilt from 490 batches in 51 papers, which replaces a band taken from 8 formulations in 3 papers. The phospholipid bilayer turns out to tolerate about as much edge activator as a Span bilayer, not far less: the ninety-fifth percentile is 50 percent w/w and formed batches reach 80. The 23 failed batches in the set span 5 to 33 percent w/w, so a high edge activator fraction is not what distinguishes them. This band says where people have been, not where a formulation works. Above 20 percent the individual reports still turn cautionary on entrapment and size.",
    "sources": [
     "10.1016/j.ajps.2018.02.004",
     "PMC10305085",
@@ -130,10 +130,16 @@
    "label": "Drug to phospholipid ratio",
    "unit": "w/w",
    "dp": 3,
-   "envelope": null,
-   "tier": "none",
-   "n_papers": 0,
-   "why": "Not populated. The transfersome papers found state the phospholipid amount and the active's percentage but not against a common basis, so no honest ratio can be computed.",
+   "envelope": {
+    "p5": 0.01,
+    "p95": 1.41,
+    "lo": 0.0,
+    "hi": 2.0,
+    "n": 382
+   },
+   "tier": "provisional",
+   "n_papers": 42,
+   "why": "This check was empty because the papers then held did not state drug and phospholipid against a common basis. 382 batches in 42 papers of the open access corpus do, with a median of 0.12. A handful of batches load drug at up to ten times the phospholipid mass and still report vesicles; the upper figure is held at 2.0 because those outliers are single rows rather than a populated tail, and that choice is a judgement, not a measurement.",
    "sources": []
   },
   {
@@ -164,16 +170,16 @@
    "unit": "% v/v",
    "dp": 0,
    "envelope": {
-    "p5": 20,
-    "p95": 40,
-    "lo": 15,
-    "hi": 45,
-    "n": 11,
-    "hard_ceiling": 60
+    "p5": 5.0,
+    "p95": 10.0,
+    "lo": 0.0,
+    "hi": 20.0,
+    "n": 26,
+    "hard_removed": "Hard ceiling 60 removed 16 December 2026: it stated no physical basis, and the 20 to 40 percent window it sat above belonged to ethosomes, which now have a class file of their own."
    },
    "tier": "provisional",
-   "n_papers": 3,
-   "why": "Three independent studies converge on a working window of 20 to 40 percent. Four formulations at 50 percent were discarded as unstable in one; a second reported precipitation and vesicle disruption at 50 and 60 percent; a third found 40 percent already enlarged vesicles to 201.6 nm by destabilising the membrane. Below about 15 percent the problem flips from structure to solubility: at 10 percent, one study's active would not dissolve at all. This is the only envelope in the tool outside the spanlastic class with three papers behind it."
+   "n_papers": 5,
+   "why": "Ethanol here is a co-solvent in the hydration phase, not the softening agent, which is what separates a transfersome from an ethosome. Across 26 batches in 5 transfersome papers it sits at 5 to 10 percent v/v and reaches 20. The earlier 20 to 40 percent window was built from papers that are ethosomes by composition, and it has moved to the ethosome class file along with them. The reports of precipitation and vesicle disruption at 50 and 60 percent belong there too."
   }
  ],
  "validation": {
@@ -184,7 +190,9 @@
  "data_quality_notes": [
   "Seven failed formulations from one study (invasomes IV-2, IV-4, IV-5, IV-7 and transfersomes Tr-3, Tr-8, Tr-13) are described only as a yellow colloidal precipitate with all responses not determined. Their compositions are not given in the extract, so they are known failures that cannot yet be placed on any axis.",
   "Most of this class's data came through ResearchGate and Academia mirrors rather than publisher full text, and is marked snippet-level. Re-fetch before treating any of it as gold.",
-  "One study's ethanol is printed as percent w/v while two others use percent v/v. They are not the same basis and no conversion has been applied."
+  "One study's ethanol is printed as percent w/v while two others use percent v/v. They are not the same basis and no conversion has been applied.",
+  "The ethanol band moved from 20 to 40 percent down to 5 to 10 percent because the papers behind the old window are ethosomes by composition and have moved to the ethosome class file. A recipe that was inside the old band at 30 percent ethanol now reads as a CAUTION here and should probably be checked as an ethosome instead.",
+  "The rows behind the rebuilt bands are not committed to this repository, so the percentiles cannot be recomputed from it and leave-one-paper-out cannot be re-run from it."
  ],
  "sources": [
   {

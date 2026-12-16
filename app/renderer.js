@@ -988,11 +988,14 @@ function renderReference() {
     b.appendChild(card);
   });
 
-  const withSrc = CFG.classes.find(c => (c.sources || []).some(x => x.startsWith("10.")));
+  // A class file may list sources as bare DOI strings or as one object per paper.
+  // Calling startsWith on the object form threw and left the whole panel blank.
+  const doiOf = x => (typeof x === "string" ? x : (x && x.doi) || "");
+  const withSrc = CFG.classes.find(c => (c.sources || []).some(x => doiOf(x).startsWith("10.")));
   if (withSrc) {
     b.appendChild(el("h3", { text: "Reference set" }));
     b.appendChild(el("p", { text: "Every row in the envelope is traceable to one of these papers." }));
-    withSrc.sources.filter(x => x.startsWith("10.")).forEach(d => {
+    withSrc.sources.map(doiOf).filter(x => x.startsWith("10.")).forEach(d => {
       const a = el("span", { class: "doi", text: d });
       a.addEventListener("click", () => window.api.openExternal("https://doi.org/" + d));
       b.appendChild(a);

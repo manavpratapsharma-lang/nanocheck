@@ -144,15 +144,17 @@
       "unit": "% v/v",
       "dp": 1,
       "envelope": {
-        "p5": 20,
-        "p95": 35,
-        "lo": 10,
+        "p5": 4.0,
+        "p95": 40.0,
+        "lo": 2.0,
         "hi": 55.0,
-        "n": null,
-        "source": "ENV-035",
-        "hard_removed": "Hard ceiling 40 removed 16 December 2026: 8 formed batches in 2 papers reach 55% v/v."
+        "n": 331,
+        "source": "ENV-035, rebuilt from the open access corpus",
+        "hard_removed": "Hard ceiling 40 removed 16 December 2026: 8 formed batches in 2 papers reach 55% v/v. Not reintroduced: the rebuilt band puts the ninety-fifth percentile at exactly 40 percent, so a quarter of the upper tail would have been failed by it."
       },
-      "why": "Narrower than a plain ethosome because the edge activator already fluidises the bilayer. Below 10 to 15 percent entrapment falls away. At 40 percent and above, with a bile salt or surfactant present, the vesicles are reported to come apart; one study saw entrapment fall from 80.1 to 54.2 percent at that point."
+      "tier": "provisional",
+      "n_papers": 27,
+      "why": "Rebuilt from 331 formed batches in 27 papers: fifth and ninety-fifth percentiles 4 and 40 percent v/v, median 30 percent, formed up to 55 percent. The band runs lower at the bottom end than a plain ethosome because the edge activator does part of the softening. One study still saw entrapment fall from 80.1 to 54.2 percent above 40 percent, so the upper tail is explored but not comfortable."
     },
     {
       "id": "ea_pct_ww",
@@ -161,15 +163,17 @@
       "unit": "% w/w of PL+EA",
       "dp": 1,
       "envelope": {
-        "p5": 10,
-        "p95": 20,
-        "lo": 10,
+        "p5": 4.76,
+        "p95": 38.75,
+        "lo": 0.0,
         "hi": 93.75,
-        "n": null,
-        "source": "ENV-036",
-        "hard_removed": "Hard ceiling 25.08 removed 16 December 2026: 34 formed batches in 7 papers reach 93.75% w/w."
+        "n": 292,
+        "source": "ENV-036, rebuilt from the open access corpus",
+        "hard_removed": "Hard ceiling 25.08 removed 16 December 2026: 34 formed batches in 7 papers reach 93.75% w/w. Not reintroduced: the rebuilt band puts the ninety-fifth percentile at 38.75 percent, well above the old ceiling."
       },
-      "why": "Above about 20 to 25 percent the mixture forms mixed micelles and entrapment collapses. Cremophor RH40 has been reported to crystallise in this role."
+      "tier": "provisional",
+      "n_papers": 24,
+      "why": "Rebuilt from 292 formed batches in 24 papers, median 13.66 percent. PMC9956959 runs Span 80 at roughly 70 to 94 percent of the bilayer mass and still reports vesicles with 44 to 82 percent entrapment, which is why the full observed range reaches 93.75 percent while the ninety-fifth percentile sits near 39. Above about 20 to 25 percent entrapment usually falls, and Cremophor RH40 has been reported to crystallise in this role, so the upper tail is explored rather than recommended."
     },
     {
       "id": "pl_pct_wv",
@@ -178,14 +182,50 @@
       "unit": "mg/mL final",
       "dp": 2,
       "envelope": {
-        "p5": 9,
-        "p95": 30,
-        "lo": 6,
-        "hi": 40,
-        "n": null,
-        "source": "ENV-037"
+        "p5": 7.5,
+        "p95": 30.0,
+        "lo": 5.0,
+        "hi": 40.0,
+        "n": 34,
+        "source": "ENV-037, rebuilt from the open access corpus"
       },
-      "why": "Reported as 0.9 to 3.0 percent w/v. At 2.7 to 4.0 percent the vesicles enlarge to 350 to 757 nm."
+      "tier": "provisional",
+      "n_papers": 5,
+      "why": "Only 34 batches in 5 papers print both the phospholipid mass and a final volume, so this band rests on a small part of the corpus. At 27 to 40 mg/mL the vesicles enlarge to 350 to 757 nm."
+    },
+    {
+      "id": "drug_ratio",
+      "formula": "drug_to_bilayer",
+      "label": "Drug to phospholipid",
+      "unit": "by mass",
+      "dp": 2,
+      "envelope": {
+        "p5": 0.0,
+        "p95": 1.29,
+        "lo": 0.0,
+        "hi": 2.0,
+        "n": 206
+      },
+      "tier": "provisional",
+      "n_papers": 18,
+      "why": "Rebuilt from 206 batches in 18 papers, median 0.14."
+    },
+    {
+      "id": "chol_pct_ww",
+      "formula": "sterol_fraction",
+      "label": "Cholesterol",
+      "unit": "% w/w",
+      "dp": 1,
+      "envelope": {
+        "p5": 0.24,
+        "p95": 37.29,
+        "lo": 0.0,
+        "hi": 75.0,
+        "n": 62
+      },
+      "tier": "provisional",
+      "n_papers": 7,
+      "why": "Cholesterol is optional in this class and most published transethosomes use none. Rebuilt from 62 batches in 7 papers, reaching 75 percent of the bilayer mass."
     },
     {
       "id": "drug_logp",
@@ -206,7 +246,153 @@
   "validation": {
     "note": "Envelopes come from the projects open access corpus. Leave-one-paper-out testing has not been run for this class, so it stays provisional and cannot report a FAIL on a band alone."
   },
-  "sources": [],
+  "sources": [
+    {
+      "doi": "10.2147/DDDT.S158018",
+      "pmcid": "PMC5898596",
+      "rows": 81
+    },
+    {
+      "doi": "10.3390/gels9050400",
+      "pmcid": "PMC10217343",
+      "rows": 18
+    },
+    {
+      "doi": "10.3390/gels9040322",
+      "pmcid": "PMC10137727",
+      "rows": 17
+    },
+    {
+      "doi": "10.1016/j.ijpx.2025.100376",
+      "pmcid": "PMC12396476",
+      "rows": 16
+    },
+    {
+      "doi": "10.3390/gels9090767",
+      "pmcid": "PMC10530999",
+      "rows": 15
+    },
+    {
+      "doi": "10.2147/IJN.S196771",
+      "pmcid": "PMC6421897",
+      "rows": 15
+    },
+    {
+      "doi": "10.1080/10717544.2023.2251720",
+      "pmcid": "PMC10472853",
+      "rows": 14
+    },
+    {
+      "doi": "10.1021/acsomega.4c01718",
+      "pmcid": "PMC11209886",
+      "rows": 14
+    },
+    {
+      "doi": "10.1080/10717544.2023.2173338",
+      "pmcid": "PMC9943251",
+      "rows": 14
+    },
+    {
+      "doi": "10.3390/gels9020137",
+      "pmcid": "PMC9956959",
+      "rows": 14
+    },
+    {
+      "doi": "10.3390/gels9100791",
+      "pmcid": "PMC10606654",
+      "rows": 13
+    },
+    {
+      "doi": "10.1038/s41598-025-19050-2",
+      "pmcid": "PMC12508095",
+      "rows": 12
+    },
+    {
+      "doi": "10.2147/IJN.S477001",
+      "pmcid": "PMC11552413",
+      "rows": 11
+    },
+    {
+      "doi": "10.3390/antiox10050768",
+      "pmcid": "PMC8150765",
+      "rows": 11
+    },
+    {
+      "doi": "10.2147/IJN.S86186",
+      "pmcid": "PMC4583114",
+      "rows": 10
+    },
+    {
+      "doi": "10.1080/10717544.2025.2512620",
+      "pmcid": "PMC12135089",
+      "rows": 9
+    },
+    {
+      "doi": "10.3390/pharmaceutics15102391",
+      "pmcid": "PMC10609874",
+      "rows": 9
+    },
+    {
+      "doi": "10.3390/pharmaceutics15112537",
+      "pmcid": "PMC10675164",
+      "rows": 9
+    },
+    {
+      "doi": "10.3390/pharmaceutics15010022",
+      "pmcid": "PMC9864437",
+      "rows": 9
+    },
+    {
+      "doi": "10.3390/molecules27103347",
+      "pmcid": "PMC9144605",
+      "rows": 8
+    },
+    {
+      "doi": "10.3389/fbioe.2026.1963532",
+      "pmcid": "PMC13696495",
+      "rows": 6
+    },
+    {
+      "doi": "10.3390/ijms23158756",
+      "pmcid": "PMC9369351",
+      "rows": 5
+    },
+    {
+      "doi": "10.3390/pharmaceutics17040400",
+      "pmcid": "PMC12030721",
+      "rows": 4
+    },
+    {
+      "doi": "10.3390/pharmaceutics14051038",
+      "pmcid": "PMC9147749",
+      "rows": 4
+    },
+    {
+      "doi": "10.2147/IJN.S188842",
+      "pmcid": "PMC6504668",
+      "rows": 4
+    },
+    {
+      "doi": "10.2147/DDDT.S327860",
+      "pmcid": "PMC8590984",
+      "rows": 3
+    },
+    {
+      "doi": "10.2147/IJN.S400604",
+      "pmcid": "PMC10024879",
+      "rows": 3
+    },
+    {
+      "doi": "10.3390/ijms232315112",
+      "pmcid": "PMC9736248",
+      "rows": 2
+    }
+  ],
+  "data_quality_notes": [
+    "The rows behind these rebuilt bands are not committed to this repository, so the percentiles cannot be recomputed from it and leave-one-paper-out cannot be run from it.",
+    "PMC9956959 is the reason the edge activator ceiling is so high: Span 80 at roughly 70 to 94% of bilayer mass, vesicles reported, entrapment 44 to 82%. Worth reading before the band is trusted at the top end.",
+    "PMC9695338's replicate batches disagree by about 23% on drug load while other replicates in the same table are identical even in their standard deviations."
+  ],
   "expected": {
     "note": "What published ethosomes measured, for comparison after the batch is made. These are outcomes, not inputs, so NanoCheck does not gate on them.",
     "size_nm": {
