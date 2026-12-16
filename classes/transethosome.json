@@ -389,7 +389,7 @@
     }
   ],
   "data_quality_notes": [
-    "The rows behind these rebuilt bands are not committed to this repository, so the percentiles cannot be recomputed from it and leave-one-paper-out cannot be run from it.",
+    "Every band in this file recomputes from data/raw/corpus_2632_rows.csv. Leave-one-paper-out has still not been run, which is what keeps this class provisional rather than validated.",
     "PMC9956959 is the reason the edge activator ceiling is so high: Span 80 at roughly 70 to 94% of bilayer mass, vesicles reported, entrapment 44 to 82%. Worth reading before the band is trusted at the top end.",
     "PMC9695338's replicate batches disagree by about 23% on drug load while other replicates in the same table are identical even in their standard deviations."
   ],

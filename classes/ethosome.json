@@ -530,7 +530,7 @@
     }
   ],
   "data_quality_notes": [
-    "The rows behind these rebuilt bands are not committed to this repository, so the percentiles cannot be recomputed from it and leave-one-paper-out cannot be run from it.",
+    "Every band in this file recomputes from data/raw/corpus_2632_rows.csv. Leave-one-paper-out has still not been run, which is what keeps this class provisional rather than validated.",
     "The upper ethanol boundary is genuinely contested. PMC9696396 reports rupture and phase separation at 45% v/v; PMC9966456 forms 80 to 342 nm vesicles with 93 to 96% entrapment at 45% and 49.14%. Both are in the set.",
     "PMC12057754 reports positive zeta potential, +30.9 to +70.8 mV, for all 15 lecithin ethosome batches, against a strongly negative median for the class.",
     "PMC9696396's screening batches at 1723 to 1855 nm are called nanoethosomes in the paper.",

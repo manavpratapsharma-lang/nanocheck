@@ -385,18 +385,33 @@ describe("hard bounds state a physical basis", () => {
   // Declaring the basis is now part of declaring the bound. If you cannot say why a
   // value is physically or definitionally impossible, it is a statistical bound and
   // belongs in lo/hi, where the tier can cap it.
+  //
+  // This used to walk `derived` only, which is how an unjustified ceiling of 60
+  // survived in transfersome's `process_checks`. It now walks every array in the
+  // class file that can hold an envelope, so a new section cannot hide one.
   const classIds = h.classIds || [];
+
+  const bounded = c => {
+    const out = [];
+    for (const [key, list] of Object.entries(c)) {
+      if (!Array.isArray(list)) continue;
+      for (const d of list) {
+        if (!d || typeof d !== "object") continue;
+        const e = d.envelope || {};
+        if (e.hard_floor == null && e.hard_ceiling == null) continue;
+        out.push([key, d.id, e]);
+      }
+    }
+    return out;
+  };
 
   it("every class has at least one derived check", () => {
     expect(classIds.length).toBeGreaterThan(0);
   });
 
   for (const id of classIds) {
-    const c = h.loadClass(id);
-    for (const d of c.derived || []) {
-      const e = d.envelope || {};
-      if (e.hard_floor == null && e.hard_ceiling == null) continue;
-      it(`${id}.${d.id} says why its hard bound is physical`, () => {
+    for (const [key, did, e] of bounded(h.loadClass(id))) {
+      it(`${id}.${key}.${did} says why its hard bound is physical`, () => {
         expect(typeof e.hard_basis).toBe("string");
         expect(e.hard_basis.trim().length).toBeGreaterThan(20);
       });

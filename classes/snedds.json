@@ -225,7 +225,278 @@
   "validation": {
     "note": "Envelopes come from the projects open access corpus. Leave-one-paper-out testing has not been run for this class, so it stays provisional."
   },
-  "sources": [],
+  "sources": [
+    {
+      "doi": "10.1016/j.ajps.2017.09.006",
+      "pmcid": "PMC7037638",
+      "rows": 44
+    },
+    {
+      "doi": "10.1080/10717544.2020.1760961",
+      "pmcid": "PMC7269045",
+      "rows": 33
+    },
+    {
+      "doi": "10.2147/IJN.S472287",
+      "pmcid": "PMC11495198",
+      "rows": 26
+    },
+    {
+      "doi": "10.3390/ph15091064",
+      "pmcid": "PMC9500766",
+      "rows": 19
+    },
+    {
+      "doi": "10.3390/medicina55050210",
+      "pmcid": "PMC6572212",
+      "rows": 18
+    },
+    {
+      "doi": "10.3390/nano12223966",
+      "pmcid": "PMC9695338",
+      "rows": 18
+    },
+    {
+      "doi": "10.3390/molecules29215163",
+      "pmcid": "PMC11547575",
+      "rows": 16
+    },
+    {
+      "doi": "10.1080/10717544.2023.2288801",
+      "pmcid": "PMC11737835",
+      "rows": 16
+    },
+    {
+      "doi": "10.3390/pharmaceutics15112531",
+      "pmcid": "PMC10674535",
+      "rows": 15
+    },
+    {
+      "doi": "10.1038/s41598-024-59617-z",
+      "pmcid": "PMC11024192",
+      "rows": 15
+    },
+    {
+      "doi": "10.3390/pharmaceutics13020167",
+      "pmcid": "PMC7911929",
+      "rows": 15
+    },
+    {
+      "doi": "10.3390/polym14051055",
+      "pmcid": "PMC8915057",
+      "rows": 15
+    },
+    {
+      "doi": "10.1016/j.jsps.2014.11.001",
+      "pmcid": "PMC4475819",
+      "rows": 14
+    },
+    {
+      "doi": "10.2147/IJN.S174146",
+      "pmcid": "PMC6167998",
+      "rows": 14
+    },
+    {
+      "doi": "10.34172/apb.2020.047",
+      "pmcid": "PMC7335989",
+      "rows": 14
+    },
+    {
+      "doi": "10.2147/IJN.S287665",
+      "pmcid": "PMC7881784",
+      "rows": 13
+    },
+    {
+      "doi": "10.1016/j.jsps.2021.04.024",
+      "pmcid": "PMC8233540",
+      "rows": 13
+    },
+    {
+      "doi": "10.1080/10717544.2021.1986601",
+      "pmcid": "PMC8510591",
+      "rows": 13
+    },
+    {
+      "doi": "10.3390/pharmaceutics16010125",
+      "pmcid": "PMC10819881",
+      "rows": 12
+    },
+    {
+      "doi": "10.1038/s41598-024-71980-5",
+      "pmcid": "PMC11439918",
+      "rows": 12
+    },
+    {
+      "doi": "10.14202/vetworld.2026.1257-1272",
+      "pmcid": "PMC13110500",
+      "rows": 12
+    },
+    {
+      "doi": "10.3390/molecules25071703",
+      "pmcid": "PMC7181043",
+      "rows": 12
+    },
+    {
+      "doi": "10.3390/molecules25143119",
+      "pmcid": "PMC7397308",
+      "rows": 12
+    },
+    {
+      "doi": "10.22037/ijpr.2021.114785.15032",
+      "pmcid": "PMC8653647",
+      "rows": 12
+    },
+    {
+      "doi": "10.3390/pharmaceutics17070822",
+      "pmcid": "PMC12299120",
+      "rows": 11
+    },
+    {
+      "doi": "10.2147/IJN.S108765",
+      "pmcid": "PMC5045231",
+      "rows": 11
+    },
+    {
+      "doi": "10.2147/IJN.S408115",
+      "pmcid": "PMC10179365",
+      "rows": 10
+    },
+    {
+      "doi": "10.2147/IJN.S66180",
+      "pmcid": "PMC4200018",
+      "rows": 10
+    },
+    {
+      "doi": "10.1016/j.jsps.2023.04.004",
+      "pmcid": "PMC10203694",
+      "rows": 9
+    },
+    {
+      "doi": "10.3389/fphar.2019.00459",
+      "pmcid": "PMC6507620",
+      "rows": 9
+    },
+    {
+      "doi": "10.3390/pharmaceutics13081142",
+      "pmcid": "PMC8398171",
+      "rows": 8
+    },
+    {
+      "doi": "10.3390/pharmaceutics14020336",
+      "pmcid": "PMC8880292",
+      "rows": 8
+    },
+    {
+      "doi": "10.1016/j.molliq.2025.127161",
+      "pmcid": "PMC12048016",
+      "rows": 7
+    },
+    {
+      "doi": "10.2147/IJN.S35661",
+      "pmcid": "PMC3569110",
+      "rows": 7
+    },
+    {
+      "doi": "10.1016/j.jsps.2024.102063",
+      "pmcid": "PMC11033190",
+      "rows": 6
+    },
+    {
+      "doi": "10.3389/fphar.2022.967106",
+      "pmcid": "PMC9577179",
+      "rows": 5
+    },
+    {
+      "doi": "10.1049/nbt2/4890307",
+      "pmcid": "PMC13197619",
+      "rows": 4
+    },
+    {
+      "doi": "10.1155/2014/274823",
+      "pmcid": "PMC4280499",
+      "rows": 4
+    },
+    {
+      "doi": "10.2147/IJN.S104187",
+      "pmcid": "PMC4914069",
+      "rows": 4
+    },
+    {
+      "doi": "10.3390/ijms18091853",
+      "pmcid": "PMC5618502",
+      "rows": 4
+    },
+    {
+      "doi": "10.1016/j.jsps.2019.05.008",
+      "pmcid": "PMC6734017",
+      "rows": 4
+    },
+    {
+      "doi": "10.2147/IJN.S250242",
+      "pmcid": "PMC7384876",
+      "rows": 4
+    },
+    {
+      "doi": "10.3390/pharmaceutics12080699",
+      "pmcid": "PMC7463809",
+      "rows": 4
+    },
+    {
+      "doi": "10.1038/s41598-024-73760-7",
+      "pmcid": "PMC11557912",
+      "rows": 3
+    },
+    {
+      "doi": "10.3390/molecules28052237",
+      "pmcid": "PMC10005540",
+      "rows": 2
+    },
+    {
+      "doi": "10.5599/admet.2022",
+      "pmcid": "PMC10974821",
+      "rows": 2
+    },
+    {
+      "doi": "10.1021/acsomega.4c07285",
+      "pmcid": "PMC11500158",
+      "rows": 2
+    },
+    {
+      "doi": "10.1371/journal.pone.0084530",
+      "pmcid": "PMC3877285",
+      "rows": 2
+    },
+    {
+      "doi": "10.1208/s12249-021-02176-7",
+      "pmcid": "PMC8816498",
+      "rows": 2
+    },
+    {
+      "doi": "10.3390/antibiotics12101510",
+      "pmcid": "PMC10603879",
+      "rows": 1
+    },
+    {
+      "doi": "10.2147/IJN.S464508",
+      "pmcid": "PMC11185262",
+      "rows": 1
+    },
+    {
+      "doi": "10.1021/acsinfecdis.3c00212",
+      "pmcid": "PMC12994610",
+      "rows": 1
+    },
+    {
+      "doi": "10.2147/IJN.S79522",
+      "pmcid": "PMC4381630",
+      "rows": 1
+    },
+    {
+      "doi": "10.1016/j.ajps.2018.10.003",
+      "pmcid": "PMC7032203",
+      "rows": 1
+    }
+  ],
   "data_quality_notes": [
     "The oil fraction rows carry a known computation fault. In 81 rows across 8 papers, among them PMC11495198, PMC7269045, PMC9577179 and PMC9103489, the surfactant and cosurfactant amounts were never captured, so the oil percentage was computed with oil as its own denominator and reads exactly 100. They are excluded from the 516 behind this band. Anyone recomputing from the extraction without excluding them gets a band about 20 points too wide at the top. The same artefact does not appear in any other computed parameter.",
     "SNEDDS and nanoemulsion are one class in the extraction, 724 rows under snedds. Of those, 431 state an anhydrous preconcentrate basis and only 19 state a final volume, all of them 10 mL from 3 papers. Reading those 19, just 12 rows from one paper, PMC10203694, are a genuine final dispersion; the rest are preconcentrates diluted only for the dispersibility grading test. That is why the diluted nanoemulsion envelope in nanoemulsion.json has not been rebuilt: one paper cannot carry it under any tier rule.",
