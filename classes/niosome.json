@@ -122,12 +122,15 @@
       "envelope": {
         "p5": 10.0,
         "p95": 50.0,
-        "lo": 10.0,
-        "hi": 63.1,
-        "n": 114,
-        "inherited": true
+        "lo": 9.1,
+        "hi": 90.0,
+        "n": 410,
+        "inherited": true,
+        "source": "ENV-001, re-inherited from the rebuilt spanlastic band"
       },
-      "why": "Inherited from cholesterol-free data. Cholesterol stiffens the bilayer, so niosomes probably tolerate more edge activator than this envelope implies. Treat a CAUTION here as weak evidence."
+      "tier": "provisional",
+      "n_papers": 43,
+      "why": "Inherited from cholesterol-free data, and refreshed to match the rebuilt spanlastic band of 410 batches across 43 papers. Cholesterol stiffens the bilayer, so niosomes probably tolerate more edge activator than this envelope implies. Treat a CAUTION here as weak evidence. The tier is provisional rather than validated even at 43 papers, because leave-one-paper-out has not been run for this class and an inherited band cannot be better evidenced than the band it is copied from."
     },
     {
       "id": "bilayer_mgml",
@@ -152,14 +155,16 @@
       "unit": "by mass",
       "dp": 2,
       "envelope": {
-        "p5": 0.0,
+        "p5": 0.025,
         "p95": 0.5,
-        "lo": 0.0,
-        "hi": 0.6,
+        "lo": 0.025,
+        "hi": 1.0,
         "n": null,
-        "inherited": true
+        "inherited": true,
+        "source": "ENV-004, re-inherited from the rebuilt spanlastic band"
       },
-      "why": "Above roughly 0.5 the drug disrupts packing and entrapment collapses."
+      "tier": "provisional",
+      "why": "Above roughly 0.5 the drug disrupts packing and entrapment collapses. Refreshed to match the rebuilt spanlastic band. That range is for lipophilic drugs; hydrophilic drugs sitting in the aqueous core have been carried further in spanlastics, and this band has not been measured on niosome rows of its own."
     },
     {
       "id": "organic_pct",
@@ -280,6 +285,8 @@
     "PMC9438758"
   ],
   "data_quality_notes": [
+    "The two inherited envelopes, edge activator share and drug to bilayer former, were refreshed when the spanlastic class was rebuilt from 410 batches in 43 papers. They carry a provisional tier, because an inherited band cannot be better evidenced than the band it is copied from and this class has had no leave-one-paper-out testing.",
+    "Bilayer former concentration is no longer inherited. It is measured on niosome rows (ENV-012), so the rebuilt spanlastic figure was deliberately not copied over it.",
     "Cholesterol percent by weight cannot be computed for papers that give molar ratios or mmol rather than masses (olmesartan, amikacin). Those rows are left out rather than converted, since conversion needs molecular weights that the papers do not supply.",
     "Six documented niosome failures are recorded. Four are composition rules rather than numeric points: Span 80 with Tween 80 forms no niosomes at any cholesterol level, Span 80 without cholesterol forms none, and Span 60 or Span 40 with cholesterol alone aggregated at acidic pH."
   ],

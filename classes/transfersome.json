@@ -1,9 +1,9 @@
 {
  "id": "transfersome",
- "label": "Transfersome / ethosome",
+ "label": "Transfersome",
  "family": "vesicle",
  "status": "provisional",
- "notes": "An ultradeformable phospholipid vesicle. A transfersome uses an edge activator to soften the bilayer; an ethosome uses a high ethanol fraction instead. Both are built on phosphatidylcholine rather than a Span, which is what separates them from a spanlastic.",
+ "notes": "An ultradeformable phospholipid vesicle. A transfersome uses an edge activator to soften the bilayer; an ethosome uses a high ethanol fraction instead. Both are built on phosphatidylcholine rather than a Span, which is what separates them from a spanlastic. Ethosomes and transethosomes now have class files of their own, so this file covers edge activator transfersomes only, rebuilt from 679 formulations in 69 open access papers.",
  "components": [
   {
    "role": "drug",
@@ -108,16 +108,16 @@
    "unit": "% w/w",
    "dp": 1,
    "envelope": {
-    "p5": 5.0,
-    "p95": 40.0,
-    "lo": 5.0,
-    "hi": 50.0,
-    "n": 8,
-    "source": "ENV-016"
+    "p5": 4.99,
+    "p95": 50.0,
+    "lo": 0.99,
+    "hi": 80.0,
+    "n": 491,
+    "source": "ENV-016, rebuilt from the open access corpus"
    },
-   "tier": "indicative",
-   "n_papers": 3,
-   "why": "Reported phospholipid to edge activator ratios run from 95:5 to 75:25, which is 5 to 25 percent. One study's 80:20 formulation was its best at 118.6 nm. Unlike a spanlastic, which tolerates up to about 50 percent, the phospholipid bilayer appears to need far less edge activator before it comes apart. Share of phospholipid plus edge activator. Above 20 percent the reports turn cautionary.",
+   "tier": "provisional",
+   "n_papers": 51,
+   "why": "Rebuilt from 491 batches in 51 papers, which replaces a band taken from 8 formulations in 3 papers. The phospholipid bilayer turns out to tolerate about as much edge activator as a Span bilayer, not far less: the median is 16.67 percent w/w, the ninety-fifth percentile 50, and formed batches reach 80. Eighteen formed batches across 7 papers sit above 50 percent, so the top of this band is real but thinly populated. The nine batches of PMC6396669 are excluded, for the reason given in the data quality notes. The 23 failed batches in the set span 5 to 33 percent w/w, so a high edge activator fraction is not what distinguishes them. This band says where people have been, not where a formulation works. Above 20 percent the individual reports still turn cautionary on entrapment and size.",
    "sources": [
     "10.1016/j.ajps.2018.02.004",
     "PMC10305085",
@@ -130,10 +130,16 @@
    "label": "Drug to phospholipid ratio",
    "unit": "w/w",
    "dp": 3,
-   "envelope": null,
-   "tier": "none",
-   "n_papers": 0,
-   "why": "Not populated. The transfersome papers found state the phospholipid amount and the active's percentage but not against a common basis, so no honest ratio can be computed.",
+   "envelope": {
+    "p5": 0.01,
+    "p95": 1.41,
+    "lo": 0.0,
+    "hi": 2.0,
+    "n": 382
+   },
+   "tier": "provisional",
+   "n_papers": 42,
+   "why": "This check was empty because the papers then held did not state drug and phospholipid against a common basis. 382 batches in 42 papers of the open access corpus do, with a median of 0.12. A handful of batches load drug at up to ten times the phospholipid mass and still report vesicles; the upper figure is held at 2.0 because those outliers are single rows rather than a populated tail, and that choice is a judgement, not a measurement.",
    "sources": []
   },
   {
@@ -164,16 +170,16 @@
    "unit": "% v/v",
    "dp": 0,
    "envelope": {
-    "p5": 20,
-    "p95": 40,
-    "lo": 15,
-    "hi": 45,
-    "n": 11,
-    "hard_ceiling": 60
+    "p5": 5.0,
+    "p95": 10.0,
+    "lo": 5.0,
+    "hi": 20.0,
+    "n": 26,
+    "hard_removed": "Hard ceiling 60 removed 16 December 2026: it stated no physical basis, and the 20 to 40 percent window it sat above belonged to ethosomes, which now have a class file of their own."
    },
    "tier": "provisional",
-   "n_papers": 3,
-   "why": "Three independent studies converge on a working window of 20 to 40 percent. Four formulations at 50 percent were discarded as unstable in one; a second reported precipitation and vesicle disruption at 50 and 60 percent; a third found 40 percent already enlarged vesicles to 201.6 nm by destabilising the membrane. Below about 15 percent the problem flips from structure to solubility: at 10 percent, one study's active would not dissolve at all. This is the only envelope in the tool outside the spanlastic class with three papers behind it."
+   "n_papers": 5,
+   "why": "Ethanol here is a co-solvent in the hydration phase, not the softening agent, which is what separates a transfersome from an ethosome. Across 26 batches in 5 transfersome papers it sits at 5 to 10 percent v/v, never below 5, and reaches 20. The earlier 20 to 40 percent window was built from papers that are ethosomes by composition, and it has moved to the ethosome class file along with them. The reports of precipitation and vesicle disruption at 50 and 60 percent belong there too."
   }
  ],
  "validation": {
@@ -184,29 +190,352 @@
  "data_quality_notes": [
   "Seven failed formulations from one study (invasomes IV-2, IV-4, IV-5, IV-7 and transfersomes Tr-3, Tr-8, Tr-13) are described only as a yellow colloidal precipitate with all responses not determined. Their compositions are not given in the extract, so they are known failures that cannot yet be placed on any axis.",
   "Most of this class's data came through ResearchGate and Academia mirrors rather than publisher full text, and is marked snippet-level. Re-fetch before treating any of it as gold.",
-  "One study's ethanol is printed as percent w/v while two others use percent v/v. They are not the same basis and no conversion has been applied."
+  "One study's ethanol is printed as percent w/v while two others use percent v/v. They are not the same basis and no conversion has been applied.",
+  "The ethanol band moved from 20 to 40 percent down to 5 to 10 percent because the papers behind the old window are ethosomes by composition and have moved to the ethosome class file. A recipe that was inside the old band at 30 percent ethanol now reads as a CAUTION here and should probably be checked as an ethosome instead.",
+  "The rebuilt bands recompute from data/raw/corpus_2632_rows.csv. Leave-one-paper-out has still not been run, which is what keeps this class provisional rather than validated.",
+  "PMC6396669 is excluded from the edge activator band. It states a molar lecithin to cholesterol to edge activator ratio, so its percentages are mol% and not comparable with the mass basis of the rest, the same ground on which PMC12507946 is set aside in the spanlastic class. It also carries cholesterol, which a plain transfersome does not. Its nine formed batches are the only rows excluded, and they only touch this parameter: the paper contributes nothing to drug to phospholipid, ethanol or phospholipid concentration. Including them moves the ninety-fifth percentile from 50 to 62.5 and the counts to 500 batches in 52 papers.",
+  "This band was first drafted as 490 batches in 51 papers. Recomputing from data/raw/corpus_2632_rows.csv gives 491 in 51 once PMC6396669 is excluded, so the paper count is right and the batch count was one low. The figure here is the one that recomputes.",
+  "Eighteen formed batches above 50 percent w/w, in PMC12030240, PMC4425234, PMC6447872, PMC8072262, PMC9032849, PMC9726271 and PMC9964271, are what hold the top of the edge activator band up. They are worth reading before it is trusted."
  ],
  "sources": [
   {
-   "doi": "10.1016/j.ajps.2018.02.004",
-   "rows": 10,
-   "design": "comparison with failure column",
-   "drug": "phenylethyl resorcinol",
-   "provenance": "snippet"
+    "doi": "10.3390/pharmaceutics12050465",
+    "pmcid": "PMC7284610",
+    "rows": 32
   },
   {
-   "doi": "RJPT 2012;5(12):1509",
-   "rows": 16,
-   "design": "3x3 full factorial",
-   "drug": "felodipine",
-   "provenance": "snippet"
+    "doi": "10.1080/10717544.2016.1228718",
+    "pmcid": "PMC8253143",
+    "rows": 30
   },
   {
-   "doi": "PMC12057754",
-   "rows": 0,
-   "design": "screening",
-   "drug": "loxoprofen",
-   "provenance": "snippet"
+    "doi": "10.2147/IJN.S259172",
+    "pmcid": "PMC7671472",
+    "rows": 20
+  },
+  {
+    "doi": "10.3390/pharmaceutics13010027",
+    "pmcid": "PMC7823766",
+    "rows": 19
+  },
+  {
+    "doi": "10.3390/ijms24129983",
+    "pmcid": "PMC10298657",
+    "rows": 18
+  },
+  {
+    "doi": "10.3390/pharmaceutics13010035",
+    "pmcid": "PMC7824183",
+    "rows": 18
+  },
+  {
+    "doi": "10.3390/pharmaceutics15041209",
+    "pmcid": "PMC10143365",
+    "rows": 17
+  },
+  {
+    "doi": "10.2147/IJN.S65408",
+    "pmcid": "PMC4168883",
+    "rows": 17
+  },
+  {
+    "doi": "10.2147/DDDT.S103122",
+    "pmcid": "PMC4827598",
+    "rows": 17
+  },
+  {
+    "pmcid": "PMC6447872",
+    "rows": 17
+  },
+  {
+    "doi": "10.1186/s40360-020-0393-8",
+    "pmcid": "PMC7035742",
+    "rows": 17
+  },
+  {
+    "doi": "10.22037/ijpr.2021.115481.15394",
+    "pmcid": "PMC8842615",
+    "rows": 17
+  },
+  {
+    "doi": "10.2147/IJN.S314472",
+    "pmcid": "PMC8402984",
+    "rows": 16
+  },
+  {
+    "doi": "10.3390/polym14030508",
+    "pmcid": "PMC8838802",
+    "rows": 16
+  },
+  {
+    "doi": "10.3390/nano12172954",
+    "pmcid": "PMC9457895",
+    "rows": 16
+  },
+  {
+    "doi": "10.2174/2667387816666220608115605",
+    "pmcid": "PMC10186384",
+    "rows": 15
+  },
+  {
+    "doi": "10.1080/10717544.2020.1858997",
+    "pmcid": "PMC7875553",
+    "rows": 15
+  },
+  {
+    "doi": "10.3390/molecules24030600",
+    "pmcid": "PMC6384602",
+    "rows": 14
+  },
+  {
+    "doi": "10.5599/admet.2268",
+    "pmcid": "PMC11289510",
+    "rows": 13
+  },
+  {
+    "doi": "10.3390/pharmaceutics17091196",
+    "pmcid": "PMC12473659",
+    "rows": 13
+  },
+  {
+    "doi": "10.3390/pharmaceutics18080962",
+    "pmcid": "PMC13516245",
+    "rows": 12
+  },
+  {
+    "doi": "10.4103/pm.pm_210_17",
+    "pmcid": "PMC5669102",
+    "rows": 12
+  },
+  {
+    "doi": "10.1016/j.ajps.2018.02.004",
+    "pmcid": "PMC7032258",
+    "rows": 12
+  },
+  {
+    "doi": "10.1080/10717544.2016.1245369",
+    "pmcid": "PMC8241079",
+    "rows": 12
+  },
+  {
+    "doi": "10.3390/pharmaceutics15020533",
+    "pmcid": "PMC9967009",
+    "rows": 12
+  },
+  {
+    "doi": "10.3390/nano13121812",
+    "pmcid": "PMC10305085",
+    "rows": 11
+  },
+  {
+    "doi": "10.3389/fphar.2024.1353791",
+    "pmcid": "PMC11007155",
+    "rows": 11
+  },
+  {
+    "doi": "10.15171/apb.2016.009",
+    "pmcid": "PMC4845537",
+    "rows": 11
+  },
+  {
+    "doi": "10.2147/IJN.S299326",
+    "pmcid": "PMC8072262",
+    "rows": 10
+  },
+  {
+    "doi": "10.3390/gels9040303",
+    "pmcid": "PMC10137874",
+    "rows": 9
+  },
+  {
+    "doi": "10.1080/10717544.2024.2372277",
+    "pmcid": "PMC11221477",
+    "rows": 9
+  },
+  {
+    "doi": "10.3390/ph18040594",
+    "pmcid": "PMC12030240",
+    "rows": 9
+  },
+  {
+    "doi": "10.2147/DDDT.S81236",
+    "pmcid": "PMC4425234",
+    "rows": 9
+  },
+  {
+    "doi": "10.2147/IJN.S201356",
+    "pmcid": "PMC6396669",
+    "rows": 9
+  },
+  {
+    "doi": "10.4274/tjps.galenos.2023.46735",
+    "pmcid": "PMC11589086",
+    "rows": 8
+  },
+  {
+    "doi": "10.3390/ph19081157",
+    "pmcid": "PMC13516198",
+    "rows": 8
+  },
+  {
+    "doi": "10.2147/IJN.S109565",
+    "pmcid": "PMC4982511",
+    "rows": 8
+  },
+  {
+    "doi": "10.3390/pharmaceutics10010026",
+    "pmcid": "PMC5874839",
+    "rows": 8
+  },
+  {
+    "doi": "10.3390/pharmaceutics13081315",
+    "pmcid": "PMC8401636",
+    "rows": 8
+  },
+  {
+    "doi": "10.3390/polym15040995",
+    "pmcid": "PMC9964271",
+    "rows": 8
+  },
+  {
+    "doi": "10.1016/j.ijpx.2024.100247",
+    "pmcid": "PMC11066576",
+    "rows": 7
+  },
+  {
+    "doi": "10.1371/journal.pone.0131026",
+    "pmcid": "PMC4497736",
+    "rows": 7
+  },
+  {
+    "doi": "10.2147/NSA.S529010",
+    "pmcid": "PMC12323873",
+    "rows": 6
+  },
+  {
+    "doi": "10.1021/acsomega.5c05798",
+    "pmcid": "PMC12423873",
+    "rows": 6
+  },
+  {
+    "doi": "10.2147/IJN.S60674",
+    "pmcid": "PMC4018314",
+    "rows": 6
+  },
+  {
+    "doi": "10.3390/pharmaceutics14040703",
+    "pmcid": "PMC9032849",
+    "rows": 6
+  },
+  {
+    "doi": "10.3390/pharmaceutics14081695",
+    "pmcid": "PMC9412891",
+    "rows": 6
+  },
+  {
+    "doi": "10.1155/2022/8170318",
+    "pmcid": "PMC9726271",
+    "rows": 6
+  },
+  {
+    "doi": "10.3390/molecules28155712",
+    "pmcid": "PMC10420961",
+    "rows": 5
+  },
+  {
+    "doi": "10.3797/scipharm.1208-02",
+    "pmcid": "PMC3528046",
+    "rows": 5
+  },
+  {
+    "doi": "10.2147/IJN.S86186",
+    "pmcid": "PMC4583114",
+    "rows": 5
+  },
+  {
+    "doi": "10.3390/pharmaceutics18070859",
+    "pmcid": "PMC13414786",
+    "rows": 4
+  },
+  {
+    "doi": "10.1016/j.apsb.2020.05.010",
+    "pmcid": "PMC7745126",
+    "rows": 4
+  },
+  {
+    "doi": "10.1021/acs.molpharmaceut.2c00796",
+    "pmcid": "PMC10155202",
+    "rows": 3
+  },
+  {
+    "doi": "10.1021/acsomega.4c02140",
+    "pmcid": "PMC11339821",
+    "rows": 3
+  },
+  {
+    "doi": "10.2147/IJN.S477001",
+    "pmcid": "PMC11552413",
+    "rows": 3
+  },
+  {
+    "doi": "10.3390/molecules27154865",
+    "pmcid": "PMC9369753",
+    "rows": 3
+  },
+  {
+    "doi": "10.1038/s41598-022-23103-1",
+    "pmcid": "PMC9672044",
+    "rows": 3
+  },
+  {
+    "doi": "10.3390/pharmaceutics15092189",
+    "pmcid": "PMC10534565",
+    "rows": 2
+  },
+  {
+    "doi": "10.3390/pharmaceutics16010057",
+    "pmcid": "PMC10819469",
+    "rows": 2
+  },
+  {
+    "doi": "10.2147/IJN.S24350",
+    "pmcid": "PMC3205140",
+    "rows": 2
+  },
+  {
+    "doi": "10.3390/ijms25179611",
+    "pmcid": "PMC11394987",
+    "rows": 1
+  },
+  {
+    "doi": "10.1186/s12951-025-03710-6",
+    "pmcid": "PMC12482103",
+    "rows": 1
+  },
+  {
+    "doi": "10.1007/s13346-025-01872-2",
+    "pmcid": "PMC12957637",
+    "rows": 1
+  },
+  {
+    "doi": "10.1155/2013/616810",
+    "pmcid": "PMC3725948",
+    "rows": 1
+  },
+  {
+    "doi": "10.2147/IJN.S65287",
+    "pmcid": "PMC4122424",
+    "rows": 1
+  },
+  {
+    "doi": "10.3390/pharmaceutics12020112",
+    "pmcid": "PMC7076369",
+    "rows": 1
+  },
+  {
+    "doi": "10.1080/10717544.2017.1321061",
+    "pmcid": "PMC8241167",
+    "rows": 1
   }
  ],
  "methods": [

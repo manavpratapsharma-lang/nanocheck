@@ -144,16 +144,18 @@
       "unit": "% v/v",
       "dp": 1,
       "envelope": {
-        "p5": 16.75,
-        "p95": 45,
-        "lo": 10,
+        "p5": 15.0,
+        "p95": 41.0,
+        "lo": 7.93,
         "hi": 50,
         "hard_ceiling": 50,
-        "n": null,
-        "source": "ENV-019",
+        "n": 337,
+        "source": "ENV-019, rebuilt from the open access corpus",
         "hard_basis": "Physical. Above roughly 50% v/v the ethanol solubilises the phospholipid bilayer and the vesicles come apart. PMC9696396 reports rupture and phase separation at 45% v/v, so the bound sits close to the evidence and should be revisited if formed batches are found above it."
       },
-      "why": "Ethanol is what makes an ethosome deformable. Below about 15 to 20 percent the vesicles are not fluid enough and entrapment drops. Above 45 to 50 percent the ethanol solubilises the bilayer and the vesicles come apart."
+      "tier": "provisional",
+      "n_papers": 47,
+      "why": "The defining parameter of the class. Rebuilt from 337 formed batches in 47 papers: the fifth and ninety-fifth percentiles are 15 and 41 percent v/v, the median 30 percent, and the full formed range 7.93 to 50 percent. Seventeen failed batches span 10 to 60 percent, so a number inside the band is no guarantee. The ceiling at 50 percent is kept because no formed batch in the corpus sits above it: the highest are PMC9966456 at 45 and 49.14 percent."
     },
     {
       "id": "pl_pct_wv",
@@ -162,14 +164,16 @@
       "unit": "mg/mL final",
       "dp": 2,
       "envelope": {
-        "p5": 9,
-        "p95": 50,
-        "lo": 6,
-        "hi": 60,
-        "n": null,
-        "source": "ENV-020"
+        "p5": 3.43,
+        "p95": 29.25,
+        "lo": 2.0,
+        "hi": 40.0,
+        "n": 44,
+        "source": "ENV-020, rebuilt from the open access corpus"
       },
-      "why": "Reported as 0.9 to 5 percent w/v. Above about 2.5 to 3 percent without a surfactant the vesicles enlarge."
+      "tier": "provisional",
+      "n_papers": 11,
+      "why": "Rebuilt from 44 batches in 11 papers, median 10 mg/mL. Only papers that print both the phospholipid mass and a final volume can be used, which is why the count is far below the class corpus. Below about 2 mg/mL there is not enough phospholipid in the volume to close a vesicle population."
     },
     {
       "id": "pg_pct_v",
@@ -178,15 +182,51 @@
       "unit": "% v/v",
       "dp": 1,
       "envelope": {
-        "p5": 4.98,
-        "p95": 10,
-        "lo": 3.3,
+        "p5": 1.0,
+        "p95": 30.0,
+        "lo": 0.0,
         "hi": 40.0,
-        "n": null,
-        "source": "ENV-029",
-        "hard_removed": "Hard ceiling 10 removed 16 December 2026: 39 formed batches in 6 papers reach 40% v/v."
+        "n": 107,
+        "source": "ENV-029, rebuilt from the open access corpus",
+        "hard_removed": "Hard ceiling 10 removed 16 December 2026: 39 formed batches in 6 papers reach 40% v/v. Not reintroduced: the rebuilt band confirms formed batches well above 10 percent."
       },
-      "why": "Only applies to binary ethosomes. Above 10 percent v/v the vesicles have been reported to destabilise."
+      "tier": "provisional",
+      "n_papers": 10,
+      "why": "Only applies to binary ethosomes. Rebuilt from 107 batches in 10 papers that use propylene glycol as a second penetration enhancer: median 10 percent v/v, fifth and ninety-fifth percentiles 1 and 30 percent, formed up to 40 percent. Earlier reports of destabilisation above 10 percent are not borne out by the corpus."
+    },
+    {
+      "id": "drug_ratio",
+      "formula": "drug_to_bilayer",
+      "label": "Drug to phospholipid",
+      "unit": "by mass",
+      "dp": 2,
+      "envelope": {
+        "p5": 0.01,
+        "p95": 1.34,
+        "lo": 0.0,
+        "hi": 2.0,
+        "n": 211
+      },
+      "tier": "provisional",
+      "n_papers": 37,
+      "why": "Rebuilt from 211 batches in 37 papers, median 0.17. Sixteen failed batches span 0.03 to 1.0, so this band separates explored from unexplored territory rather than working from failing. The highest formed batch is at 8.46, but the rows between 2 and 8.46 are isolated singles rather than a populated tail, so the upper figure is held at 2.0 by judgement. That is a choice, not a measurement."
+    },
+    {
+      "id": "chol_pct_ww",
+      "formula": "sterol_fraction",
+      "label": "Cholesterol",
+      "unit": "% w/w",
+      "dp": 1,
+      "envelope": {
+        "p5": 0.1,
+        "p95": 38.5,
+        "lo": 0.0,
+        "hi": 50.0,
+        "n": 113
+      },
+      "tier": "provisional",
+      "n_papers": 13,
+      "why": "Cholesterol is optional in this class, and most published ethosomes use none. Rebuilt from 113 batches in 13 papers: where it is used it sits near 8 percent of the bilayer mass at the median and reaches 50 percent."
     },
     {
       "id": "drug_logp",
@@ -207,7 +247,295 @@
   "validation": {
     "note": "Envelopes come from the projects open access corpus. Leave-one-paper-out testing has not been run for this class, so it stays provisional and cannot report a FAIL on a band alone."
   },
-  "sources": [],
+  "sources": [
+    {
+      "doi": "10.3390/molecules23071756",
+      "pmcid": "PMC6100239",
+      "rows": 36
+    },
+    {
+      "doi": "10.3390/ma18235355",
+      "pmcid": "PMC12693398",
+      "rows": 28
+    },
+    {
+      "doi": "10.3390/pharmaceutics14112268",
+      "pmcid": "PMC9696396",
+      "rows": 27
+    },
+    {
+      "doi": "10.1186/s12951-021-00833-4",
+      "pmcid": "PMC8035747",
+      "rows": 20
+    },
+    {
+      "doi": "10.1186/s12951-024-02860-3",
+      "pmcid": "PMC11438247",
+      "rows": 20
+    },
+    {
+      "doi": "10.2147/IJN.S134708",
+      "pmcid": "PMC5413537",
+      "rows": 18
+    },
+    {
+      "doi": "10.3390/ph15060657",
+      "pmcid": "PMC9227071",
+      "rows": 17
+    },
+    {
+      "doi": "10.2147/IJN.S233747",
+      "pmcid": "PMC7213895",
+      "rows": 15
+    },
+    {
+      "doi": "10.22038/ijbms.2025.84183.18206",
+      "pmcid": "PMC12057754",
+      "rows": 15
+    },
+    {
+      "doi": "10.3390/molecules31040744",
+      "pmcid": "PMC12942742",
+      "rows": 14
+    },
+    {
+      "doi": "10.3390/pharmaceutics18020210",
+      "pmcid": "PMC12944022",
+      "rows": 14
+    },
+    {
+      "doi": "10.3390/pharmaceutics16070898",
+      "pmcid": "PMC11280089",
+      "rows": 14
+    },
+    {
+      "doi": "10.3390/gels9050362",
+      "pmcid": "PMC10217208",
+      "rows": 12
+    },
+    {
+      "doi": "10.2147/IJN.S46748",
+      "pmcid": "PMC3748904",
+      "rows": 12
+    },
+    {
+      "doi": "10.2147/IJN.S83402",
+      "pmcid": "PMC4494185",
+      "rows": 12
+    },
+    {
+      "doi": "10.1155/2017/8310979",
+      "pmcid": "PMC5540262",
+      "rows": 12
+    },
+    {
+      "doi": "10.1080/10717544.2022.2072542",
+      "pmcid": "PMC9103489",
+      "rows": 10
+    },
+    {
+      "doi": "10.1021/acsomega.4c05830",
+      "pmcid": "PMC11541796",
+      "rows": 10
+    },
+    {
+      "doi": "10.3390/pharmaceutics14122765",
+      "pmcid": "PMC9781750",
+      "rows": 10
+    },
+    {
+      "doi": "10.3390/pharmaceutics15020465",
+      "pmcid": "PMC9966456",
+      "rows": 10
+    },
+    {
+      "doi": "10.3390/antiox13010091",
+      "pmcid": "PMC10812558",
+      "rows": 9
+    },
+    {
+      "doi": "10.1186/s12944-019-1064-x",
+      "pmcid": "PMC6554971",
+      "rows": 9
+    },
+    {
+      "doi": "10.3389/fphar.2021.603227",
+      "pmcid": "PMC8074965",
+      "rows": 9
+    },
+    {
+      "doi": "10.3390/pharmaceutics12050446",
+      "pmcid": "PMC7285224",
+      "rows": 9
+    },
+    {
+      "doi": "10.3389/fcimb.2025.1640799",
+      "pmcid": "PMC12321823",
+      "rows": 9
+    },
+    {
+      "doi": "10.2147/IJN.S261764",
+      "pmcid": "PMC7418156",
+      "rows": 9
+    },
+    {
+      "doi": "10.1038/s41598-024-72951-6",
+      "pmcid": "PMC11470002",
+      "rows": 8
+    },
+    {
+      "doi": "10.1016/j.pscia.2025.100098",
+      "pmcid": "PMC12710061",
+      "rows": 5
+    },
+    {
+      "doi": "10.1080/10717544.2022.2081739",
+      "pmcid": "PMC9176705",
+      "rows": 5
+    },
+    {
+      "doi": "10.3390/mps9020057",
+      "pmcid": "PMC13119365",
+      "rows": 4
+    },
+    {
+      "doi": "10.4103/0975-7406.103274",
+      "pmcid": "PMC3523531",
+      "rows": 4
+    },
+    {
+      "doi": "10.34172/apb.2021.015",
+      "pmcid": "PMC7961230",
+      "rows": 4
+    },
+    {
+      "doi": "10.3390/antiox9060485",
+      "pmcid": "PMC7346166",
+      "rows": 4
+    },
+    {
+      "doi": "10.2147/IJN.S488456",
+      "pmcid": "PMC11626965",
+      "rows": 4
+    },
+    {
+      "doi": "10.2147/IJN.S86186",
+      "pmcid": "PMC4583114",
+      "rows": 3
+    },
+    {
+      "doi": "10.2147/IJN.S477001",
+      "pmcid": "PMC11552413",
+      "rows": 3
+    },
+    {
+      "doi": "10.1371/journal.pone.0159967",
+      "pmcid": "PMC4956045",
+      "rows": 3
+    },
+    {
+      "doi": "10.4103/japtr.JAPTR_289_18",
+      "pmcid": "PMC6474161",
+      "rows": 3
+    },
+    {
+      "doi": "10.1016/j.ijpx.2019.100027",
+      "pmcid": "PMC6733291",
+      "rows": 3
+    },
+    {
+      "doi": "10.3390/ijms24044133",
+      "pmcid": "PMC9967198",
+      "rows": 3
+    },
+    {
+      "doi": "10.3389/fbioe.2026.1963532",
+      "pmcid": "PMC13696495",
+      "rows": 2
+    },
+    {
+      "doi": "10.3390/pharmaceutics15092189",
+      "pmcid": "PMC10534565",
+      "rows": 2
+    },
+    {
+      "doi": "10.1186/s40360-024-00742-w",
+      "pmcid": "PMC10898098",
+      "rows": 2
+    },
+    {
+      "doi": "10.1155/2013/161943",
+      "pmcid": "PMC3766603",
+      "rows": 2
+    },
+    {
+      "doi": "10.4103/2230-973X.121284",
+      "pmcid": "PMC3853756",
+      "rows": 2
+    },
+    {
+      "doi": "10.3390/antiox10050768",
+      "pmcid": "PMC8150765",
+      "rows": 2
+    },
+    {
+      "doi": "10.3390/pharmaceutics14051038",
+      "pmcid": "PMC9147749",
+      "rows": 2
+    },
+    {
+      "doi": "10.1128/spectrum.04247-23",
+      "pmcid": "PMC10986551",
+      "rows": 2
+    },
+    {
+      "doi": "10.3390/cells13201678",
+      "pmcid": "PMC11506859",
+      "rows": 2
+    },
+    {
+      "doi": "10.55730/1300-0144.6162",
+      "pmcid": "PMC12974295",
+      "rows": 1
+    },
+    {
+      "doi": "10.3390/ani16091310",
+      "pmcid": "PMC13163013",
+      "rows": 1
+    },
+    {
+      "doi": "10.2147/IJN.S16044",
+      "pmcid": "PMC3075898",
+      "rows": 1
+    },
+    {
+      "doi": "10.1007/s13205-020-2083-z",
+      "pmcid": "PMC7005235",
+      "rows": 1
+    },
+    {
+      "doi": "10.3390/ijms232315112",
+      "pmcid": "PMC9736248",
+      "rows": 1
+    },
+    {
+      "doi": "10.2147/IJN.S188842",
+      "pmcid": "PMC6504668",
+      "rows": 1
+    },
+    {
+      "doi": "10.3390/pharmaceutics15010022",
+      "pmcid": "PMC9864437",
+      "rows": 1
+    }
+  ],
+  "data_quality_notes": [
+    "Every band in this file recomputes from data/raw/corpus_2632_rows.csv. Leave-one-paper-out has still not been run, which is what keeps this class provisional rather than validated.",
+    "The upper ethanol boundary is genuinely contested. PMC9696396 reports rupture and phase separation at 45% v/v; PMC9966456 forms 80 to 342 nm vesicles with 93 to 96% entrapment at 45% and 49.14%. Both are in the set.",
+    "PMC12057754 reports positive zeta potential, +30.9 to +70.8 mV, for all 15 lecithin ethosome batches, against a strongly negative median for the class.",
+    "PMC9696396's screening batches at 1723 to 1855 nm are called nanoethosomes in the paper.",
+    "PMC13516198 reports apparent entrapment of 98 to 100% against a size-exclusion-corrected 25 to 30%, which is a warning about every entrapment figure in this class that was measured without separation."
+  ],
   "expected": {
     "note": "What published ethosomes measured, for comparison after the batch is made. These are outcomes, not inputs, so NanoCheck does not gate on them.",
     "size_nm": {
