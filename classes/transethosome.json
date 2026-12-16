@@ -146,7 +146,7 @@
       "envelope": {
         "p5": 4.0,
         "p95": 40.0,
-        "lo": 2.0,
+        "lo": 2.5,
         "hi": 55.0,
         "n": 331,
         "source": "ENV-035, rebuilt from the open access corpus",
@@ -154,7 +154,7 @@
       },
       "tier": "provisional",
       "n_papers": 27,
-      "why": "Rebuilt from 331 formed batches in 27 papers: fifth and ninety-fifth percentiles 4 and 40 percent v/v, median 30 percent, formed up to 55 percent. The band runs lower at the bottom end than a plain ethosome because the edge activator does part of the softening. One study still saw entrapment fall from 80.1 to 54.2 percent above 40 percent, so the upper tail is explored but not comfortable."
+      "why": "Rebuilt from 331 formed batches in 27 papers: fifth and ninety-fifth percentiles 4 and 40 percent v/v, median 30 percent, formed from 2.5 up to 55 percent. The band runs lower at the bottom end than a plain ethosome because the edge activator does part of the softening. One study still saw entrapment fall from 80.1 to 54.2 percent above 40 percent, so the upper tail is explored but not comfortable."
     },
     {
       "id": "ea_pct_ww",
@@ -184,14 +184,14 @@
       "envelope": {
         "p5": 7.5,
         "p95": 30.0,
-        "lo": 5.0,
-        "hi": 40.0,
+        "lo": 7.5,
+        "hi": 30.0,
         "n": 34,
         "source": "ENV-037, rebuilt from the open access corpus"
       },
       "tier": "provisional",
       "n_papers": 5,
-      "why": "Only 34 batches in 5 papers print both the phospholipid mass and a final volume, so this band rests on a small part of the corpus. At 27 to 40 mg/mL the vesicles enlarge to 350 to 757 nm."
+      "why": "Only 34 batches in 5 papers print both the phospholipid mass and a final volume, so this band rests on a small part of the corpus, and the rows sit in two clumps rather than a distribution: the lowest formed batch is 7.5 mg/mL and the highest 30, with a median of 8.5. Towards the top of that the vesicles enlarge to 350 to 757 nm."
     },
     {
       "id": "drug_ratio",
@@ -208,7 +208,7 @@
       },
       "tier": "provisional",
       "n_papers": 18,
-      "why": "Rebuilt from 206 batches in 18 papers, median 0.14."
+      "why": "Rebuilt from 206 batches in 18 papers, median 0.14. The highest formed batch is at 7.5, but the rows above 2 are isolated singles, so the upper figure is held at 2.0 by judgement rather than at the observed maximum."
     },
     {
       "id": "chol_pct_ww",

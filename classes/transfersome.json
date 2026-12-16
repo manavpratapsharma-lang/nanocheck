@@ -109,15 +109,15 @@
    "dp": 1,
    "envelope": {
     "p5": 4.99,
-    "p95": 50.0,
-    "lo": 1.0,
+    "p95": 62.5,
+    "lo": 0.99,
     "hi": 80.0,
-    "n": 490,
+    "n": 500,
     "source": "ENV-016, rebuilt from the open access corpus"
    },
    "tier": "provisional",
-   "n_papers": 51,
-   "why": "Rebuilt from 490 batches in 51 papers, which replaces a band taken from 8 formulations in 3 papers. The phospholipid bilayer turns out to tolerate about as much edge activator as a Span bilayer, not far less: the ninety-fifth percentile is 50 percent w/w and formed batches reach 80. The 23 failed batches in the set span 5 to 33 percent w/w, so a high edge activator fraction is not what distinguishes them. This band says where people have been, not where a formulation works. Above 20 percent the individual reports still turn cautionary on entrapment and size.",
+   "n_papers": 52,
+   "why": "Rebuilt from 500 batches in 52 papers, which replaces a band taken from 8 formulations in 3 papers. The phospholipid bilayer turns out to tolerate about as much edge activator as a Span bilayer, not far less: the median is 16.67 percent w/w, the ninety-fifth percentile 62.5, and formed batches reach 80. Twenty-seven formed batches across 8 papers sit above 50 percent, which is why the ninety-fifth percentile cannot be pulled down to it. The 23 failed batches in the set span 5 to 33 percent w/w, so a high edge activator fraction is not what distinguishes them. This band says where people have been, not where a formulation works. Above 20 percent the individual reports still turn cautionary on entrapment and size.",
    "sources": [
     "10.1016/j.ajps.2018.02.004",
     "PMC10305085",
@@ -172,14 +172,14 @@
    "envelope": {
     "p5": 5.0,
     "p95": 10.0,
-    "lo": 0.0,
+    "lo": 5.0,
     "hi": 20.0,
     "n": 26,
     "hard_removed": "Hard ceiling 60 removed 16 December 2026: it stated no physical basis, and the 20 to 40 percent window it sat above belonged to ethosomes, which now have a class file of their own."
    },
    "tier": "provisional",
    "n_papers": 5,
-   "why": "Ethanol here is a co-solvent in the hydration phase, not the softening agent, which is what separates a transfersome from an ethosome. Across 26 batches in 5 transfersome papers it sits at 5 to 10 percent v/v and reaches 20. The earlier 20 to 40 percent window was built from papers that are ethosomes by composition, and it has moved to the ethosome class file along with them. The reports of precipitation and vesicle disruption at 50 and 60 percent belong there too."
+   "why": "Ethanol here is a co-solvent in the hydration phase, not the softening agent, which is what separates a transfersome from an ethosome. Across 26 batches in 5 transfersome papers it sits at 5 to 10 percent v/v, never below 5, and reaches 20. The earlier 20 to 40 percent window was built from papers that are ethosomes by composition, and it has moved to the ethosome class file along with them. The reports of precipitation and vesicle disruption at 50 and 60 percent belong there too."
   }
  ],
  "validation": {
@@ -192,7 +192,8 @@
   "Most of this class's data came through ResearchGate and Academia mirrors rather than publisher full text, and is marked snippet-level. Re-fetch before treating any of it as gold.",
   "One study's ethanol is printed as percent w/v while two others use percent v/v. They are not the same basis and no conversion has been applied.",
   "The ethanol band moved from 20 to 40 percent down to 5 to 10 percent because the papers behind the old window are ethosomes by composition and have moved to the ethosome class file. A recipe that was inside the old band at 30 percent ethanol now reads as a CAUTION here and should probably be checked as an ethosome instead.",
-  "The rows behind the rebuilt bands are not committed to this repository, so the percentiles cannot be recomputed from it and leave-one-paper-out cannot be re-run from it."
+  "The rows behind the rebuilt bands are not committed to this repository, so the percentiles cannot be recomputed from it and leave-one-paper-out cannot be re-run from it.",
+  "The edge activator band was first drafted as 4.99 to 50 on 490 batches in 51 papers. Recomputing it from the extracted rows gives 4.99 to 62.5 on 500 batches in 52 papers, and no filter reproduces 490 and 51. The figures here are the ones that recompute. Twenty-seven formed batches above 50 percent w/w, in PMC12030240, PMC4425234, PMC6396669, PMC6447872, PMC9032849, PMC9726271, PMC8072262 and PMC9964271, are what hold the ninety-fifth percentile up, and they are worth reading before the top of this band is trusted."
  ],
  "sources": [
   {

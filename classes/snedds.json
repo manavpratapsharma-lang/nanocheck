@@ -146,11 +146,11 @@
         "p95": 35,
         "lo": 5,
         "hi": 45,
-        "n": 431,
-        "source": "ENV-043, confirmed by the preconcentrate rows of the open access corpus"
+        "n": 516,
+        "source": "ENV-043, confirmed against the preconcentrate rows of the open access corpus"
       },
       "tier": "provisional",
-      "why": "Medium chain triglycerides and propylene glycol monocaprylate sit in this band. Too much long chain triglyceride slows emulsification and droplets pass 300 nm. The band is unchanged: 431 of the 724 SNEDDS rows in the corpus state an anhydrous basis, and their median oil fraction of 25 percent sits inside the existing 10 to 35 percent band. Those rows were briefly used to widen the nanoemulsion oil fraction instead, which was wrong, because a preconcentrate has no aqueous volume to divide by. The tier is provisional rather than validated because no leave-one-paper-out testing has been run for this class."
+      "why": "Medium chain triglycerides and propylene glycol monocaprylate sit in this band. Too much long chain triglyceride slows emulsification and droplets pass 300 nm. The band itself is unchanged. 516 formed rows carry an oil fraction, their median is 25 percent, which sits inside the kept band, and 431 of the 724 SNEDDS rows state an anhydrous basis outright. Those rows were briefly used to widen the nanoemulsion oil fraction instead, which was wrong, because a preconcentrate has no aqueous volume to divide by. The rows themselves run wider than the band, 6.5 percent at the fifth percentile and 60 at the ninety-fifth, so widening it is a decision still to be made rather than one made here. The tier is provisional rather than validated because no leave-one-paper-out testing has been run for this class."
     },
     {
       "id": "water_pct_v",
@@ -226,6 +226,11 @@
     "note": "Envelopes come from the projects open access corpus. Leave-one-paper-out testing has not been run for this class, so it stays provisional."
   },
   "sources": [],
+  "data_quality_notes": [
+    "The oil fraction rows carry a known computation fault. In 81 rows across 8 papers, among them PMC11495198, PMC7269045, PMC9577179 and PMC9103489, the surfactant and cosurfactant amounts were never captured, so the oil percentage was computed with oil as its own denominator and reads exactly 100. They are excluded from the 516 behind this band. Anyone recomputing from the extraction without excluding them gets a band about 20 points too wide at the top. The same artefact does not appear in any other computed parameter.",
+    "SNEDDS and nanoemulsion are one class in the extraction, 724 rows under snedds. Of those, 431 state an anhydrous preconcentrate basis and only 19 state a final volume, all of them 10 mL from 3 papers. Reading those 19, just 12 rows from one paper, PMC10203694, are a genuine final dispersion; the rest are preconcentrates diluted only for the dispersibility grading test. That is why the diluted nanoemulsion envelope in nanoemulsion.json has not been rebuilt: one paper cannot carry it under any tier rule.",
+    "172 of the 210 failed batches in the whole extraction are SNEDDS rows. They are not yet used to bound anything in this file."
+  ],
   "corpus": {
     "articles": 112,
     "identifiers": [

@@ -146,7 +146,7 @@
       "envelope": {
         "p5": 15.0,
         "p95": 41.0,
-        "lo": 5.0,
+        "lo": 7.93,
         "hi": 50,
         "hard_ceiling": 50,
         "n": 337,
@@ -155,7 +155,7 @@
       },
       "tier": "provisional",
       "n_papers": 47,
-      "why": "The defining parameter of the class. Rebuilt from 337 formed batches in 47 papers: the fifth and ninety-fifth percentiles are 15 and 41 percent v/v, the median 30 percent, and the full formed range 5 to 50 percent. Seventeen failed batches span 10 to 60 percent, so a number inside the band is no guarantee. The ceiling at 50 percent is kept because no formed batch in the corpus sits above it: the highest are PMC9966456 at 45 and 49.14 percent."
+      "why": "The defining parameter of the class. Rebuilt from 337 formed batches in 47 papers: the fifth and ninety-fifth percentiles are 15 and 41 percent v/v, the median 30 percent, and the full formed range 7.93 to 50 percent. Seventeen failed batches span 10 to 60 percent, so a number inside the band is no guarantee. The ceiling at 50 percent is kept because no formed batch in the corpus sits above it: the highest are PMC9966456 at 45 and 49.14 percent."
     },
     {
       "id": "pl_pct_wv",
@@ -209,7 +209,7 @@
       },
       "tier": "provisional",
       "n_papers": 37,
-      "why": "Rebuilt from 211 batches in 37 papers, median 0.17. Sixteen failed batches span 0.03 to 1.0, so this band separates explored from unexplored territory rather than working from failing."
+      "why": "Rebuilt from 211 batches in 37 papers, median 0.17. Sixteen failed batches span 0.03 to 1.0, so this band separates explored from unexplored territory rather than working from failing. The highest formed batch is at 8.46, but the rows between 2 and 8.46 are isolated singles rather than a populated tail, so the upper figure is held at 2.0 by judgement. That is a choice, not a measurement."
     },
     {
       "id": "chol_pct_ww",
