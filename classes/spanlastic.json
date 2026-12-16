@@ -132,7 +132,7 @@
         "source": "ENV-001",
         "n_papers": 41
       },
-      "why": "Above roughly 50% the bilayer is progressively dismantled into mixed micelles. The central band of 10 to 50% w/w is reproduced by 405 formed batches across 41 papers, which recompute to exactly 10.00 and 50.00 from data/raw/corpus_2632_rows.csv. That count was 410 across 43 until 16 December 2026, when it was found to be counting the five failed batches as well. The working range reaches 90% w/w because PMC9143367, a D-optimal mixture study, reports formed vesicles at 1 part Span to 9 parts Tween 80, measured at 146.66, 192.82, 391.51 and 647.03 nm. Treat the top of that range with care: the same paper names Span 20 in its methods and Span 60 in Table 1, and its replicates at that point scatter widely. There is no hard ceiling, because no composition above the band has been shown to be physically impossible."
+      "why": "Above roughly 50% the bilayer is progressively dismantled into mixed micelles. The central band of 10 to 50% w/w is reproduced by 405 formed batches across 41 papers. The working range reaches 90% w/w because one D-optimal mixture study, PMC9143367, reports formed vesicles at 1 part Span to 9 parts Tween 80, measured between 146.66 and 647.03 nm. Treat the top of that range with care: that paper names Span 20 in its methods and Span 60 in Table 1, and its replicates there scatter widely. There is no hard ceiling, because no composition above the band has been shown to be physically impossible."
     },
     {
       "id": "blend_hlb",
