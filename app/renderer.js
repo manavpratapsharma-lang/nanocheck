@@ -289,14 +289,43 @@ async function openAddMaterial(name, input) {
   dlg.returnValue = "";
   dlg.showModal();
   $("#matHlb").focus();
-  await new Promise(res => dlg.addEventListener("close", res, { once: true }));
-  if (dlg.returnValue !== "ok") return;
   const num = id => { const v = $("#" + id).value.trim(); return v === "" ? null : Number(v); };
-  const res = await window.api.materialsSave({ name, material: {
-    hlb: num("matHlb"), density: num("matDens"), tc_c: num("matTc"), mp_c: num("matMp"),
-    state: $("#matState").value, source: $("#matSrc").value.trim(), aliases: []
-  } });
-  if (!res.ok) { showError(res.error); return; }
+
+  // The dialog must not dismiss until the material is on disk. It used to close on
+  // submit and save afterwards, so a failure was reported over a dialog that had
+  // already gone, taking the typed values with it, and for a moment the app showed a
+  // material that was not saved yet.
+  const res = await new Promise(resolve => {
+    const form = $("#matForm");
+    const onSubmit = async ev => {
+      if (ev.submitter && ev.submitter.value !== "ok") return;   // Cancel closes as usual
+      ev.preventDefault();
+      const btn = ev.submitter;
+      if (btn) btn.disabled = true;
+      $("#matErr").hidden = true;
+      const saving = await window.api.materialsSave({ name, material: {
+        hlb: num("matHlb"), density: num("matDens"), tc_c: num("matTc"), mp_c: num("matMp"),
+        state: $("#matState").value, source: $("#matSrc").value.trim(), aliases: []
+      } });
+      if (btn) btn.disabled = false;
+      if (!saving.ok) {
+        $("#matErr").textContent = saving.error;
+        $("#matErr").hidden = false;
+        $("#matHlb").focus();
+        return;                                                   // stay open, keep their values
+      }
+      form.removeEventListener("submit", onSubmit);
+      dlg.returnValue = "ok";
+      dlg.close("ok");
+      resolve(saving);
+    };
+    form.addEventListener("submit", onSubmit);
+    dlg.addEventListener("close", () => {
+      form.removeEventListener("submit", onSubmit);
+      if (dlg.returnValue !== "ok") resolve(null);
+    }, { once: true });
+  });
+  if (!res) return;
   // Put the new material in front of the engine without a restart.
   Object.assign(CFG.materials, res.materials);
   input.value = name;
