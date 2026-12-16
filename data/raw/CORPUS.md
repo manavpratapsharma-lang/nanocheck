@@ -45,3 +45,15 @@ the `data_quality_notes` of the class files that use them. Two worth repeating, 
 both have been used to argue about a hard bound: PMC9143367 names Span 20 in its methods
 and Span 60 in Table 1, and PMC12507946 states its ratio as molar, so its percentages
 are mol% and not comparable with the rest.
+
+Some rows name a component but captured no amount for it. A derived percentage then
+reads as 100 of whatever was captured, because the quantity was divided by itself. The
+clearest case is oil: 81 rows across 8 papers carry `m_oil_pct` of exactly 100, which
+would be a preconcentrate of pure oil and so not a SNEDDS at all. PMC11495198 and
+PMC7269045 account for the 21 of those that sit in the formed preconcentrate rows, and
+`classes/snedds.json` excludes them by declaring the value rather than the papers,
+because PMC7269045's other 17 rows are sound.
+
+Check the `m_` columns for that pattern before computing anything from them. A value at
+exactly 100, or at exactly 0, is worth opening the row for. Leaving these in widens the
+SNEDDS oil band by about 20 points at the top.

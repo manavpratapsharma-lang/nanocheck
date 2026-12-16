@@ -387,13 +387,18 @@ function check(recipe, carrierClass, materials, rulesDoc, drugs) {
   const method = (carrierClass.methods || []).find(m => m.id === p.method) || null;
   const skip = new Set((method && method.skip_checks) || []);
 
+  // A check with no tier of its own inherits its class rather than claiming the
+  // strongest tier by silence. This used to default to "validated", so a band in a
+  // provisional class could return FAIL purely because nobody had written a tier.
+  const tierOf = d => d.tier || carrierClass.status || "indicative";
+
   const results = (carrierClass.derived || []).filter(d => !skip.has(d.id)).map(d => {
     const value = evalFormula(d.formula, ctx);
-    const flag = flagFor(value, d.envelope, d.tier || "validated");
+    const flag = flagFor(value, d.envelope, tierOf(d));
     return {
       id: d.id, label: d.label, unit: d.unit, dp: d.dp ?? 2,
       value, flag, envelope: d.envelope || {}, why: d.why,
-      tier: d.tier || "validated", n_papers: d.n_papers,
+      tier: tierOf(d), n_papers: d.n_papers,
       sources: d.sources || [], kind: "derived",
       inherited: !!(d.envelope && d.envelope.inherited)
     };
@@ -406,9 +411,9 @@ function check(recipe, carrierClass, materials, rulesDoc, drugs) {
     return {
       id: d.id, label: d.label, unit: d.unit, dp: d.dp ?? 0,
       value: Number.isFinite(value) ? value : null,
-      flag: flagFor(Number.isFinite(value) ? value : null, d.envelope, d.tier || "validated"),
+      flag: flagFor(Number.isFinite(value) ? value : null, d.envelope, tierOf(d)),
       envelope: d.envelope || {}, why: d.why,
-      tier: d.tier || "validated", n_papers: d.n_papers,
+      tier: tierOf(d), n_papers: d.n_papers,
       kind: "process"
     };
   });

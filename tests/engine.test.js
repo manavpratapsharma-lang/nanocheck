@@ -494,12 +494,18 @@ describe("bands recompute from the extracted corpus", () => {
             continue;
           }
 
-          const excluded = new Set((env.corpus_excludes || []).map(x => x.paper));
+          // Declared in the envelope, not here. An exclusion names either a
+          // paper, where the whole paper is not comparable, or a value, where
+          // particular rows are a capture gap rather than a formulation.
+          const drops = env.corpus_excludes || [];
+          const byPaper = new Set(drops.filter(x => x.paper).map(x => x.paper));
+          const byValue = drops.filter(x => x.value != null).map(x => x.value);
           const rows = formed.filter(r =>
             r.cls === (spec.cls || id) &&
             (!spec.basis || (r.amt_basis || "").trim() === spec.basis) &&
-            !excluded.has(h.paperOf(r)) &&
-            h.numeric(r, spec.col) !== null);
+            !byPaper.has(h.paperOf(r)) &&
+            h.numeric(r, spec.col) !== null &&
+            !byValue.includes(h.numeric(r, spec.col)));
           const values = rows.map(r => h.numeric(r, spec.col));
 
           it(`${key} rests on the batches it says it does`, () => {
@@ -531,4 +537,26 @@ describe("bands recompute from the extracted corpus", () => {
     skipped.forEach(s => console.log(`  not checked: ${s}`));
     expect(checked).toBeGreaterThan(0);
   });
+});
+
+describe("no check falls back to a tier by silence", () => {
+  // flagFor caps a verdict by tier, and a check with no tier of its own now
+  // inherits its class status. That only works if the class states one. If
+  // neither does, the check would quietly land on "indicative" and report a
+  // NOTE where it may have meant a FAIL, which is the same silence in a new
+  // place.
+  for (const id of (h.classIds || [])) {
+    const c = h.loadClass(id);
+    for (const [section, list] of Object.entries(c)) {
+      if (!Array.isArray(list)) continue;
+      for (const d of list) {
+        if (!d || typeof d !== "object" || !d.envelope) continue;
+        if (!("formula" in d) && section !== "process_checks") continue;
+        it(`${id}.${section}.${d.id} has a tier, or a class status to inherit`, () => {
+          const has = d.tier != null || c.status != null;
+          expect(has, `${id}.${d.id} has no tier and ${id} has no status`).toBe(true);
+        });
+      }
+    }
+  }
 });
