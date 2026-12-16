@@ -113,7 +113,13 @@
     "lo": 0.99,
     "hi": 80.0,
     "n": 491,
-    "source": "ENV-016, rebuilt from the open access corpus"
+    "source": "ENV-016, rebuilt from the open access corpus",
+    "corpus_excludes": [
+     {
+      "paper": "PMC6396669",
+      "why": "States a molar lecithin to cholesterol to edge activator ratio, so its percentages are mol% and not comparable with the mass basis of the rest. It also carries cholesterol, which a plain transfersome does not."
+     }
+    ]
    },
    "tier": "provisional",
    "n_papers": 51,

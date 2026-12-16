@@ -418,3 +418,117 @@ describe("hard bounds state a physical basis", () => {
     }
   }
 });
+
+describe("bands recompute from the extracted corpus", () => {
+  // Three times now a class file has stated a count or an exclusion that nothing
+  // checked: a transfersome band claiming 490 batches in 51 papers that no filter
+  // reproduced, a spanlastic n of 410 that was counting failed batches, and a
+  // SNEDDS n of 431 that was counting every preconcentrate row. The corpus is in
+  // the repository, so these are claims the repository can settle.
+  //
+  // For every band below, p5, p95, the batch count and the paper count are
+  // recomputed from data/raw/corpus_2632_rows.csv and compared with the file.
+  // Exclusions are read from the envelope's own corpus_excludes, never from here,
+  // so a band cannot be made to agree by hiding a filter in the test.
+  //
+  // A band the corpus cannot speak to is skipped out loud, never silently.
+
+  // parameter -> the corpus column that holds it. A band absent from this map is
+  // one the corpus cannot check.
+  const COLUMN = {
+    "ethosome.derived.ethanol_pct_v": { col: "m_ethanol_pct" },
+    "ethosome.derived.pg_pct_v": { col: "m_pg_pct" },
+    "ethosome.derived.pl_pct_wv": { col: "m_bilayer_mgml" },
+    "ethosome.derived.drug_ratio": { col: "m_drug_ratio" },
+    "ethosome.derived.chol_pct_ww": { col: "m_sterol_pct" },
+    "transethosome.derived.ethanol_pct_v": { col: "m_ethanol_pct" },
+    "transethosome.derived.ea_pct_ww": { col: "m_ea_pct" },
+    "transethosome.derived.pl_pct_wv": { col: "m_bilayer_mgml" },
+    "transethosome.derived.drug_ratio": { col: "m_drug_ratio" },
+    "transethosome.derived.chol_pct_ww": { col: "m_sterol_pct" },
+    "transfersome.derived.ea_pct_ww": { col: "m_ea_pct" },
+    "transfersome.derived.drug_to_lipid": { col: "m_drug_ratio" },
+    "transfersome.process_checks.ethanol_pct": { col: "m_ethanol_pct" },
+    "spanlastic.derived.ea_pct_ww": { col: "m_ea_pct" },
+    // The SNEDDS oil band comes from ENV-043 and was never rebuilt from these
+    // rows, so the corpus corroborates its count but does not set its edges.
+    // Its own percentiles are 5.0 and 100.0, the second an artefact of the rows
+    // described in the file's data_quality_notes.
+    "snedds.derived.oil_pct": {
+      col: "m_oil_pct", basis: "preconcentrate", countOnly: true,
+      why: "band is ENV-043, not rebuilt from these rows"
+    }
+  };
+
+  // Bands the corpus has a column for but cannot settle, with the reason. Kept
+  // separate from "no column", which is a different kind of silence.
+  const PREDATES = {
+    "spanlastic.derived.blend_hlb":
+      "still carries its original n of 114 from the 11 paper set and was never rebuilt"
+  };
+
+  const corpus = h.loadCorpus();
+  const skipped = [];
+
+  it("the corpus is in the repository", () => {
+    expect(corpus, `${h.CORPUS_PATH} is missing, so no band can be checked`).not.toBeNull();
+    expect(corpus.length).toBe(2632);
+  });
+
+  if (corpus) {
+    const formed = h.formedRows(corpus);
+
+    for (const id of (h.classIds || [])) {
+      const c = h.loadClass(id);
+      for (const [section, list] of Object.entries(c)) {
+        if (!Array.isArray(list)) continue;
+        for (const d of list) {
+          if (!d || typeof d !== "object") continue;
+          const env = d.envelope;
+          if (!env || env.n == null) continue;
+
+          const key = `${id}.${section}.${d.id}`;
+          const spec = COLUMN[key];
+          if (!spec) {
+            skipped.push(`${key} (${PREDATES[key] || "no corpus column for it"})`);
+            continue;
+          }
+
+          const excluded = new Set((env.corpus_excludes || []).map(x => x.paper));
+          const rows = formed.filter(r =>
+            r.cls === (spec.cls || id) &&
+            (!spec.basis || (r.amt_basis || "").trim() === spec.basis) &&
+            !excluded.has(h.paperOf(r)) &&
+            h.numeric(r, spec.col) !== null);
+          const values = rows.map(r => h.numeric(r, spec.col));
+
+          it(`${key} rests on the batches it says it does`, () => {
+            expect(values.length, "batch count").toBe(env.n);
+            if (d.n_papers != null) {
+              expect(new Set(rows.map(h.paperOf)).size, "paper count").toBe(d.n_papers);
+            }
+          });
+
+          if (spec.countOnly) {
+            skipped.push(`${key} percentiles (${spec.why})`);
+            continue;
+          }
+
+          it(`${key} has the percentiles the rows give`, () => {
+            expect(h.percentile(values, 0.05), "p5").toBeCloseTo(env.p5, 2);
+            expect(h.percentile(values, 0.95), "p95").toBeCloseTo(env.p95, 2);
+          });
+        }
+      }
+    }
+  }
+
+  it("says which bands it could not check", () => {
+    // Not a pass or a fail, a statement of coverage. A band the corpus cannot
+    // reach should be visible rather than quietly absent.
+    const checked = Object.keys(COLUMN).length;
+    console.log(`corpus check: ${checked} bands checked, ${skipped.length} not fully checked`);
+    skipped.forEach(s => console.log(`  not checked: ${s}`));
+    expect(checked).toBeGreaterThan(0);
+  });
+});
