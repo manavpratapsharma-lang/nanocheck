@@ -147,7 +147,8 @@
         "hi": 11.62,
         "hard_ceiling": 14.0,
         "n": 114,
-        "source": "ENV-002"
+        "source": "ENV-002",
+        "hard_basis": "Physical. Above the HLB of the edge activator alone the surfactants form mixed micelles rather than closing a bilayer. The two formed batches recorded above it are both compromised: PMC9143367 names Span 20 in its methods and Span 60 in Table 1, and PMC12507946 states its ratio as molar, so its computed HLB is not comparable."
       },
       "why": "Weighted mean HLB of the two surfactants. A value approaching that of the edge activator alone describes a micellar solution, not a bilayer. Band narrowed slightly and a hard ceiling added at 14.0, above which surfactants cannot close a bilayer."
     },
@@ -164,7 +165,8 @@
         "hi": 40.0,
         "hard_floor": 1.0,
         "n": null,
-        "source": "ENV-003"
+        "source": "ENV-003",
+        "hard_basis": "Physical. Below 1 mg/mL there is not enough amphiphile in the volume to close a continuous bilayer population, whatever the ratio between components."
       },
       "why": "Too dilute and there is not enough material to close a bilayer. Range taken from the methods sections of the reference papers, not from a fitted distribution. Lower tail extended to 4 to 6 mg/mL and the upper to 40 mg/mL. Below 1 mg/mL there is not enough material to assemble a bilayer."
     },
@@ -197,7 +199,8 @@
         "hi": 15.0,
         "hard_ceiling": 50.0,
         "n": null,
-        "source": "ENV-006"
+        "source": "ENV-006",
+        "hard_basis": "Physical. At 50% v/v residual ethanol the bilayer stays solubilised and no vesicle closes, which is the same limit as the ethosome ethanol ceiling."
       },
       "why": "Ethanol acts as a co-solvent. Above 10 to 15% v/v the bilayer stays solubilised and the dispersion reads optically clear. Ceiling added at 50 percent v/v, where residual ethanol solubilises the bilayer."
     },

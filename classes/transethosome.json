@@ -1,273 +1,273 @@
 {
- "id": "transethosome",
- "label": "Transethosome",
- "family": "vesicular",
- "status": "provisional",
- "notes": "An ethosome with an edge activator added, combining the ethanol fluidity of an ethosome with the deformability of a transfersome. The edge activator is required, not optional.",
- "components": [
-  {
-   "role": "drug",
-   "label": "Drug",
-   "required": true
-  },
-  {
-   "role": "bilayer_former",
-   "label": "Phospholipid",
-   "required": true,
-   "options": [
-    "Phospholipon 90G",
-    "Phospholipon 90H",
-    "Lipoid S100",
-    "Lipoid S75 / S75-3",
-    "Lipoid E80",
-    "Soy Lecithin",
-    "DSPC",
-    "DPPC",
-    "DOPC"
-   ]
-  },
-  {
-   "role": "sterol",
-   "label": "Cholesterol (optional)",
-   "required": false,
-   "options": [
-    "none",
-    "Cholesterol"
-   ]
-  },
-  {
-   "role": "edge_activator",
-   "label": "Edge activator",
-   "required": true,
-   "options": [
-    "Sodium deoxycholate",
-    "Sodium cholate",
-    "Tween 80",
-    "Tween 20",
-    "Span 80",
-    "Oleic Acid",
-    "Cremophor RH40"
-   ]
-  }
- ],
- "process": [
-  {
-   "id": "method",
-   "label": "Method of preparation",
-   "type": "method",
-   "required": true
-  },
-  {
-   "id": "aqueous_ml",
-   "label": "Final dispersion volume",
-   "unit": "mL",
-   "required": true
-  },
-  {
-   "id": "ethanol_pct",
-   "label": "Ethanol in the final dispersion",
-   "unit": "% v/v",
-   "required": true
-  },
-  {
-   "id": "pg_pct",
-   "label": "Propylene glycol (binary ethosomes)",
-   "unit": "% v/v",
-   "required": false
-  },
-  {
-   "id": "process_temp_c",
-   "label": "Process temperature",
-   "unit": "C",
-   "required": false
-  },
-  {
-   "id": "sonication_min",
-   "label": "Sonication time",
-   "unit": "min",
-   "required": false
-  },
-  {
-   "id": "stir_rpm",
-   "label": "Stirring speed",
-   "unit": "rpm",
-   "required": false
-  },
-  {
-   "id": "drug_logp",
-   "label": "Drug logP",
-   "unit": "",
-   "required": false
-  },
-  {
-   "id": "drug_mw",
-   "label": "Drug molecular weight",
-   "unit": "g/mol",
-   "required": false
-  }
- ],
- "methods": [
-  {
-   "id": "cold",
-   "label": "Cold method",
-   "requires": [
-    "aqueous_ml",
-    "ethanol_pct"
-   ],
-   "note": "Phospholipid is dissolved in ethanol at room temperature and water is added slowly with stirring. The commonest route and the gentlest on the drug."
-  },
-  {
-   "id": "hot",
-   "label": "Hot method",
-   "requires": [
-    "aqueous_ml",
-    "ethanol_pct",
-    "process_temp_c"
-   ],
-   "note": "Phospholipid is dispersed in water at 40 C and mixed with an ethanol phase at the same temperature. Needed for phospholipids with a higher transition temperature."
-  },
-  {
-   "id": "thin_film",
-   "label": "Thin film hydration",
-   "requires": [
-    "aqueous_ml",
-    "process_temp_c"
-   ],
-   "note": "Film is cast then hydrated with the hydroethanolic phase."
-  }
- ],
- "derived": [
-  {
-   "id": "ethanol_pct_v",
-   "formula": "passthrough:ethanol_pct",
-   "label": "Ethanol content",
-   "unit": "% v/v",
-   "dp": 1,
-   "envelope": {
-    "p5": 20,
-    "p95": 35,
-    "lo": 10,
-    "hi": 40,
-    "hard_ceiling": 40,
-    "n": null,
-    "source": "ENV-035"
-   },
-   "why": "Narrower than a plain ethosome because the edge activator already fluidises the bilayer. Below 10 to 15 percent entrapment falls away. At 40 percent and above, with a bile salt or surfactant present, the vesicles are reported to come apart; one study saw entrapment fall from 80.1 to 54.2 percent at that point."
-  },
-  {
-   "id": "ea_pct_ww",
-   "formula": "ea_fraction",
-   "label": "Edge activator share",
-   "unit": "% w/w of PL+EA",
-   "dp": 1,
-   "envelope": {
-    "p5": 10,
-    "p95": 20,
-    "lo": 10,
-    "hi": 25.2,
-    "hard_ceiling": 25.08,
-    "n": null,
-    "source": "ENV-036"
-   },
-   "why": "Above about 20 to 25 percent the mixture forms mixed micelles and entrapment collapses. Cremophor RH40 has been reported to crystallise in this role."
-  },
-  {
-   "id": "pl_pct_wv",
-   "formula": "bilayer_conc",
-   "label": "Phospholipid concentration",
-   "unit": "mg/mL final",
-   "dp": 2,
-   "envelope": {
-    "p5": 9,
-    "p95": 30,
-    "lo": 6,
-    "hi": 40,
-    "n": null,
-    "source": "ENV-037"
-   },
-   "why": "Reported as 0.9 to 3.0 percent w/v. At 2.7 to 4.0 percent the vesicles enlarge to 350 to 757 nm."
-  },
-  {
-   "id": "drug_logp",
-   "formula": "passthrough:drug_logp",
-   "label": "Drug logP",
-   "unit": "",
-   "dp": 2,
-   "envelope": {
-    "p5": 0.5,
-    "p95": 5.5,
-    "lo": 0,
-    "hi": 6.5,
-    "n": null
-   },
-   "why": "Lipophilicity of the drug against the range of drugs reported in this carrier. Outside it, entrapment is the usual casualty rather than vesicle formation."
-  }
- ],
- "validation": {
-  "note": "Envelopes come from the projects open access corpus. Leave-one-paper-out testing has not been run for this class, so it stays provisional and cannot report a FAIL on a band alone."
- },
- "sources": [],
- "expected": {
-  "note": "What published ethosomes measured, for comparison after the batch is made. These are outcomes, not inputs, so NanoCheck does not gate on them.",
-  "size_nm": {
-   "p5": 109.07,
-   "p95": 541.9,
-   "lo": 98.67,
-   "hi": 757.1
-  },
-  "pdi": {
-   "p5": 0.05,
-   "p95": 0.3,
-   "lo": 0.05,
-   "hi": 0.934
-  },
-  "ee_pct": {
-   "p5": 57.82,
-   "p95": 98.8,
-   "lo": 56,
-   "hi": 99
-  },
-  "zeta_abs_mv": null
- },
- "corpus": {
-  "articles": 29,
-  "identifiers": [
-   "10.1080/21691401.2018.1469025",
-   "10.2147/DDDT.S327860",
-   "10.3390/ijms23158756",
-   "10.3390/pharmaceutics17040400",
-   "PMC10024879",
-   "10.3390/gels9040322",
-   "PMC10217343",
-   "PMC10472853",
-   "10.3390/gels9090767",
-   "10.3390/gels9100791",
-   "10.3390/pharmaceutics15102391",
-   "10.3390/pharmaceutics15112537",
-   "PMC11209886",
-   "PMC12135089",
-   "PMC12396476",
-   "PMC12508095",
-   "PMC13501431",
-   "10.2147/IJN.S86186",
-   "PMC5898596",
-   "PMC6421897",
-   "PMC6504668",
-   "10.3390/molecules27113347",
-   "10.3390/pharmaceutics15010022",
-   "10.1080/10717544.2023.2173338",
-   "10.3390/gels9020137",
-   "10.1080/17435889.2024.2375193"
+  "id": "transethosome",
+  "label": "Transethosome",
+  "family": "vesicular",
+  "status": "provisional",
+  "notes": "An ethosome with an edge activator added, combining the ethanol fluidity of an ethosome with the deformability of a transfersome. The edge activator is required, not optional.",
+  "components": [
+    {
+      "role": "drug",
+      "label": "Drug",
+      "required": true
+    },
+    {
+      "role": "bilayer_former",
+      "label": "Phospholipid",
+      "required": true,
+      "options": [
+        "Phospholipon 90G",
+        "Phospholipon 90H",
+        "Lipoid S100",
+        "Lipoid S75 / S75-3",
+        "Lipoid E80",
+        "Soy Lecithin",
+        "DSPC",
+        "DPPC",
+        "DOPC"
+      ]
+    },
+    {
+      "role": "sterol",
+      "label": "Cholesterol (optional)",
+      "required": false,
+      "options": [
+        "none",
+        "Cholesterol"
+      ]
+    },
+    {
+      "role": "edge_activator",
+      "label": "Edge activator",
+      "required": true,
+      "options": [
+        "Sodium deoxycholate",
+        "Sodium cholate",
+        "Tween 80",
+        "Tween 20",
+        "Span 80",
+        "Oleic Acid",
+        "Cremophor RH40"
+      ]
+    }
   ],
-  "with_identifier": 26,
-  "already_extracted": 0,
-  "source": "01_Master_OA_Articles.csv, merged 2026-12-09",
-  "note": "Open access articles collected for this class. The envelopes in this file were derived from them. Not every article yields every parameter, so a parameter's own n is the number of formulations behind that envelope, not this figure."
- },
- "evidence": {
-  "papers": 26,
-  "lopo_tested": false,
-  "eligible_for_validated": true,
-  "note": "Validated means eight or more papers and leave-one-paper-out testing that the envelopes actually predict. This class has the papers but the testing has not been run, so it stays provisional."
- }
+  "process": [
+    {
+      "id": "method",
+      "label": "Method of preparation",
+      "type": "method",
+      "required": true
+    },
+    {
+      "id": "aqueous_ml",
+      "label": "Final dispersion volume",
+      "unit": "mL",
+      "required": true
+    },
+    {
+      "id": "ethanol_pct",
+      "label": "Ethanol in the final dispersion",
+      "unit": "% v/v",
+      "required": true
+    },
+    {
+      "id": "pg_pct",
+      "label": "Propylene glycol (binary ethosomes)",
+      "unit": "% v/v",
+      "required": false
+    },
+    {
+      "id": "process_temp_c",
+      "label": "Process temperature",
+      "unit": "C",
+      "required": false
+    },
+    {
+      "id": "sonication_min",
+      "label": "Sonication time",
+      "unit": "min",
+      "required": false
+    },
+    {
+      "id": "stir_rpm",
+      "label": "Stirring speed",
+      "unit": "rpm",
+      "required": false
+    },
+    {
+      "id": "drug_logp",
+      "label": "Drug logP",
+      "unit": "",
+      "required": false
+    },
+    {
+      "id": "drug_mw",
+      "label": "Drug molecular weight",
+      "unit": "g/mol",
+      "required": false
+    }
+  ],
+  "methods": [
+    {
+      "id": "cold",
+      "label": "Cold method",
+      "requires": [
+        "aqueous_ml",
+        "ethanol_pct"
+      ],
+      "note": "Phospholipid is dissolved in ethanol at room temperature and water is added slowly with stirring. The commonest route and the gentlest on the drug."
+    },
+    {
+      "id": "hot",
+      "label": "Hot method",
+      "requires": [
+        "aqueous_ml",
+        "ethanol_pct",
+        "process_temp_c"
+      ],
+      "note": "Phospholipid is dispersed in water at 40 C and mixed with an ethanol phase at the same temperature. Needed for phospholipids with a higher transition temperature."
+    },
+    {
+      "id": "thin_film",
+      "label": "Thin film hydration",
+      "requires": [
+        "aqueous_ml",
+        "process_temp_c"
+      ],
+      "note": "Film is cast then hydrated with the hydroethanolic phase."
+    }
+  ],
+  "derived": [
+    {
+      "id": "ethanol_pct_v",
+      "formula": "passthrough:ethanol_pct",
+      "label": "Ethanol content",
+      "unit": "% v/v",
+      "dp": 1,
+      "envelope": {
+        "p5": 20,
+        "p95": 35,
+        "lo": 10,
+        "hi": 55.0,
+        "n": null,
+        "source": "ENV-035",
+        "hard_removed": "Hard ceiling 40 removed 16 December 2026: 8 formed batches in 2 papers reach 55% v/v."
+      },
+      "why": "Narrower than a plain ethosome because the edge activator already fluidises the bilayer. Below 10 to 15 percent entrapment falls away. At 40 percent and above, with a bile salt or surfactant present, the vesicles are reported to come apart; one study saw entrapment fall from 80.1 to 54.2 percent at that point."
+    },
+    {
+      "id": "ea_pct_ww",
+      "formula": "ea_fraction",
+      "label": "Edge activator share",
+      "unit": "% w/w of PL+EA",
+      "dp": 1,
+      "envelope": {
+        "p5": 10,
+        "p95": 20,
+        "lo": 10,
+        "hi": 93.75,
+        "n": null,
+        "source": "ENV-036",
+        "hard_removed": "Hard ceiling 25.08 removed 16 December 2026: 34 formed batches in 7 papers reach 93.75% w/w."
+      },
+      "why": "Above about 20 to 25 percent the mixture forms mixed micelles and entrapment collapses. Cremophor RH40 has been reported to crystallise in this role."
+    },
+    {
+      "id": "pl_pct_wv",
+      "formula": "bilayer_conc",
+      "label": "Phospholipid concentration",
+      "unit": "mg/mL final",
+      "dp": 2,
+      "envelope": {
+        "p5": 9,
+        "p95": 30,
+        "lo": 6,
+        "hi": 40,
+        "n": null,
+        "source": "ENV-037"
+      },
+      "why": "Reported as 0.9 to 3.0 percent w/v. At 2.7 to 4.0 percent the vesicles enlarge to 350 to 757 nm."
+    },
+    {
+      "id": "drug_logp",
+      "formula": "passthrough:drug_logp",
+      "label": "Drug logP",
+      "unit": "",
+      "dp": 2,
+      "envelope": {
+        "p5": 0.5,
+        "p95": 5.5,
+        "lo": 0,
+        "hi": 6.5,
+        "n": null
+      },
+      "why": "Lipophilicity of the drug against the range of drugs reported in this carrier. Outside it, entrapment is the usual casualty rather than vesicle formation."
+    }
+  ],
+  "validation": {
+    "note": "Envelopes come from the projects open access corpus. Leave-one-paper-out testing has not been run for this class, so it stays provisional and cannot report a FAIL on a band alone."
+  },
+  "sources": [],
+  "expected": {
+    "note": "What published ethosomes measured, for comparison after the batch is made. These are outcomes, not inputs, so NanoCheck does not gate on them.",
+    "size_nm": {
+      "p5": 109.07,
+      "p95": 541.9,
+      "lo": 98.67,
+      "hi": 757.1
+    },
+    "pdi": {
+      "p5": 0.05,
+      "p95": 0.3,
+      "lo": 0.05,
+      "hi": 0.934
+    },
+    "ee_pct": {
+      "p5": 57.82,
+      "p95": 98.8,
+      "lo": 56,
+      "hi": 99
+    },
+    "zeta_abs_mv": null
+  },
+  "corpus": {
+    "articles": 29,
+    "identifiers": [
+      "10.1080/21691401.2018.1469025",
+      "10.2147/DDDT.S327860",
+      "10.3390/ijms23158756",
+      "10.3390/pharmaceutics17040400",
+      "PMC10024879",
+      "10.3390/gels9040322",
+      "PMC10217343",
+      "PMC10472853",
+      "10.3390/gels9090767",
+      "10.3390/gels9100791",
+      "10.3390/pharmaceutics15102391",
+      "10.3390/pharmaceutics15112537",
+      "PMC11209886",
+      "PMC12135089",
+      "PMC12396476",
+      "PMC12508095",
+      "PMC13501431",
+      "10.2147/IJN.S86186",
+      "PMC5898596",
+      "PMC6421897",
+      "PMC6504668",
+      "10.3390/molecules27113347",
+      "10.3390/pharmaceutics15010022",
+      "10.1080/10717544.2023.2173338",
+      "10.3390/gels9020137",
+      "10.1080/17435889.2024.2375193"
+    ],
+    "with_identifier": 26,
+    "already_extracted": 0,
+    "source": "01_Master_OA_Articles.csv, merged 2026-12-09",
+    "note": "Open access articles collected for this class. The envelopes in this file were derived from them. Not every article yields every parameter, so a parameter's own n is the number of formulations behind that envelope, not this figure."
+  },
+  "evidence": {
+    "papers": 26,
+    "lopo_tested": false,
+    "eligible_for_validated": true,
+    "note": "Validated means eight or more papers and leave-one-paper-out testing that the envelopes actually predict. This class has the papers but the testing has not been run, so it stays provisional."
+  }
 }

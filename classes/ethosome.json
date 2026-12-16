@@ -1,325 +1,326 @@
 {
- "id": "ethosome",
- "label": "Ethosome",
- "family": "vesicular",
- "status": "provisional",
- "notes": "Phospholipid vesicles with a high ethanol content. The ethanol fluidises the bilayer and is what makes them deformable, so it is a formulation component rather than a residual solvent. Binary ethosomes add propylene glycol.",
- "components": [
-  {
-   "role": "drug",
-   "label": "Drug",
-   "required": true
-  },
-  {
-   "role": "bilayer_former",
-   "label": "Phospholipid",
-   "required": true,
-   "options": [
-    "Phospholipon 90G",
-    "Phospholipon 90H",
-    "Lipoid S100",
-    "Lipoid S75 / S75-3",
-    "Lipoid E80",
-    "Soy Lecithin",
-    "DSPC",
-    "DPPC",
-    "DOPC"
-   ]
-  },
-  {
-   "role": "sterol",
-   "label": "Cholesterol (optional)",
-   "required": false,
-   "options": [
-    "none",
-    "Cholesterol"
-   ]
-  },
-  {
-   "role": "edge_activator",
-   "label": "Surfactant (optional, makes it a transethosome)",
-   "required": false,
-   "options": [
-    "none",
-    "Tween 80",
-    "Tween 20",
-    "Span 80",
-    "Sodium deoxycholate",
-    "Sodium cholate",
-    "Oleic Acid"
-   ]
-  }
- ],
- "process": [
-  {
-   "id": "method",
-   "label": "Method of preparation",
-   "type": "method",
-   "required": true
-  },
-  {
-   "id": "aqueous_ml",
-   "label": "Final dispersion volume",
-   "unit": "mL",
-   "required": true
-  },
-  {
-   "id": "ethanol_pct",
-   "label": "Ethanol in the final dispersion",
-   "unit": "% v/v",
-   "required": true
-  },
-  {
-   "id": "pg_pct",
-   "label": "Propylene glycol (binary ethosomes)",
-   "unit": "% v/v",
-   "required": false
-  },
-  {
-   "id": "process_temp_c",
-   "label": "Process temperature",
-   "unit": "C",
-   "required": false
-  },
-  {
-   "id": "sonication_min",
-   "label": "Sonication time",
-   "unit": "min",
-   "required": false
-  },
-  {
-   "id": "stir_rpm",
-   "label": "Stirring speed",
-   "unit": "rpm",
-   "required": false
-  },
-  {
-   "id": "drug_logp",
-   "label": "Drug logP",
-   "unit": "",
-   "required": false
-  },
-  {
-   "id": "drug_mw",
-   "label": "Drug molecular weight",
-   "unit": "g/mol",
-   "required": false
-  }
- ],
- "methods": [
-  {
-   "id": "cold",
-   "label": "Cold method",
-   "requires": [
-    "aqueous_ml",
-    "ethanol_pct"
-   ],
-   "note": "Phospholipid is dissolved in ethanol at room temperature and water is added slowly with stirring. The commonest route and the gentlest on the drug."
-  },
-  {
-   "id": "hot",
-   "label": "Hot method",
-   "requires": [
-    "aqueous_ml",
-    "ethanol_pct",
-    "process_temp_c"
-   ],
-   "note": "Phospholipid is dispersed in water at 40 C and mixed with an ethanol phase at the same temperature. Needed for phospholipids with a higher transition temperature."
-  },
-  {
-   "id": "thin_film",
-   "label": "Thin film hydration",
-   "requires": [
-    "aqueous_ml",
-    "process_temp_c"
-   ],
-   "note": "Film is cast then hydrated with the hydroethanolic phase."
-  }
- ],
- "derived": [
-  {
-   "id": "ethanol_pct_v",
-   "formula": "passthrough:ethanol_pct",
-   "label": "Ethanol content",
-   "unit": "% v/v",
-   "dp": 1,
-   "envelope": {
-    "p5": 16.75,
-    "p95": 45,
-    "lo": 10,
-    "hi": 50,
-    "hard_ceiling": 50,
-    "n": null,
-    "source": "ENV-019"
-   },
-   "why": "Ethanol is what makes an ethosome deformable. Below about 15 to 20 percent the vesicles are not fluid enough and entrapment drops. Above 45 to 50 percent the ethanol solubilises the bilayer and the vesicles come apart."
-  },
-  {
-   "id": "pl_pct_wv",
-   "formula": "bilayer_conc",
-   "label": "Phospholipid concentration",
-   "unit": "mg/mL final",
-   "dp": 2,
-   "envelope": {
-    "p5": 9,
-    "p95": 50,
-    "lo": 6,
-    "hi": 60,
-    "n": null,
-    "source": "ENV-020"
-   },
-   "why": "Reported as 0.9 to 5 percent w/v. Above about 2.5 to 3 percent without a surfactant the vesicles enlarge."
-  },
-  {
-   "id": "pg_pct_v",
-   "formula": "passthrough:pg_pct",
-   "label": "Propylene glycol",
-   "unit": "% v/v",
-   "dp": 1,
-   "envelope": {
-    "p5": 4.98,
-    "p95": 10,
-    "lo": 3.3,
-    "hi": 11.7,
-    "hard_ceiling": 10,
-    "n": null,
-    "source": "ENV-029"
-   },
-   "why": "Only applies to binary ethosomes. Above 10 percent v/v the vesicles have been reported to destabilise."
-  },
-  {
-   "id": "drug_logp",
-   "formula": "passthrough:drug_logp",
-   "label": "Drug logP",
-   "unit": "",
-   "dp": 2,
-   "envelope": {
-    "p5": 0.5,
-    "p95": 5.5,
-    "lo": 0,
-    "hi": 6.5,
-    "n": null
-   },
-   "why": "Lipophilicity of the drug against the range of drugs reported in this carrier. Outside it, entrapment is the usual casualty rather than vesicle formation."
-  }
- ],
- "validation": {
-  "note": "Envelopes come from the projects open access corpus. Leave-one-paper-out testing has not been run for this class, so it stays provisional and cannot report a FAIL on a band alone."
- },
- "sources": [],
- "expected": {
-  "note": "What published ethosomes measured, for comparison after the batch is made. These are outcomes, not inputs, so NanoCheck does not gate on them.",
-  "size_nm": {
-   "p5": 73.93,
-   "p95": 340.71,
-   "lo": 45.8,
-   "hi": 389
-  },
-  "pdi": {
-   "p5": 0.05,
-   "p95": 0.45,
-   "lo": 0.05,
-   "hi": 0.67
-  },
-  "ee_pct": {
-   "p5": 38.16,
-   "p95": 97.55,
-   "lo": 28.4,
-   "hi": 98
-  },
-  "zeta_abs_mv": {
-   "p5": 11.62,
-   "p95": 65.42,
-   "lo": 8.8,
-   "hi": 71.16
-  }
- },
- "corpus": {
-  "articles": 97,
-  "identifiers": [
-   "10.3389/fbioe.2026.1963532",
-   "10.3389/fphar.2026.1961503",
-   "PMC10217208",
-   "PMC10534565",
-   "PMC10812558",
-   "PMC10898098",
-   "PMC10986551",
-   "PMC11280089",
-   "PMC11438247",
-   "PMC11470002",
-   "PMC11506859",
-   "PMC11541796",
-   "PMC11626965",
-   "PMC12057754",
-   "10.3390/pharmaceutics17050583",
-   "PMC12321823",
-   "PMC12693398",
-   "PMC12710061",
-   "PMC12942742",
-   "PMC12944022",
-   "PMC12974295",
-   "PMC13119365",
-   "PMC13163013",
-   "PMC2750693",
-   "PMC3075898",
-   "PMC3116302",
-   "PMC3299477",
-   "PMC3364399",
-   "PMC3523531",
-   "PMC3748904",
-   "PMC3766603",
-   "PMC3853756",
-   "PMC4150621",
-   "PMC4494185",
-   "PMC4856831",
-   "PMC4956045",
-   "PMC5413537",
-   "PMC5540262",
-   "PMC6100239",
-   "PMC6154486",
-   "PMC6474161",
-   "PMC6554971",
-   "PMC6733291",
-   "PMC7005235",
-   "PMC7213895",
-   "PMC7228016",
-   "PMC7285224",
-   "PMC7346166",
-   "PMC7418156",
-   "PMC7961230",
-   "PMC8035747",
-   "PMC8074965",
-   "PMC8150765",
-   "PMC8497663",
-   "PMC9103489",
-   "PMC9147749",
-   "PMC9176705",
-   "PMC9227071",
-   "PMC9696396",
-   "10.3390/ijms232315112",
-   "PMC9781750",
-   "PMC9966456",
-   "PMC9967198",
-   "10.3389/fnano.2023.1087413",
-   "PMC10421083",
-   "PMC10671033",
-   "PMC11296365",
-   "PMC12030741",
-   "PMC12110836",
-   "PMC12810413",
-   "PMC3255417",
-   "PMC4887071",
-   "PMC9482122"
+  "id": "ethosome",
+  "label": "Ethosome",
+  "family": "vesicular",
+  "status": "provisional",
+  "notes": "Phospholipid vesicles with a high ethanol content. The ethanol fluidises the bilayer and is what makes them deformable, so it is a formulation component rather than a residual solvent. Binary ethosomes add propylene glycol.",
+  "components": [
+    {
+      "role": "drug",
+      "label": "Drug",
+      "required": true
+    },
+    {
+      "role": "bilayer_former",
+      "label": "Phospholipid",
+      "required": true,
+      "options": [
+        "Phospholipon 90G",
+        "Phospholipon 90H",
+        "Lipoid S100",
+        "Lipoid S75 / S75-3",
+        "Lipoid E80",
+        "Soy Lecithin",
+        "DSPC",
+        "DPPC",
+        "DOPC"
+      ]
+    },
+    {
+      "role": "sterol",
+      "label": "Cholesterol (optional)",
+      "required": false,
+      "options": [
+        "none",
+        "Cholesterol"
+      ]
+    },
+    {
+      "role": "edge_activator",
+      "label": "Surfactant (optional, makes it a transethosome)",
+      "required": false,
+      "options": [
+        "none",
+        "Tween 80",
+        "Tween 20",
+        "Span 80",
+        "Sodium deoxycholate",
+        "Sodium cholate",
+        "Oleic Acid"
+      ]
+    }
   ],
-  "with_identifier": 73,
-  "already_extracted": 0,
-  "source": "01_Master_OA_Articles.csv, merged 2026-12-09",
-  "note": "Open access articles collected for this class. The envelopes in this file were derived from them. Not every article yields every parameter, so a parameter's own n is the number of formulations behind that envelope, not this figure."
- },
- "evidence": {
-  "papers": 73,
-  "lopo_tested": false,
-  "eligible_for_validated": true,
-  "note": "Validated means eight or more papers and leave-one-paper-out testing that the envelopes actually predict. This class has the papers but the testing has not been run, so it stays provisional."
- }
+  "process": [
+    {
+      "id": "method",
+      "label": "Method of preparation",
+      "type": "method",
+      "required": true
+    },
+    {
+      "id": "aqueous_ml",
+      "label": "Final dispersion volume",
+      "unit": "mL",
+      "required": true
+    },
+    {
+      "id": "ethanol_pct",
+      "label": "Ethanol in the final dispersion",
+      "unit": "% v/v",
+      "required": true
+    },
+    {
+      "id": "pg_pct",
+      "label": "Propylene glycol (binary ethosomes)",
+      "unit": "% v/v",
+      "required": false
+    },
+    {
+      "id": "process_temp_c",
+      "label": "Process temperature",
+      "unit": "C",
+      "required": false
+    },
+    {
+      "id": "sonication_min",
+      "label": "Sonication time",
+      "unit": "min",
+      "required": false
+    },
+    {
+      "id": "stir_rpm",
+      "label": "Stirring speed",
+      "unit": "rpm",
+      "required": false
+    },
+    {
+      "id": "drug_logp",
+      "label": "Drug logP",
+      "unit": "",
+      "required": false
+    },
+    {
+      "id": "drug_mw",
+      "label": "Drug molecular weight",
+      "unit": "g/mol",
+      "required": false
+    }
+  ],
+  "methods": [
+    {
+      "id": "cold",
+      "label": "Cold method",
+      "requires": [
+        "aqueous_ml",
+        "ethanol_pct"
+      ],
+      "note": "Phospholipid is dissolved in ethanol at room temperature and water is added slowly with stirring. The commonest route and the gentlest on the drug."
+    },
+    {
+      "id": "hot",
+      "label": "Hot method",
+      "requires": [
+        "aqueous_ml",
+        "ethanol_pct",
+        "process_temp_c"
+      ],
+      "note": "Phospholipid is dispersed in water at 40 C and mixed with an ethanol phase at the same temperature. Needed for phospholipids with a higher transition temperature."
+    },
+    {
+      "id": "thin_film",
+      "label": "Thin film hydration",
+      "requires": [
+        "aqueous_ml",
+        "process_temp_c"
+      ],
+      "note": "Film is cast then hydrated with the hydroethanolic phase."
+    }
+  ],
+  "derived": [
+    {
+      "id": "ethanol_pct_v",
+      "formula": "passthrough:ethanol_pct",
+      "label": "Ethanol content",
+      "unit": "% v/v",
+      "dp": 1,
+      "envelope": {
+        "p5": 16.75,
+        "p95": 45,
+        "lo": 10,
+        "hi": 50,
+        "hard_ceiling": 50,
+        "n": null,
+        "source": "ENV-019",
+        "hard_basis": "Physical. Above roughly 50% v/v the ethanol solubilises the phospholipid bilayer and the vesicles come apart. PMC9696396 reports rupture and phase separation at 45% v/v, so the bound sits close to the evidence and should be revisited if formed batches are found above it."
+      },
+      "why": "Ethanol is what makes an ethosome deformable. Below about 15 to 20 percent the vesicles are not fluid enough and entrapment drops. Above 45 to 50 percent the ethanol solubilises the bilayer and the vesicles come apart."
+    },
+    {
+      "id": "pl_pct_wv",
+      "formula": "bilayer_conc",
+      "label": "Phospholipid concentration",
+      "unit": "mg/mL final",
+      "dp": 2,
+      "envelope": {
+        "p5": 9,
+        "p95": 50,
+        "lo": 6,
+        "hi": 60,
+        "n": null,
+        "source": "ENV-020"
+      },
+      "why": "Reported as 0.9 to 5 percent w/v. Above about 2.5 to 3 percent without a surfactant the vesicles enlarge."
+    },
+    {
+      "id": "pg_pct_v",
+      "formula": "passthrough:pg_pct",
+      "label": "Propylene glycol",
+      "unit": "% v/v",
+      "dp": 1,
+      "envelope": {
+        "p5": 4.98,
+        "p95": 10,
+        "lo": 3.3,
+        "hi": 40.0,
+        "n": null,
+        "source": "ENV-029",
+        "hard_removed": "Hard ceiling 10 removed 16 December 2026: 39 formed batches in 6 papers reach 40% v/v."
+      },
+      "why": "Only applies to binary ethosomes. Above 10 percent v/v the vesicles have been reported to destabilise."
+    },
+    {
+      "id": "drug_logp",
+      "formula": "passthrough:drug_logp",
+      "label": "Drug logP",
+      "unit": "",
+      "dp": 2,
+      "envelope": {
+        "p5": 0.5,
+        "p95": 5.5,
+        "lo": 0,
+        "hi": 6.5,
+        "n": null
+      },
+      "why": "Lipophilicity of the drug against the range of drugs reported in this carrier. Outside it, entrapment is the usual casualty rather than vesicle formation."
+    }
+  ],
+  "validation": {
+    "note": "Envelopes come from the projects open access corpus. Leave-one-paper-out testing has not been run for this class, so it stays provisional and cannot report a FAIL on a band alone."
+  },
+  "sources": [],
+  "expected": {
+    "note": "What published ethosomes measured, for comparison after the batch is made. These are outcomes, not inputs, so NanoCheck does not gate on them.",
+    "size_nm": {
+      "p5": 73.93,
+      "p95": 340.71,
+      "lo": 45.8,
+      "hi": 389
+    },
+    "pdi": {
+      "p5": 0.05,
+      "p95": 0.45,
+      "lo": 0.05,
+      "hi": 0.67
+    },
+    "ee_pct": {
+      "p5": 38.16,
+      "p95": 97.55,
+      "lo": 28.4,
+      "hi": 98
+    },
+    "zeta_abs_mv": {
+      "p5": 11.62,
+      "p95": 65.42,
+      "lo": 8.8,
+      "hi": 71.16
+    }
+  },
+  "corpus": {
+    "articles": 97,
+    "identifiers": [
+      "10.3389/fbioe.2026.1963532",
+      "10.3389/fphar.2026.1961503",
+      "PMC10217208",
+      "PMC10534565",
+      "PMC10812558",
+      "PMC10898098",
+      "PMC10986551",
+      "PMC11280089",
+      "PMC11438247",
+      "PMC11470002",
+      "PMC11506859",
+      "PMC11541796",
+      "PMC11626965",
+      "PMC12057754",
+      "10.3390/pharmaceutics17050583",
+      "PMC12321823",
+      "PMC12693398",
+      "PMC12710061",
+      "PMC12942742",
+      "PMC12944022",
+      "PMC12974295",
+      "PMC13119365",
+      "PMC13163013",
+      "PMC2750693",
+      "PMC3075898",
+      "PMC3116302",
+      "PMC3299477",
+      "PMC3364399",
+      "PMC3523531",
+      "PMC3748904",
+      "PMC3766603",
+      "PMC3853756",
+      "PMC4150621",
+      "PMC4494185",
+      "PMC4856831",
+      "PMC4956045",
+      "PMC5413537",
+      "PMC5540262",
+      "PMC6100239",
+      "PMC6154486",
+      "PMC6474161",
+      "PMC6554971",
+      "PMC6733291",
+      "PMC7005235",
+      "PMC7213895",
+      "PMC7228016",
+      "PMC7285224",
+      "PMC7346166",
+      "PMC7418156",
+      "PMC7961230",
+      "PMC8035747",
+      "PMC8074965",
+      "PMC8150765",
+      "PMC8497663",
+      "PMC9103489",
+      "PMC9147749",
+      "PMC9176705",
+      "PMC9227071",
+      "PMC9696396",
+      "10.3390/ijms232315112",
+      "PMC9781750",
+      "PMC9966456",
+      "PMC9967198",
+      "10.3389/fnano.2023.1087413",
+      "PMC10421083",
+      "PMC10671033",
+      "PMC11296365",
+      "PMC12030741",
+      "PMC12110836",
+      "PMC12810413",
+      "PMC3255417",
+      "PMC4887071",
+      "PMC9482122"
+    ],
+    "with_identifier": 73,
+    "already_extracted": 0,
+    "source": "01_Master_OA_Articles.csv, merged 2026-12-09",
+    "note": "Open access articles collected for this class. The envelopes in this file were derived from them. Not every article yields every parameter, so a parameter's own n is the number of formulations behind that envelope, not this figure."
+  },
+  "evidence": {
+    "papers": 73,
+    "lopo_tested": false,
+    "eligible_for_validated": true,
+    "note": "Validated means eight or more papers and leave-one-paper-out testing that the envelopes actually predict. This class has the papers but the testing has not been run, so it stays provisional."
+  }
 }

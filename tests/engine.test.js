@@ -129,7 +129,13 @@ describe("the merged corpus", () => {
     }
   });
 
-  it("fails a transethosome at 45 percent ethanol, as reported", () => {
+  // Was "fails a transethosome at 45 percent ethanol, as reported", asserting FAIL.
+  // That was wrong twice over. The reported rupture at 45% v/v (PMC9696396) is an
+  // ethosome result that I over-generalised; the extracted corpus holds 8 formed
+  // transethosome batches at 55% v/v across 2 papers. And transethosome is
+  // provisional, which rule 2 caps at CAUTION, so FAIL was only ever reachable
+  // through the hard ceiling bypass. The guard is kept: 45% must still not pass.
+  it("warns but does not fail a transethosome at 45 percent ethanol", () => {
     const r = check({
       components: [
         { role: "drug", name: "Isradipine", amount: 10, unit: "mg" },
@@ -137,7 +143,8 @@ describe("the merged corpus", () => {
         { role: "edge_activator", name: "Sodium deoxycholate", amount: 30, unit: "mg" }],
       process: { method: "cold", aqueous_ml: 10, ethanol_pct: 45, process_temp_c: 25 }
     }, h.loadClass("transethosome"), h.materials, h.rules, h.drugs);
-    expect(r.verdict).toBe("FAIL");
+    expect(r.verdict).not.toBe("PASS");
+    expect(r.verdict).toBe("CAUTION");
   });
 
   it("fails a SNEDDS preconcentrate with no surfactant at all", () => {
@@ -366,4 +373,33 @@ describe("the spanlastic edge activator ceiling (PMC9143367)", () => {
     expect(d.envelope.hard_ceiling).toBeUndefined();
     expect(d.why).not.toMatch(/nothing above/i);
   });
+});
+
+describe("hard bounds state a physical basis", () => {
+  // A hard bound bypasses tier capping in flagFor, so it returns FAIL whatever the
+  // class tier allows. CONTRIBUTING.md reserves that for physical impossibility, and
+  // nothing enforced it. Five bounds had been set from small datasets and written as
+  // though they were physics; an audit against 2,632 extracted batches found four of
+  // them failing compositions that papers report as forming.
+  //
+  // Declaring the basis is now part of declaring the bound. If you cannot say why a
+  // value is physically or definitionally impossible, it is a statistical bound and
+  // belongs in lo/hi, where the tier can cap it.
+  const classIds = h.classIds || [];
+
+  it("every class has at least one derived check", () => {
+    expect(classIds.length).toBeGreaterThan(0);
+  });
+
+  for (const id of classIds) {
+    const c = h.loadClass(id);
+    for (const d of c.derived || []) {
+      const e = d.envelope || {};
+      if (e.hard_floor == null && e.hard_ceiling == null) continue;
+      it(`${id}.${d.id} says why its hard bound is physical`, () => {
+        expect(typeof e.hard_basis).toBe("string");
+        expect(e.hard_basis.trim().length).toBeGreaterThan(20);
+      });
+    }
+  }
 });

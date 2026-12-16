@@ -1,350 +1,354 @@
 {
- "id": "snedds",
- "label": "Liquid SNEDDS",
- "family": "emulsion",
- "status": "provisional",
- "notes": "An anhydrous isotropic preconcentrate of oil, surfactant and cosurfactant that forms a nanoemulsion on contact with gastrointestinal fluid. Free water in the preconcentrate disqualifies it.",
- "components": [
-  {
-   "role": "drug",
-   "label": "Drug",
-   "required": true
-  },
-  {
-   "role": "oil",
-   "label": "Oil phase",
-   "required": true,
-   "options": [
-    "Miglyol 812N / Captex 300",
-    "Capryol 90",
-    "Capryol PGMC",
-    "Capmul MCM",
-    "Labrafac Lipophile WL 1349",
-    "Labrafil M 1944 CS / M 2125 CS",
-    "Peceol",
-    "Maisine 35-1 / Maisine CC",
-    "Oleic Acid",
-    "Ethyl oleate",
-    "Isopropyl myristate",
-    "Triacetin"
-   ]
-  },
-  {
-   "role": "surfactant",
-   "label": "Surfactant",
-   "required": true,
-   "options": [
-    "Kolliphor RH40",
-    "Kolliphor EL / ELP",
-    "Kolliphor HS 15",
-    "Labrasol / Labrasol ALF",
-    "Tween 80",
-    "Tween 20",
-    "TPGS"
-   ]
-  },
-  {
-   "role": "cosurfactant",
-   "label": "Cosurfactant or cosolvent",
-   "required": false,
-   "options": [
-    "none",
-    "Transcutol P / HP",
-    "PEG 400",
-    "Propylene Glycol",
-    "Lauroglycol 90",
-    "Ethanol",
-    "Glycerol"
-   ]
-  }
- ],
- "process": [
-  {
-   "id": "method",
-   "label": "Method of preparation",
-   "type": "method",
-   "required": true
-  },
-  {
-   "id": "water_pct",
-   "label": "Free water in the preconcentrate",
-   "unit": "% w/w",
-   "required": false
-  },
-  {
-   "id": "self_emulsification_s",
-   "label": "Self-emulsification time",
-   "unit": "s",
-   "required": false
-  },
-  {
-   "id": "cloud_point_c",
-   "label": "Cloud point",
-   "unit": "C",
-   "required": false
-  },
-  {
-   "id": "process_temp_c",
-   "label": "Mixing temperature",
-   "unit": "C",
-   "required": false
-  },
-  {
-   "id": "drug_logp",
-   "label": "Drug logP",
-   "unit": "",
-   "required": false
-  },
-  {
-   "id": "drug_mw",
-   "label": "Drug molecular weight",
-   "unit": "g/mol",
-   "required": false
-  }
- ],
- "methods": [
-  {
-   "id": "simple_mixing",
-   "label": "Simple mixing and vortexing",
-   "requires": [],
-   "note": "Drug is dissolved in the oil, then surfactant and cosurfactant are added and mixed until one clear phase forms. Gentle warming to 37 to 40 C is common."
-  },
-  {
-   "id": "sonication_aided",
-   "label": "Sonication-aided mixing",
-   "requires": [],
-   "note": "Used when the drug is slow to dissolve in the oil phase."
-  }
- ],
- "derived": [
-  {
-   "id": "smix_pct",
-   "formula": "smix_pct_anhydrous",
-   "label": "Surfactant plus cosurfactant",
-   "unit": "% w/w",
-   "dp": 1,
-   "envelope": {
-    "p5": 40,
-    "p95": 90,
-    "lo": 30,
-    "hi": 95,
-    "hard_floor": 0.1,
-    "n": null,
-    "source": "ENV-042"
-   },
-   "why": "Below 40 percent the system shifts away from the self-emulsifying types and droplets coarsen. With no surfactant at all it is a plain oil solution and does not self-emulsify."
-  },
-  {
-   "id": "oil_pct",
-   "formula": "oil_pct_anhydrous",
-   "label": "Oil phase",
-   "unit": "% w/w",
-   "dp": 1,
-   "envelope": {
-    "p5": 10,
-    "p95": 35,
-    "lo": 5,
-    "hi": 45,
-    "n": null,
-    "source": "ENV-043"
-   },
-   "why": "Medium chain triglycerides and propylene glycol monocaprylate sit in this band. Too much long chain triglyceride slows emulsification and droplets pass 300 nm."
-  },
-  {
-   "id": "water_pct_v",
-   "formula": "passthrough:water_pct",
-   "label": "Free water",
-   "unit": "% w/w",
-   "dp": 1,
-   "envelope": {
-    "p5": 0,
-    "p95": 0,
-    "lo": 0,
-    "hi": 0,
-    "hard_ceiling": 0.01,
-    "n": null,
-    "source": "ENV-041"
-   },
-   "why": "A liquid SNEDDS preconcentrate is anhydrous by definition. Any free water causes phase separation on storage."
-  },
-  {
-   "id": "set_s",
-   "formula": "passthrough:self_emulsification_s",
-   "label": "Self-emulsification time",
-   "unit": "s",
-   "dp": 0,
-   "envelope": {
-    "p5": 15,
-    "p95": 65,
-    "lo": 5,
-    "hi": 120,
-    "hard_ceiling": 120,
-    "n": null,
-    "source": "ENV-044"
-   },
-   "why": "Measured in USP apparatus II at 37 C. Past 120 seconds, or a turbid milky emulsion, means it has not self-emulsified."
-  },
-  {
-   "id": "cloud_point_v",
-   "formula": "passthrough:cloud_point_c",
-   "label": "Cloud point",
-   "unit": "C",
-   "dp": 0,
-   "envelope": {
-    "p5": 45,
-    "p95": 95,
-    "lo": 40,
-    "hi": 100,
-    "hard_floor": 37,
-    "n": null,
-    "source": "ENV-045"
-   },
-   "why": "At or below body temperature the surfactant comes out of solution in the gut and the drug precipitates irreversibly."
-  },
-  {
-   "id": "drug_logp",
-   "formula": "passthrough:drug_logp",
-   "label": "Drug logP",
-   "unit": "",
-   "dp": 2,
-   "envelope": {
-    "p5": 2,
-    "p95": 6.5,
-    "lo": 1,
-    "hi": 7.5,
-    "n": null
-   },
-   "why": "Lipophilicity of the drug against the range of drugs reported in this carrier. Outside it, entrapment is the usual casualty rather than vesicle formation."
-  }
- ],
- "validation": {
-  "note": "Envelopes come from the projects open access corpus. Leave-one-paper-out testing has not been run for this class, so it stays provisional."
- },
- "sources": [],
- "corpus": {
-  "articles": 112,
-  "identifiers": [
-   "10.3390/pharmaceutics17070822",
-   "PMC10005540",
-   "PMC10179365",
-   "PMC10203694",
-   "PMC10603879",
-   "PMC10674535",
-   "PMC10819881",
-   "PMC10974821",
-   "PMC11024192",
-   "PMC11033190",
-   "PMC11185262",
-   "PMC11439918",
-   "PMC11495198",
-   "PMC11500158",
-   "PMC11547575",
-   "PMC11557912",
-   "PMC11737835",
-   "PMC12048016",
-   "PMC12299120",
-   "PMC12994610",
-   "PMC13110500",
-   "PMC13197619",
-   "PMC13209384",
-   "10.1208/s12249-009-9190-9",
-   "PMC3569110",
-   "PMC3877285",
-   "10.1208/s12249-014-0078-y",
-   "PMC4012058",
-   "10.2147/IJN.S66180",
-   "10.1155/2014/274823",
-   "10.2147/IJN.S79522",
-   "10.1016/j.jsps.2014.11.001",
-   "PMC4914069",
-   "PMC5045231",
-   "10.3390/ijms18091853",
-   "PMC6167998",
-   "PMC6209313",
-   "10.3389/fphar.2019.00459",
-   "10.3390/medicina55050210",
-   "PMC6734017",
-   "PMC6998047",
-   "PMC7032203",
-   "PMC7037638",
-   "PMC7181043",
-   "PMC7269045",
-   "PMC7335989",
-   "PMC7384876",
-   "PMC7397308",
-   "PMC7463809",
-   "PMC7881784",
-   "10.3390/pharmaceutics13020167",
-   "10.1016/j.jsps.2021.04.024",
-   "PMC8398171",
-   "10.1080/10717544.2021.1986601",
-   "10.22037/ijpr.2021.114785.15032",
-   "10.1208/s12249-021-02176-7",
-   "10.3390/pharmaceutics14020336",
-   "PMC8915057",
-   "PMC9343439",
-   "PMC9500766",
-   "PMC9577179",
-   "PMC9695338",
-   "10.3390/ph19091328",
-   "10.3390/pharmaceutics17010063",
-   "PMC10005129",
-   "PMC10015432",
-   "PMC10896658",
-   "PMC12195909",
-   "PMC12556237",
-   "PMC7238279",
-   "PMC7539300",
-   "10.3390/pharmaceutics12121194",
-   "PMC9176699",
-   "10.3390/ph13080162",
-   "10.3390/ph15020120",
-   "10.3390/pharmaceutics10030096",
-   "10.3390/pharmaceutics13101733",
-   "10.3390/pharmaceutics18060637",
-   "PMC10222508",
-   "PMC10974971",
-   "PMC11053802",
-   "PMC11457667",
-   "PMC11855893",
-   "PMC11944824",
-   "PMC2663682",
-   "PMC3513451",
-   "PMC4121227",
-   "PMC4598224",
-   "10.2147/DDDT.S263898",
-   "PMC8240999",
-   "PMC8621193",
-   "PMC8624913",
-   "PMC9318459",
-   "PMC9505398",
-   "PMC9693267",
-   "PMC10139733",
-   "PMC10460816",
-   "PMC11570536",
-   "PMC11724663",
-   "10.1021/acsomega.4c10838",
-   "PMC3467838",
-   "PMC3544354",
-   "PMC3928458",
-   "PMC4462857",
-   "PMC4595970",
-   "PMC4674636",
-   "PMC5039439",
-   "PMC6281252",
-   "PMC9030333",
-   "PMC9697677",
-   "PMC12766025"
+  "id": "snedds",
+  "label": "Liquid SNEDDS",
+  "family": "emulsion",
+  "status": "provisional",
+  "notes": "An anhydrous isotropic preconcentrate of oil, surfactant and cosurfactant that forms a nanoemulsion on contact with gastrointestinal fluid. Free water in the preconcentrate disqualifies it.",
+  "components": [
+    {
+      "role": "drug",
+      "label": "Drug",
+      "required": true
+    },
+    {
+      "role": "oil",
+      "label": "Oil phase",
+      "required": true,
+      "options": [
+        "Miglyol 812N / Captex 300",
+        "Capryol 90",
+        "Capryol PGMC",
+        "Capmul MCM",
+        "Labrafac Lipophile WL 1349",
+        "Labrafil M 1944 CS / M 2125 CS",
+        "Peceol",
+        "Maisine 35-1 / Maisine CC",
+        "Oleic Acid",
+        "Ethyl oleate",
+        "Isopropyl myristate",
+        "Triacetin"
+      ]
+    },
+    {
+      "role": "surfactant",
+      "label": "Surfactant",
+      "required": true,
+      "options": [
+        "Kolliphor RH40",
+        "Kolliphor EL / ELP",
+        "Kolliphor HS 15",
+        "Labrasol / Labrasol ALF",
+        "Tween 80",
+        "Tween 20",
+        "TPGS"
+      ]
+    },
+    {
+      "role": "cosurfactant",
+      "label": "Cosurfactant or cosolvent",
+      "required": false,
+      "options": [
+        "none",
+        "Transcutol P / HP",
+        "PEG 400",
+        "Propylene Glycol",
+        "Lauroglycol 90",
+        "Ethanol",
+        "Glycerol"
+      ]
+    }
   ],
-  "with_identifier": 111,
-  "already_extracted": 0,
-  "source": "01_Master_OA_Articles.csv, merged 2026-12-09",
-  "note": "Open access articles collected for this class. The envelopes in this file were derived from them. Not every article yields every parameter, so a parameter's own n is the number of formulations behind that envelope, not this figure."
- },
- "evidence": {
-  "papers": 111,
-  "lopo_tested": false,
-  "eligible_for_validated": true,
-  "note": "Validated means eight or more papers and leave-one-paper-out testing that the envelopes actually predict. This class has the papers but the testing has not been run, so it stays provisional."
- }
+  "process": [
+    {
+      "id": "method",
+      "label": "Method of preparation",
+      "type": "method",
+      "required": true
+    },
+    {
+      "id": "water_pct",
+      "label": "Free water in the preconcentrate",
+      "unit": "% w/w",
+      "required": false
+    },
+    {
+      "id": "self_emulsification_s",
+      "label": "Self-emulsification time",
+      "unit": "s",
+      "required": false
+    },
+    {
+      "id": "cloud_point_c",
+      "label": "Cloud point",
+      "unit": "C",
+      "required": false
+    },
+    {
+      "id": "process_temp_c",
+      "label": "Mixing temperature",
+      "unit": "C",
+      "required": false
+    },
+    {
+      "id": "drug_logp",
+      "label": "Drug logP",
+      "unit": "",
+      "required": false
+    },
+    {
+      "id": "drug_mw",
+      "label": "Drug molecular weight",
+      "unit": "g/mol",
+      "required": false
+    }
+  ],
+  "methods": [
+    {
+      "id": "simple_mixing",
+      "label": "Simple mixing and vortexing",
+      "requires": [],
+      "note": "Drug is dissolved in the oil, then surfactant and cosurfactant are added and mixed until one clear phase forms. Gentle warming to 37 to 40 C is common."
+    },
+    {
+      "id": "sonication_aided",
+      "label": "Sonication-aided mixing",
+      "requires": [],
+      "note": "Used when the drug is slow to dissolve in the oil phase."
+    }
+  ],
+  "derived": [
+    {
+      "id": "smix_pct",
+      "formula": "smix_pct_anhydrous",
+      "label": "Surfactant plus cosurfactant",
+      "unit": "% w/w",
+      "dp": 1,
+      "envelope": {
+        "p5": 40,
+        "p95": 90,
+        "lo": 30,
+        "hi": 95,
+        "hard_floor": 0.1,
+        "n": null,
+        "source": "ENV-042",
+        "hard_basis": "Definitional. With no surfactant present the system is a plain oil solution and cannot self-emulsify at any composition."
+      },
+      "why": "Below 40 percent the system shifts away from the self-emulsifying types and droplets coarsen. With no surfactant at all it is a plain oil solution and does not self-emulsify."
+    },
+    {
+      "id": "oil_pct",
+      "formula": "oil_pct_anhydrous",
+      "label": "Oil phase",
+      "unit": "% w/w",
+      "dp": 1,
+      "envelope": {
+        "p5": 10,
+        "p95": 35,
+        "lo": 5,
+        "hi": 45,
+        "n": null,
+        "source": "ENV-043"
+      },
+      "why": "Medium chain triglycerides and propylene glycol monocaprylate sit in this band. Too much long chain triglyceride slows emulsification and droplets pass 300 nm."
+    },
+    {
+      "id": "water_pct_v",
+      "formula": "passthrough:water_pct",
+      "label": "Free water",
+      "unit": "% w/w",
+      "dp": 1,
+      "envelope": {
+        "p5": 0,
+        "p95": 0,
+        "lo": 0,
+        "hi": 0,
+        "hard_ceiling": 0.01,
+        "n": null,
+        "source": "ENV-041",
+        "hard_basis": "Definitional. A liquid SNEDDS preconcentrate is anhydrous. Free water in it makes it something other than a preconcentrate."
+      },
+      "why": "A liquid SNEDDS preconcentrate is anhydrous by definition. Any free water causes phase separation on storage."
+    },
+    {
+      "id": "set_s",
+      "formula": "passthrough:self_emulsification_s",
+      "label": "Self-emulsification time",
+      "unit": "s",
+      "dp": 0,
+      "envelope": {
+        "p5": 15,
+        "p95": 65,
+        "lo": 5,
+        "hi": 120,
+        "hard_ceiling": 120,
+        "n": null,
+        "source": "ENV-044",
+        "hard_basis": "Definitional. A system that has not emulsified within 120 seconds in USP apparatus II at 37 C is not self-emulsifying, which is what the S in SNEDDS asserts."
+      },
+      "why": "Measured in USP apparatus II at 37 C. Past 120 seconds, or a turbid milky emulsion, means it has not self-emulsified."
+    },
+    {
+      "id": "cloud_point_v",
+      "formula": "passthrough:cloud_point_c",
+      "label": "Cloud point",
+      "unit": "C",
+      "dp": 0,
+      "envelope": {
+        "p5": 45,
+        "p95": 95,
+        "lo": 40,
+        "hi": 100,
+        "hard_floor": 37,
+        "n": null,
+        "source": "ENV-045",
+        "hard_basis": "Physical. At or below body temperature the surfactant leaves solution in the gut and the drug precipitates, so the formulation cannot work as given however well it performs in a beaker."
+      },
+      "why": "At or below body temperature the surfactant comes out of solution in the gut and the drug precipitates irreversibly."
+    },
+    {
+      "id": "drug_logp",
+      "formula": "passthrough:drug_logp",
+      "label": "Drug logP",
+      "unit": "",
+      "dp": 2,
+      "envelope": {
+        "p5": 2,
+        "p95": 6.5,
+        "lo": 1,
+        "hi": 7.5,
+        "n": null
+      },
+      "why": "Lipophilicity of the drug against the range of drugs reported in this carrier. Outside it, entrapment is the usual casualty rather than vesicle formation."
+    }
+  ],
+  "validation": {
+    "note": "Envelopes come from the projects open access corpus. Leave-one-paper-out testing has not been run for this class, so it stays provisional."
+  },
+  "sources": [],
+  "corpus": {
+    "articles": 112,
+    "identifiers": [
+      "10.3390/pharmaceutics17070822",
+      "PMC10005540",
+      "PMC10179365",
+      "PMC10203694",
+      "PMC10603879",
+      "PMC10674535",
+      "PMC10819881",
+      "PMC10974821",
+      "PMC11024192",
+      "PMC11033190",
+      "PMC11185262",
+      "PMC11439918",
+      "PMC11495198",
+      "PMC11500158",
+      "PMC11547575",
+      "PMC11557912",
+      "PMC11737835",
+      "PMC12048016",
+      "PMC12299120",
+      "PMC12994610",
+      "PMC13110500",
+      "PMC13197619",
+      "PMC13209384",
+      "10.1208/s12249-009-9190-9",
+      "PMC3569110",
+      "PMC3877285",
+      "10.1208/s12249-014-0078-y",
+      "PMC4012058",
+      "10.2147/IJN.S66180",
+      "10.1155/2014/274823",
+      "10.2147/IJN.S79522",
+      "10.1016/j.jsps.2014.11.001",
+      "PMC4914069",
+      "PMC5045231",
+      "10.3390/ijms18091853",
+      "PMC6167998",
+      "PMC6209313",
+      "10.3389/fphar.2019.00459",
+      "10.3390/medicina55050210",
+      "PMC6734017",
+      "PMC6998047",
+      "PMC7032203",
+      "PMC7037638",
+      "PMC7181043",
+      "PMC7269045",
+      "PMC7335989",
+      "PMC7384876",
+      "PMC7397308",
+      "PMC7463809",
+      "PMC7881784",
+      "10.3390/pharmaceutics13020167",
+      "10.1016/j.jsps.2021.04.024",
+      "PMC8398171",
+      "10.1080/10717544.2021.1986601",
+      "10.22037/ijpr.2021.114785.15032",
+      "10.1208/s12249-021-02176-7",
+      "10.3390/pharmaceutics14020336",
+      "PMC8915057",
+      "PMC9343439",
+      "PMC9500766",
+      "PMC9577179",
+      "PMC9695338",
+      "10.3390/ph19091328",
+      "10.3390/pharmaceutics17010063",
+      "PMC10005129",
+      "PMC10015432",
+      "PMC10896658",
+      "PMC12195909",
+      "PMC12556237",
+      "PMC7238279",
+      "PMC7539300",
+      "10.3390/pharmaceutics12121194",
+      "PMC9176699",
+      "10.3390/ph13080162",
+      "10.3390/ph15020120",
+      "10.3390/pharmaceutics10030096",
+      "10.3390/pharmaceutics13101733",
+      "10.3390/pharmaceutics18060637",
+      "PMC10222508",
+      "PMC10974971",
+      "PMC11053802",
+      "PMC11457667",
+      "PMC11855893",
+      "PMC11944824",
+      "PMC2663682",
+      "PMC3513451",
+      "PMC4121227",
+      "PMC4598224",
+      "10.2147/DDDT.S263898",
+      "PMC8240999",
+      "PMC8621193",
+      "PMC8624913",
+      "PMC9318459",
+      "PMC9505398",
+      "PMC9693267",
+      "PMC10139733",
+      "PMC10460816",
+      "PMC11570536",
+      "PMC11724663",
+      "10.1021/acsomega.4c10838",
+      "PMC3467838",
+      "PMC3544354",
+      "PMC3928458",
+      "PMC4462857",
+      "PMC4595970",
+      "PMC4674636",
+      "PMC5039439",
+      "PMC6281252",
+      "PMC9030333",
+      "PMC9697677",
+      "PMC12766025"
+    ],
+    "with_identifier": 111,
+    "already_extracted": 0,
+    "source": "01_Master_OA_Articles.csv, merged 2026-12-09",
+    "note": "Open access articles collected for this class. The envelopes in this file were derived from them. Not every article yields every parameter, so a parameter's own n is the number of formulations behind that envelope, not this figure."
+  },
+  "evidence": {
+    "papers": 111,
+    "lopo_tested": false,
+    "eligible_for_validated": true,
+    "note": "Validated means eight or more papers and leave-one-paper-out testing that the envelopes actually predict. This class has the papers but the testing has not been run, so it stays provisional."
+  }
 }
