@@ -1001,12 +1001,17 @@ function renderReference() {
   [["Specificity, leave-one-paper-out",
     V.specificity_lopo != null ? Math.round(V.specificity_lopo * 100) + "%" : "not tested"],
    ["Published formulations correctly passed", ratio(V.passed, V.total)],
-   ["Documented failures caught", ratio(V.failures_caught, V.failures_tested)],
+   // Not a ratio. Both documented failures sit at 50% w/w edge activator, the
+   // band's own upper edge, so the band passes them: sensitivity is 0 of 2.
+   ["Genuine failures in the corpus", V.failures_tested == null ? "not recorded"
+     : V.failures_caught > 0
+       ? `${V.failures_tested}, ${V.failures_caught} flagged by the composition band`
+       : `${V.failures_tested}, none flagged by the composition band`],
    ["Papers in the reference set", EV.papers != null ? String(EV.papers) : "not recorded"]]
     .forEach(([k, val]) => { s.append(el("div", { text: k }), el("div", { text: val })); });
   b.appendChild(s);
   if (V.measured_on) b.appendChild(el("p", { class: "muted", text: "Measured on " + V.measured_on }));
-  b.appendChild(el("p", { text: "The envelope is rebuilt from scratch excluding each paper before that paper is tested, so the specificity is not circular. The missed failure was Span 80 at 50% edge activator, which sits inside the composition envelope and failed because of surfactant alkyl chain grade. A composition check cannot see that." }));
+  b.appendChild(el("p", { text: "The envelope is rebuilt from scratch excluding each paper before that paper is tested, so the specificity is not circular. The two missed failures were a Span 40 batch and a Span 80 batch, both from PMC7909477 and both at 50% w/w edge activator with Tween 60, a composition that sits inside the envelope and failed because of surfactant alkyl chain grade. A composition check cannot see that." }));
 
   b.appendChild(el("h3", { text: "Carrier classes" }));
   CFG.classes.forEach(c => {

@@ -11,6 +11,7 @@ import { createRequire } from "node:module";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
+import zlib from "node:zlib";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -51,6 +52,83 @@ async function axe(label) {
   for (const v of r.violations) a11y.push({ page: label, id: v.id, impact: v.impact, help: v.help, nodes: v.nodes.length,
     detail: v.nodes.slice(0, 40).map(n => (n.target || []).join(" ") + " :: " + String(n.failureSummary || "").replace(/\s+/g, " ").slice(0, 160)) });
 }
+
+// The class file the validation panel and the report both read their figures
+// from, so the test asserts against the data rather than a second copy of it.
+const spanlastic = JSON.parse(fs.readFileSync(path.join(ROOT, "classes", "spanlastic.json"), "utf8"));
+
+// Pull the readable text back out of a saved PDF, so the test reads the
+// artefact a user keeps rather than the page it was printed from. printToPDF
+// compresses its content streams and embeds subset fonts, so each font's
+// ToUnicode table is needed to turn the glyph codes it draws back into
+// characters. Enough to find a sentence; not a general PDF parser.
+//
+// The words come back without their spaces, because the report's fonts draw no
+// space glyph and position each run instead. Callers match on text with the
+// whitespace removed, which is why DESPACE exists below.
+function pdfText(buf) {
+  const raw = buf.toString("latin1");
+
+  // Every "N 0 obj ... endobj", with its stream inflated where it has one.
+  const objs = new Map();
+  for (const m of raw.matchAll(/(\d+)\s+0\s+obj\b/g)) {
+    const start = m.index + m[0].length;
+    const end = raw.indexOf("endobj", start);
+    if (end === -1) continue;
+    const body = raw.slice(start, end);
+    let data = null;
+    const sm = /stream\r?\n/.exec(body);
+    if (sm) {
+      const from = start + sm.index + sm[0].length;
+      try { data = zlib.inflateSync(buf.subarray(from, raw.indexOf("endstream", from))).toString("latin1"); }
+      catch { data = null; }
+    }
+    objs.set(m[1], { body, data });
+  }
+
+  // The codes one font draws with, mapped to the characters they stand for.
+  const cmapOf = n => {
+    const o = objs.get(n);
+    const ref = o && /\/ToUnicode\s+(\d+)\s+0\s+R/.exec(o.body);
+    const src = ref && objs.get(ref[1]);
+    if (!src || !src.data) return null;
+    const map = new Map();
+    for (const b of src.data.matchAll(/beginbfchar([\s\S]*?)endbfchar/g))
+      for (const p of b[1].matchAll(/<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>/g))
+        map.set(p[1].toUpperCase(), String.fromCharCode(parseInt(p[2].slice(0, 4), 16)));
+    for (const b of src.data.matchAll(/beginbfrange([\s\S]*?)endbfrange/g))
+      for (const p of b[1].matchAll(/<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>/g)) {
+        const lo = parseInt(p[1], 16), hi = parseInt(p[2], 16), to = parseInt(p[3].slice(0, 4), 16);
+        for (let c = lo; c <= hi && c - lo < 256; c++)
+          map.set(c.toString(16).toUpperCase().padStart(p[1].length, "0"), String.fromCharCode(to + c - lo));
+      }
+    return map;
+  };
+
+  // Resource name, as the content stream names it, to that font's table.
+  const fonts = new Map();
+  for (const d of raw.matchAll(/\/Font\s*<<([^>]*)>>/g))
+    for (const f of d[1].matchAll(/\/(\w+)\s+(\d+)\s+0\s+R/g))
+      if (!fonts.has(f[1])) { const c = cmapOf(f[2]); if (c) fonts.set(f[1], c); }
+
+  // Walk the page content, decoding what each Tj draws with the font in force.
+  let out = "";
+  for (const { data } of objs.values()) {
+    if (!data || !data.includes("Tj")) continue;
+    let map = null;
+    for (const t of data.matchAll(/\/(\w+)\s+[\d.-]+\s+Tf|<([0-9A-Fa-f]+)>\s*Tj|\bT[dD*]\b/g)) {
+      if (t[1] !== undefined) map = fonts.get(t[1]) || null;
+      else if (t[2] !== undefined) {
+        const hx = t[2].toUpperCase();
+        for (let i = 0; i < hx.length; i += 2) out += (map && map.get(hx.slice(i, i + 2))) || "";
+      } else out += " ";
+    }
+    out += "\n";
+  }
+  return out;
+}
+
+const DESPACE = s => s.replace(/\s+/g, "");
 
 // Native file dialogs cannot be clicked by a test, so answer them from here.
 async function answerSaveDialog(filePath) {
@@ -133,6 +211,26 @@ await step("downloads a PDF report", async () => {
   assert.equal(head, "%PDF-");
 });
 
+// The report is not a screenshot of the window. buildReportHtml in renderer.js
+// writes its own document and main.js prints that offscreen, so the figures in
+// the PDF are a separate copy of the text and can drift away from the screen.
+// This reads them back out of the saved file, which is the artefact people keep.
+await step("the PDF report carries the held-out specificity figure", async () => {
+  const fp = path.join(TMP, "report-text.pdf");
+  await answerSaveDialog(fp);
+  await page.click("#pdfBtn");
+  await page.waitForFunction(() => document.querySelector("#pdfBtn").textContent.includes("Saved"), null, { timeout: 20000 });
+  const text = DESPACE(pdfText(fs.readFileSync(fp)));
+  const spec = Math.round(spanlastic.validation.specificity_lopo * 100);
+  assert.ok(text.length > 500, "no text could be read back out of the PDF");
+  assert.ok(text.includes(DESPACE(`validated at ${spec} percent specificity on held-out papers`)),
+    `the saved report should state ${spec} percent specificity, the figure in classes/spanlastic.json`);
+  assert.ok(!text.includes(DESPACE("has had no held-out validation")),
+    "spanlastic has been validated, so the report must not say otherwise");
+  assert.ok(!text.includes(DESPACE("has not been re-run")),
+    "the stale 'leave one paper out has not been re-run' line must not reach the PDF");
+});
+
 await step("saves a password-protected project", async () => {
   const fp = path.join(TMP, "locked.nanocheck");
   await answerSaveDialog(fp);
@@ -205,6 +303,28 @@ await step("Ask Claude explains the result (network answered by the test)", asyn
   assert.ok(!JSON.stringify(sent).includes("sk-ant"), "the key belongs in a header, never the body");
   await page.locator("#ask").scrollIntoViewIfNeeded();
   await shot("04-ask-claude");
+});
+
+// The validation panel is where the held-out figures are read, and it had no
+// assertion of its own. Every number here comes from classes/spanlastic.json,
+// so the test compares the screen against that file rather than a literal.
+await step("the validation panel states the held-out specificity and the honest sensitivity", async () => {
+  await go("reference");
+  await page.waitForSelector("#refBody .stat");
+  const text = await page.textContent("#refBody");
+  const V = spanlastic.validation;
+  assert.ok(text.includes(Math.round(V.specificity_lopo * 100) + "%"),
+    `the panel should show ${Math.round(V.specificity_lopo * 100)}% specificity`);
+  assert.ok(text.includes(`${V.passed} / ${V.total}`),
+    `the panel should show ${V.passed} / ${V.total} formulations correctly passed`);
+  assert.ok(text.includes(`${V.failures_tested}, none flagged by the composition band`),
+    "the panel must not restate the documented failures as a ratio that looks better than 0 of 2");
+  assert.ok(!/not tested/.test(text), "every figure in the panel should be present, not 'not tested'");
+  assert.ok(!/has not been re-run/.test(text), "the stale 'leave one paper out has not been re-run' line must not survive");
+  assert.ok(/Span 40/.test(text) && /Span 80/.test(text),
+    "both missed failures are named, one Span 40 and one Span 80");
+  await page.locator("#refBody .stat").scrollIntoViewIfNeeded();
+  await shot("07-validation-panel");
 });
 
 for (const name of ["materials", "chemistry", "methods", "data", "library", "reference"]) {

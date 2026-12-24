@@ -108,10 +108,14 @@ built a checker instead.
 
 For the spanlastic class, each source paper was held out in turn and envelopes
 refitted on the remainder. Specificity, the proportion of published formulations
-correctly passed, was 86% (98 of 114). Sensitivity was 2 of 3. The literature
-contains only three formulations documented as having failed to form vesicles, so
-the sensitivity estimate is weak, and improving it requires reporting of negative
-results that the field currently does not produce. The protocol described above is
+correctly passed, was 94.3% (382 of 405), holding out one paper at a time from 41.
+Sensitivity is 0 of 2. The corpus records 210 batches that failed to form across
+five carrier classes, but only two of them are spanlastics, and both sit at 50% w/w
+edge activator, the upper edge of the band itself, so the composition check passes
+both and catches neither. We report this as zero rather than as a ratio over a
+larger denominator because that is what it is: on the failures this class has, the
+check has caught none. Improving the estimate requires reporting of negative results
+that the field currently does not produce. The protocol described above is
 correctly failed on five of five checks; the corrected protocol passes seven of
 seven.
 
