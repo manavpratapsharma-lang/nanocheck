@@ -264,7 +264,10 @@ await step("downloads a PDF report", async () => {
 // the PDF are a separate copy of the text and can drift away from the screen.
 // This reads them back out of the saved file, which is the artefact people keep.
 await step("the PDF report carries the held-out specificity figure", async () => {
-  const fp = path.join(TMP, "report-text.pdf");
+  // Saved beside the screenshots, not in the temporary directory, because the
+  // report is as much a thing to look at before calling a change done as the
+  // screens are, and CI keeps that folder.
+  const fp = path.join(SHOTS, "report.pdf");
   await answerSaveDialog(fp);
   await page.click("#pdfBtn");
   await page.waitForFunction(() => document.querySelector("#pdfBtn").textContent.includes("Saved"), null, { timeout: 20000 });
