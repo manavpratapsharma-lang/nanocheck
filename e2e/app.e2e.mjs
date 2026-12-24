@@ -68,6 +68,7 @@ const spanlastic = JSON.parse(fs.readFileSync(path.join(ROOT, "classes", "spanla
 // whitespace removed, which is why DESPACE exists below.
 function pdfText(buf) {
   const raw = buf.toString("latin1");
+  const stats = { objects: 0, streams: 0, fonts: 0, cmaps: 0, draws: 0 };
 
   // Every "N 0 obj ... endobj", with its stream inflated where it has one.
   const objs = new Map();
@@ -82,9 +83,26 @@ function pdfText(buf) {
       const from = start + sm.index + sm[0].length;
       try { data = zlib.inflateSync(buf.subarray(from, raw.indexOf("endstream", from))).toString("latin1"); }
       catch { data = null; }
+      if (data) stats.streams++;
     }
     objs.set(m[1], { body, data });
   }
+
+  // Dictionaries can also be packed inside an object stream, where the plain
+  // scan above cannot see them. Unpack those too: the inflated stream starts
+  // with /N pairs of object number and offset, then the objects themselves.
+  for (const [, o] of [...objs]) {
+    if (!o.data || !/\/Type\s*\/ObjStm/.test(o.body)) continue;
+    const n = +(/\/N\s+(\d+)/.exec(o.body) || [])[1];
+    const first = +(/\/First\s+(\d+)/.exec(o.body) || [])[1];
+    if (!n || !Number.isFinite(first)) continue;
+    const head = [...o.data.slice(0, first).matchAll(/(\d+)\s+(\d+)/g)].slice(0, n);
+    head.forEach(([, num, off], i) => {
+      const to = i + 1 < head.length ? first + +head[i + 1][2] : o.data.length;
+      if (!objs.has(num)) objs.set(num, { body: o.data.slice(first + +off, to), data: null });
+    });
+  }
+  stats.objects = objs.size;
 
   // The codes one font draws with, mapped to the characters they stand for.
   const cmapOf = n => {
@@ -102,30 +120,60 @@ function pdfText(buf) {
         for (let c = lo; c <= hi && c - lo < 256; c++)
           map.set(c.toString(16).toUpperCase().padStart(p[1].length, "0"), String.fromCharCode(to + c - lo));
       }
+    stats.cmaps++;
     return map;
   };
 
-  // Resource name, as the content stream names it, to that font's table.
+  // Resource name, as the content stream names it, to that font's table. The
+  // resource dictionary may sit in the file itself or inside an object stream.
   const fonts = new Map();
-  for (const d of raw.matchAll(/\/Font\s*<<([^>]*)>>/g))
+  const dicts = raw + "\n" + [...objs.values()].map(o => o.body).join("\n");
+  for (const d of dicts.matchAll(/\/Font\s*<<([^>]*)>>/g))
     for (const f of d[1].matchAll(/\/(\w+)\s+(\d+)\s+0\s+R/g))
       if (!fonts.has(f[1])) { const c = cmapOf(f[2]); if (c) fonts.set(f[1], c); }
+  stats.fonts = fonts.size;
 
-  // Walk the page content, decoding what each Tj draws with the font in force.
+  // Walk the page content, decoding what each show operator draws with the font
+  // in force. A string may be hex or literal, and may be drawn one at a time
+  // with Tj or batched into a TJ array; which of those a build of Chromium
+  // emits is not fixed, so all of them are read.
+  const decode = (s, hex, map) => {
+    let t = "";
+    if (hex) {
+      const hx = s.replace(/[^0-9A-Fa-f]/g, "").toUpperCase();
+      for (let i = 0; i < hx.length; i += 2) {
+        const code = hx.slice(i, i + 2);
+        t += map ? (map.get(code) || map.get(hx.slice(i, i + 4)) || "") : "";
+      }
+    } else {
+      const lit = s.replace(/\\([nrtbf()\\])/g, (_, c) => ({ n: "\n", r: "", t: " ", b: "", f: "" }[c] ?? c))
+        .replace(/\\([0-7]{1,3})/g, (_, o) => String.fromCharCode(parseInt(o, 8)));
+      for (const ch of lit) {
+        const code = ch.charCodeAt(0).toString(16).toUpperCase().padStart(2, "0");
+        t += map && map.has(code) ? map.get(code) : (map ? "" : ch);
+      }
+    }
+    return t;
+  };
+
   let out = "";
   for (const { data } of objs.values()) {
-    if (!data || !data.includes("Tj")) continue;
+    if (!data || !/T[jJ]/.test(data)) continue;
     let map = null;
-    for (const t of data.matchAll(/\/(\w+)\s+[\d.-]+\s+Tf|<([0-9A-Fa-f]+)>\s*Tj|\bT[dD*]\b/g)) {
+    const op = /\/([^\s/]+)\s+[\d.-]+\s+Tf|<([0-9A-Fa-f\s]*)>\s*Tj|\(((?:\\.|[^\\()])*)\)\s*Tj|\[([^\]]*)\]\s*TJ|\bT[dD*]\b/g;
+    for (const t of data.matchAll(op)) {
       if (t[1] !== undefined) map = fonts.get(t[1]) || null;
-      else if (t[2] !== undefined) {
-        const hx = t[2].toUpperCase();
-        for (let i = 0; i < hx.length; i += 2) out += (map && map.get(hx.slice(i, i + 2))) || "";
+      else if (t[2] !== undefined) { out += decode(t[2], true, map); stats.draws++; }
+      else if (t[3] !== undefined) { out += decode(t[3], false, map); stats.draws++; }
+      else if (t[4] !== undefined) {
+        for (const s of t[4].matchAll(/<([0-9A-Fa-f\s]*)>|\(((?:\\.|[^\\()])*)\)/g))
+          out += s[1] !== undefined ? decode(s[1], true, map) : decode(s[2], false, map);
+        stats.draws++;
       } else out += " ";
     }
     out += "\n";
   }
-  return out;
+  return { text: out, stats };
 }
 
 const DESPACE = s => s.replace(/\s+/g, "");
@@ -220,11 +268,16 @@ await step("the PDF report carries the held-out specificity figure", async () =>
   await answerSaveDialog(fp);
   await page.click("#pdfBtn");
   await page.waitForFunction(() => document.querySelector("#pdfBtn").textContent.includes("Saved"), null, { timeout: 20000 });
-  const text = DESPACE(pdfText(fs.readFileSync(fp)));
+  const { text: raw, stats } = pdfText(fs.readFileSync(fp));
+  const text = DESPACE(raw);
   const spec = Math.round(spanlastic.validation.specificity_lopo * 100);
-  assert.ok(text.length > 500, "no text could be read back out of the PDF");
+  // On a failure, say what the file looked like. A PDF this test cannot read is
+  // a problem with the reader, not with the report, and the two need telling
+  // apart from a log.
+  const seen = `read ${text.length} characters from ${JSON.stringify(stats)}`;
+  assert.ok(text.length > 500, `no text could be read back out of the PDF: ${seen}`);
   assert.ok(text.includes(DESPACE(`validated at ${spec} percent specificity on held-out papers`)),
-    `the saved report should state ${spec} percent specificity, the figure in classes/spanlastic.json`);
+    `the saved report should state ${spec} percent specificity, the figure in classes/spanlastic.json: ${seen}`);
   assert.ok(!text.includes(DESPACE("has had no held-out validation")),
     "spanlastic has been validated, so the report must not say otherwise");
   assert.ok(!text.includes(DESPACE("has not been re-run")),
