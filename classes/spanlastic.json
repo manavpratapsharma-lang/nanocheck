@@ -257,12 +257,14 @@
     }
   ],
   "validation": {
-    "specificity_lopo": 0.86,
-    "passed": 98,
-    "total": 114,
-    "failures_caught": 2,
-    "failures_tested": 3,
-    "measured_on": "the 114 batch set from 11 papers held before the open access corpus merge. The central band it was measured against, 10 to 50% w/w edge activator, is unchanged, but leave one paper out has not been re-run on the current rows."
+    "specificity_lopo": 0.943,
+    "passed": 382,
+    "total": 405,
+    "papers": 41,
+    "failures_caught": 0,
+    "failures_tested": 2,
+    "measured_on": "the 405 formed spanlastic batches in the open access corpus, drawn from 41 papers. Each paper was held out in turn, the 10 to 50% w/w edge activator band refitted on the remaining papers, and that paper's batches then tested against it. Re-run on the current rows on 23 December 2026. The corpus documents two batches that failed to form vesicles, both at 50% w/w edge activator, which is the band's own upper edge, so the band flags neither of them.",
+    "sensitivity_note": "Sensitivity is 0 of 2 on composition alone. It is not 2 of 3: of the five spanlastic rows that did not form, three were never characterised and only two are documented failures."
   },
   "sources": [
     "10.22052/JNS.2026.04.053",
