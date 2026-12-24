@@ -124,14 +124,44 @@ function pdfText(buf) {
     return map;
   };
 
-  // Resource name, as the content stream names it, to that font's table. The
-  // resource dictionary may sit in the file itself or inside an object stream.
-  const fonts = new Map();
-  const dicts = raw + "\n" + [...objs.values()].map(o => o.body).join("\n");
-  for (const d of dicts.matchAll(/\/Font\s*<<([^>]*)>>/g))
-    for (const f of d[1].matchAll(/\/(\w+)\s+(\d+)\s+0\s+R/g))
-      if (!fonts.has(f[1])) { const c = cmapOf(f[2]); if (c) fonts.set(f[1], c); }
-  stats.fonts = fonts.size;
+  // A resource name like /F4 means whatever the page using it says it means,
+  // and two pages can give the same name to different fonts. So the tables are
+  // collected per page rather than into one map, which would decode the second
+  // page's text with the first page's alphabet.
+  const fontsIn = dict => {
+    const m = new Map();
+    const fd = /\/Font\s*(?:<<([^>]*)>>|(\d+)\s+0\s+R)/.exec(dict || "");
+    const body = !fd ? null : fd[1] !== undefined ? fd[1] : (objs.get(fd[2]) || {}).body;
+    for (const f of (body || "").matchAll(/\/([^\s/]+)\s+(\d+)\s+0\s+R/g)) {
+      const c = cmapOf(f[2]);
+      if (c) m.set(f[1], c);
+    }
+    return m;
+  };
+
+  const pages = [];
+  for (const o of objs.values()) {
+    if (!/\/Type\s*\/Page[^s]/.test(o.body)) continue;
+    const res = /\/Resources\s*(?:<<([\s\S]*)|(\d+)\s+0\s+R)/.exec(o.body);
+    const dict = !res ? "" : res[1] !== undefined ? res[1] : (objs.get(res[2]) || {}).body;
+    const map = fontsIn(dict);
+    for (const c of o.body.matchAll(/\/Contents\s+(?:(\d+)\s+0\s+R|\[([^\]]*)\])/g))
+      for (const n of c[1] ? [c[1]] : [...c[2].matchAll(/(\d+)\s+0\s+R/g)].map(x => x[1])) {
+        const data = (objs.get(n) || {}).data;
+        if (data) pages.push({ data, map });
+      }
+    stats.fonts += map.size;
+  }
+  // Nothing recognisable as a page: fall back to every stream that draws text,
+  // with every font table found, and say so rather than return silence.
+  if (!pages.length) {
+    const all = new Map();
+    for (const o of objs.values()) for (const [k, v] of fontsIn(o.body)) if (!all.has(k)) all.set(k, v);
+    for (const o of objs.values()) if (o.data && /T[jJ]/.test(o.data)) pages.push({ data: o.data, map: all });
+    stats.fonts = all.size;
+    stats.pagesFound = false;
+  }
+  stats.pages = pages.length;
 
   // Walk the page content, decoding what each show operator draws with the font
   // in force. A string may be hex or literal, and may be drawn one at a time
@@ -157,12 +187,11 @@ function pdfText(buf) {
   };
 
   let out = "";
-  for (const { data } of objs.values()) {
-    if (!data || !/T[jJ]/.test(data)) continue;
+  for (const { data, map: pageFonts } of pages) {
     let map = null;
     const op = /\/([^\s/]+)\s+[\d.-]+\s+Tf|<([0-9A-Fa-f\s]*)>\s*Tj|\(((?:\\.|[^\\()])*)\)\s*Tj|\[([^\]]*)\]\s*TJ|\bT[dD*]\b/g;
     for (const t of data.matchAll(op)) {
-      if (t[1] !== undefined) map = fonts.get(t[1]) || null;
+      if (t[1] !== undefined) map = pageFonts.get(t[1]) || null;
       else if (t[2] !== undefined) { out += decode(t[2], true, map); stats.draws++; }
       else if (t[3] !== undefined) { out += decode(t[3], false, map); stats.draws++; }
       else if (t[4] !== undefined) {
@@ -277,7 +306,9 @@ await step("the PDF report carries the held-out specificity figure", async () =>
   // On a failure, say what the file looked like. A PDF this test cannot read is
   // a problem with the reader, not with the report, and the two need telling
   // apart from a log.
-  const seen = `read ${text.length} characters from ${JSON.stringify(stats)}`;
+  const near = text.indexOf("specificity");
+  const seen = `read ${text.length} characters from ${JSON.stringify(stats)}` +
+    `; text ${JSON.stringify(near === -1 ? text.slice(0, 200) : text.slice(Math.max(0, near - 90), near + 110))}`;
   assert.ok(text.length > 500, `no text could be read back out of the PDF: ${seen}`);
   assert.ok(text.includes(DESPACE(`validated at ${spec} percent specificity on held-out papers`)),
     `the saved report should state ${spec} percent specificity, the figure in classes/spanlastic.json: ${seen}`);
