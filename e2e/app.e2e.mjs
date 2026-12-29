@@ -205,7 +205,13 @@ function pdfText(buf) {
   return { text: out, stats };
 }
 
-const DESPACE = s => s.replace(/\s+/g, "");
+// Spaces come back out of a PDF unreliably, and a font that has ligature
+// glyphs draws "confidence" as con- followed by one ﬁ glyph, which its table
+// honestly reports as U+FB01. Which fonts a machine has decides whether that
+// happens, so a search for "specificity" finds nothing on one machine and the
+// sentence on another. Both sides of a comparison go through this.
+const LIGATURES = { "\uFB00": "ff", "\uFB01": "fi", "\uFB02": "fl", "\uFB03": "ffi", "\uFB04": "ffl", "\uFB05": "ft", "\uFB06": "st" };
+const DESPACE = s => s.replace(/[\uFB00-\uFB06]/g, c => LIGATURES[c]).replace(/\s+/g, "");
 
 // Native file dialogs cannot be clicked by a test, so answer them from here.
 async function answerSaveDialog(filePath) {
@@ -306,7 +312,12 @@ await step("the PDF report carries the held-out specificity figure", async () =>
   // On a failure, say what the file looked like. A PDF this test cannot read is
   // a problem with the reader, not with the report, and the two need telling
   // apart from a log.
-  const seen = `read ${text.length} characters from ${JSON.stringify(stats)}; text ${JSON.stringify(text)}`;
+  // On a failure, say what the file looked like. A PDF this test cannot read is
+  // a problem with the reader, not with the report, and the two need telling
+  // apart from a log.
+  const near = text.indexOf("Confidence");
+  const seen = `read ${text.length} characters from ${JSON.stringify(stats)}` +
+    `; text ${JSON.stringify(near === -1 ? text.slice(0, 240) : text.slice(near, near + 240))}`;
   assert.ok(text.length > 500, `no text could be read back out of the PDF: ${seen}`);
   assert.ok(text.includes(DESPACE(`validated at ${spec} percent specificity on held-out papers`)),
     `the saved report should state ${spec} percent specificity, the figure in classes/spanlastic.json: ${seen}`);
