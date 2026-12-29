@@ -539,6 +539,49 @@ describe("bands recompute from the extracted corpus", () => {
   });
 });
 
+describe("the spanlastic held-out specificity recomputes from the corpus", () => {
+  // The figure in classes/spanlastic.json is the one quoted in the README, the
+  // paper, the validation panel and the PDF report. It drifted once already,
+  // so it is recomputed here rather than trusted: every paper is held out in
+  // turn, the 5th to 95th percentile band is refitted on the remaining papers,
+  // and that paper's formed batches are then tested against it.
+  const corpus = h.loadCorpus();
+  const V = h.loadClass("spanlastic").validation;
+
+  it.runIf(corpus)("specificity, passed and total match a fresh leave-one-paper-out run", () => {
+    const formed = h.formedRows(corpus)
+      .filter(r => r.cls === "spanlastic" && h.numeric(r, "m_ea_pct") != null);
+    const papers = [...new Set(formed.map(h.paperOf))];
+    let passed = 0;
+    for (const p of papers) {
+      const others = formed.filter(r => h.paperOf(r) !== p).map(r => h.numeric(r, "m_ea_pct"));
+      const p5 = h.percentile(others, 0.05), p95 = h.percentile(others, 0.95);
+      for (const r of formed.filter(r => h.paperOf(r) === p)) {
+        const v = h.numeric(r, "m_ea_pct");
+        if (v >= p5 && v <= p95) passed++;
+      }
+    }
+    expect(formed.length, "total").toBe(V.total);
+    expect(papers.length, "papers").toBe(V.papers);
+    expect(passed, "passed").toBe(V.passed);
+    expect(passed / formed.length, "specificity_lopo").toBeCloseTo(V.specificity_lopo, 3);
+  });
+
+  it.runIf(corpus)("sensitivity counts only batches the corpus documents as failures", () => {
+    // Three further spanlastic rows did not form but were never characterised.
+    // Counting those as tested failures is what produced the false 2 of 3.
+    const failures = corpus.filter(r => r.cls === "spanlastic" && /^failed/i.test((r.outcome || "").trim()));
+    expect(failures.length, "documented failures").toBe(V.failures_tested);
+
+    const ea = h.loadClass("spanlastic").derived.find(d => d.id === "ea_pct_ww").envelope;
+    const caught = failures.filter(r => {
+      const v = h.numeric(r, "m_ea_pct");
+      return v != null && (v < ea.p5 || v > ea.p95);
+    });
+    expect(caught.length, "failures the composition band flags").toBe(V.failures_caught);
+  });
+});
+
 describe("no check falls back to a tier by silence", () => {
   // flagFor caps a verdict by tier, and a check with no tier of its own now
   // inherits its class status. That only works if the class states one. If

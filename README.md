@@ -69,26 +69,45 @@ fifty.
 
 ## Coverage
 
-| Carrier class | Formulations | Papers | Status |
-|---|---|---|---|
-| Spanlastic | 126 | 11 | validated, 86% specificity on held-out papers |
-| Solid lipid nanoparticle | 38 | 3 | provisional |
-| Niosome | partial | — | inherits spanlastic envelopes, marked as inherited |
-| NLC | 0 | 0 | awaiting data |
-| Polymeric nanoparticle | 0 | 0 | awaiting data |
-| Nanoemulsion / SNEDDS | 0 | 0 | awaiting data |
-| Transfersome / ethosome | 0 | 0 | awaiting data |
+Extracted batches counts the rows for that class in the open access corpus
+(`data/raw/corpus_2632_rows.csv`). Source papers counts the papers listed in the
+class file that contributed those rows. Verified against the corpus on
+23 December 2026.
 
-Empty classes are shown in the application as empty. They are not filled with
-borrowed numbers.
+| Carrier class | Extracted batches | Source papers | Status |
+|---|---|---|---|
+| Spanlastic | 418 | 69 | validated, 94.3% specificity on held-out papers |
+| SNEDDS | 724 | 54 | provisional |
+| Transfersome | 679 | 68 | provisional |
+| Ethosome | 461 | 56 | provisional |
+| Transethosome | 350 | 28 | provisional |
+| Niosome | 0 | 37 | provisional, two envelopes inherited from the spanlastic class and marked as inherited in the readout |
+| Nanoemulsion | 0 | 3 | provisional |
+| Solid lipid nanoparticle | 0 | 3 | provisional |
+| Polymeric nanoparticle | 0 | 2 | provisional |
+| NLC | 0 | 1 | provisional |
+
+A zero in the first column means no rows for that class were captured in the open
+access corpus, not that the class has no data. The last five classes carry
+envelopes fitted during an earlier extraction whose rows were never merged into
+the corpus, so their numbers cannot be recomputed from the file in this
+repository. Classes with no envelope at all are shown in the application as
+empty. They are not filled with borrowed numbers.
 
 ## Validation
 
 For the spanlastic class, each paper was held out in turn and the envelopes refitted
 on the remaining papers. Specificity, meaning the proportion of real published
-formulations correctly passed, was 86% (98 of 114). Sensitivity was 2 of 3, because
-the literature contains only three documented failures. That is the honest number
-and it is small. The whole field publishes successes.
+formulations correctly passed, was 94.3% (382 of 405), holding out one paper at a
+time from 41.
+
+Sensitivity is 0 of 2, and that needs saying plainly. The corpus holds 210 failed
+batches across five carrier classes, but only two of them are spanlastics. Both sit
+at 50% w/w edge activator, which is the upper edge of the band itself, so the
+composition check passes both and catches neither. The band is good at recognising
+formulations that worked. On the few failures the literature records for this class
+it has caught nothing at all, and no reading of the figure makes it better than
+that. The whole field publishes successes.
 
 ## Architecture
 
@@ -158,7 +177,7 @@ npm run e2e             end-to-end test with screenshots and accessibility check
 ## Contributing data
 
 The thing this project needs most is failed formulations. Published papers almost
-never report them, which is why the sensitivity figure above is 2 of 3. If you have
+never report them, which is why the sensitivity figure above is 0 of 2. If you have
 a batch that did not form particles, that is more useful here than one that did.
 
 See CONTRIBUTING.md. Submissions export as JSON or CSV under CC0.

@@ -13,8 +13,8 @@ authors:
     affiliation: "Gujarat Technological University, Ahmedabad, Gujarat, India"
 repository-code: "https://github.com/manavpratapsharma-lang/nanocheck"
 license: GPL-3.0-or-later
-version: 0.6.1
-date-released: "2026-12-17"
+version: 0.6.2
+date-released: "2026-12-24"
 keywords:
   - nanoformulation
   - spanlastics
