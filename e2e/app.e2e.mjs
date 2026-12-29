@@ -306,9 +306,9 @@ await step("the PDF report carries the held-out specificity figure", async () =>
   // On a failure, say what the file looked like. A PDF this test cannot read is
   // a problem with the reader, not with the report, and the two need telling
   // apart from a log.
-  const near = text.indexOf("specificity");
+  const near = ["specificity", "Confidence", "validation"].map(w => text.indexOf(w)).find(i => i !== -1);
   const seen = `read ${text.length} characters from ${JSON.stringify(stats)}` +
-    `; text ${JSON.stringify(near === -1 ? text.slice(0, 200) : text.slice(Math.max(0, near - 90), near + 110))}`;
+    `; text ${JSON.stringify(near == null ? text.slice(0, 200) : text.slice(Math.max(0, near - 60), near + 240))}`;
   assert.ok(text.length > 500, `no text could be read back out of the PDF: ${seen}`);
   assert.ok(text.includes(DESPACE(`validated at ${spec} percent specificity on held-out papers`)),
     `the saved report should state ${spec} percent specificity, the figure in classes/spanlastic.json: ${seen}`);
